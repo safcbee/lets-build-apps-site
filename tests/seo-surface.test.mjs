@@ -8,6 +8,8 @@ const livePages = [
   ['countdowns/index.html', '6777798794'],
   ['my-world/index.html', '6790905052'],
   ['better-pics/index.html', '6794868739'],
+  ['perfect-coffee/index.html', '6785081962'],
+  ['travel-plans/index.html', '6808593913'],
 ];
 
 test('robots exposes the root sitemap', () => {
@@ -19,7 +21,7 @@ test('robots exposes the root sitemap', () => {
 
 test('sitemap lists canonical public pages and excludes the legacy redirect', () => {
   const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
-  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/press/', '/privacy/', '/support/']) {
+  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/press/', '/privacy/', '/meta/privacy/', '/meta/data-deletion/', '/support/']) {
     assert.match(sitemap, new RegExp(`<loc>https://letsbuildappshq\\.com${route.replaceAll('/', '\\/')}</loc>`));
   }
   assert.doesNotMatch(sitemap, /\/portaflow\//);
@@ -41,14 +43,15 @@ test('every live app page has canonical, social, Smart App Banner and software m
 
 test('press desk contains only current public App Store links and current approved screens', () => {
   const press = readFileSync(new URL('press/index.html', root), 'utf8');
-  assert.match(press, /Four apps are available on the App Store/);
-  assert.equal((press.match(/https:\/\/apps\.apple\.com\/gb\/app\//g) || []).length, 4);
+  assert.match(press, /Six apps are available on the App Store/);
+  assert.equal((press.match(/https:\/\/apps\.apple\.com\/gb\/app\//g) || []).length, 6);
   assert.doesNotMatch(press, /placeholder|award-winning|five-star|testimonial/i);
   for (const asset of [
     'site-v4/sentences-1.jpg',
     'site-v4/my-world-01-world.jpg',
     'site-v4/countdowns-next.jpg',
     'site-v4/better-pics-03-camera-plan.jpg',
+    'site-v5/coffee-onboarding.jpg',
   ]) {
     assert.match(press, new RegExp(asset.replaceAll('/', '\\/')));
   }

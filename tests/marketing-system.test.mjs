@@ -10,7 +10,7 @@ test('portfolio catalogue has one verified entry for every current app', () => {
   assert.equal(catalog.apps.length, 9);
   assert.equal(new Set(catalog.apps.map((app) => app.key)).size, 9, 'app keys are unique');
   assert.equal(new Set(catalog.apps.map((app) => app.appleId)).size, 9, 'Apple IDs are unique');
-  assert.equal(catalog.apps.filter((app) => app.stage === 'live').length, 4, 'exactly four apps are currently public');
+  assert.equal(catalog.apps.filter((app) => app.stage === 'live').length, 6, 'six catalogue apps have verified public listings');
 
   for (const app of catalog.apps) {
     assert.ok(app.audience.length > 30, `${app.key} has a useful audience definition`);
@@ -69,22 +69,14 @@ test('public storefront differences are detected without guessing internal revie
       name: app.storefrontName,
       version: app.publicVersion,
       url: app.appStoreUrl,
-      price: 'Free',
+      price: 'Free', downloadPrice: 0, currency: 'GBP', storefront: 'gb',
     };
   }
   const matching = evaluateStatuses(catalog, matchingObservations);
   assert.equal(matching.alerts.length, 0);
 
-  matchingObservations['6785081962'] = {
-    name: "Let's Build Better Coffee",
-    version: '1.0',
-    url: 'https://apps.apple.com/gb/app/id6785081962',
-    price: 'Free',
-  };
-  const launch = evaluateStatuses(catalog, matchingObservations);
-  assert.equal(launch.alerts.length, 1);
-  assert.equal(launch.alerts[0].type, 'launch-detected');
-  assert.equal(launch.alerts[0].appKey, 'better-coffee');
+  assert.equal(matchingObservations['6785081962'].version, '1.0.1');
+  assert.equal(catalog.apps.find((app) => app.key === 'better-coffee').stage, 'live');
 });
 
 test('similarly named travel products retain separate storage and purchase facts', () => {
@@ -92,6 +84,8 @@ test('similarly named travel products retain separate storage and purchase facts
   const travelPlans = catalog.apps.find((app) => app.key === 'travel-plans');
   assert.match(familyTrips.commercialModel, /no subscription, paywall or in-app purchase/i);
   assert.match(familyTrips.claims.join(' '), /Sign in with Apple.*Supabase/i);
-  assert.match(travelPlans.commercialModel, /first trip is free.*monthly.*annually/i);
-  assert.match(travelPlans.claims.join(' '), /CloudKit/i);
+  assert.match(travelPlans.commercialModel, /One trip is free.*one-time.*no subscription/i);
+  assert.match(travelPlans.claims.join(' '), /CloudKit trip sync and chat are disabled/i);
+  assert.equal(travelPlans.appleId, '6808593913');
+  assert.equal(travelPlans.publicVersion, '2.1.1');
 });

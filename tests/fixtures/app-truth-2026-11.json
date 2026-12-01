@@ -1,0 +1,23 @@
+{
+  "verifiedOn": "2026-11-29",
+  "travel": {
+    "appleId": "6808593913",
+    "version": "2.1.1",
+    "downloadPrice": 0,
+    "currency": "GBP",
+    "listing": "https://apps.apple.com/gb/app/lets-build-travel-plans/id6808593913",
+    "lookup": "https://itunes.apple.com/lookup?id=6808593913&country=gb",
+    "purchaseType": "nonConsumable",
+    "cloudTripSync": false,
+    "optionalCloudBookingFiles": true,
+    "source": "LetsBuildTravelPlans-next-v2/docs/FREE_TIER_RELEASE.md and FullVersionStore.swift"
+  },
+  "paw": {
+    "cloudDefault": "off",
+    "cloudChoice": "per-household opt-in or accepted share",
+    "sensitiveDocumentsCanStayLocal": true,
+    "preciseRoutesCanStayLocal": true,
+    "backgroundUserStartedWalk": true,
+    "source": "PawLogbook README.md and PawCloudHouseholdEnvelope.Privacy; distributed availability not independently confirmed"
+  }
+}

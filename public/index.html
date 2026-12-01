@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Independent iPhone and iPad apps from Let’s Build Apps HQ for writing, travel, photography, weddings, family life, pets, anticipation and better coffee.">
-  <meta name="theme-color" content="#f2eee4">
+  <meta name="theme-color" content="#080a0f">
   <link rel="canonical" href="https://letsbuildappshq.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://letsbuildappshq.com/">
   <meta property="og:title" content="Let’s Build Apps HQ — Thoughtful apps for real life">
-  <meta property="og:description" content="Nine focused Apple apps. Four available now. Every claim grounded in the product that actually exists.">
+  <meta property="og:description" content="Nine focused Apple apps. Five available now. Every claim grounded in the product that actually exists.">
   <meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@letsbuildappshq">
@@ -22,50 +22,197 @@
   <header class="nav">
     <nav class="wrap navin" aria-label="Primary navigation">
       <a class="logo" href="./" aria-label="Let’s Build Apps HQ home"><i aria-hidden="true">LB</i><span>Let’s Build Apps <strong>HQ</strong></span></a>
-      <div class="navlinks"><a href="#products">Apps</a><a href="#philosophy">Why Let’s Build</a><a href="#follow">Follow</a><a href="./press/">Press</a><a href="./privacy/">Privacy</a><a href="./support/">Support</a></div>
-      <a class="navcta" href="#live-now">Four apps live <span aria-hidden="true">↘</span></a>
+      <div class="navlinks">
+        <a href="#light-table">Light Table</a>
+        <a href="#products">Apps</a>
+        <a href="#philosophy">Why Let’s Build</a>
+        <a href="#follow">Follow</a>
+        <a href="./press/">Press</a>
+        <a href="./privacy/">Privacy</a>
+        <a href="./support/">Support</a>
+      </div>
+      <div class="navActions">
+        <a class="navcta" href="#live-now">Five apps live <span aria-hidden="true">↘</span></a>
+        <button class="navMenuBtn" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">☰</button>
+      </div>
     </nav>
+    <div class="mobileDrawer" id="mobile-nav-drawer">
+      <div class="wrap mobileDrawerInner">
+        <a href="#light-table">Light Table <span aria-hidden="true">→</span></a>
+        <a href="#products">All 9 Apps <span aria-hidden="true">→</span></a>
+        <a href="#philosophy">Why Let’s Build <span aria-hidden="true">→</span></a>
+        <a href="#follow">Follow <span aria-hidden="true">→</span></a>
+        <a href="./press/">Press &amp; Creator Desk <span aria-hidden="true">→</span></a>
+        <a href="./privacy/">Privacy <span aria-hidden="true">→</span></a>
+        <a href="./support/">Support <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </header>
 
   <main id="main">
-    <section class="homeHero" aria-labelledby="hero-title">
-      <div class="heroType" aria-hidden="true">LET’S BUILD</div>
+    <section class="homeHero" id="showroom" aria-labelledby="hero-title">
+      <img class="heroBackdrop" src="./assets/brand/kinetic-darkroom-hero.jpg" alt="Optical glass prisms illuminated by warm amber studio light">
+      <div class="heroAura" id="hero-aura" aria-hidden="true"></div>
+      <canvas class="heroCanvas" id="darkroom-canvas" aria-hidden="true"></canvas>
+
       <div class="wrap homeHeroGrid">
         <div class="homeHeroCopy">
-          <p class="edition">Independent Apple apps · Designed and built with care</p>
+          <p class="edition"><b class="liveDot" aria-hidden="true"></b> Independent Apple studio · 06 live / 03 in TestFlight</p>
           <h1 id="hero-title">Thoughtful apps for <em>real life.</em></h1>
           <p class="lead">For first sentences, faraway places, better photographs and the small rituals that make a day yours. Each app does one job with care—and tells you plainly what it costs and where your data goes.</p>
-          <div class="actions"><a class="btn" href="#live-now">Download an app <span aria-hidden="true">↓</span></a><a class="textLink" href="#in-the-works">See what’s being built <span aria-hidden="true">→</span></a></div>
+
+          <div class="actions">
+            <a class="btn" href="#live-now">Download an app <span aria-hidden="true">↓</span></a>
+            <a class="btn alt" href="#light-table">Open Light Table</a>
+            <a class="textLink" href="#in-the-works">See what’s being built <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="deckSpotlight" id="deck-spotlight" aria-live="polite">
+            <div id="deck-feature-content">
+            <div class="deckSpotTop">
+              <div class="deckSpotId">
+                <img id="deck-icon" src="./assets/site-v5/icon-coffee.png" alt="Let’s Build Better Coffee icon">
+                <div>
+                  <strong id="deck-name">Let’s Build Better Coffee</strong>
+                  <span id="deck-meta">Coffee · Freshly released on App Store</span>
+                </div>
+              </div>
+              <a class="btn" id="deck-cta" href="https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962">App Store <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="deckSpotDesc" id="deck-desc">Keep the bean, recipe and result together—then use successful same-bean history to make one explainable adjustment at a time.</p>
+            </div>
+            <div class="deckControls">
+              <button class="deckArrow" id="deck-prev" type="button" aria-label="Previous live app">←</button>
+              <button class="deckArrow" id="deck-next" type="button" aria-label="Next live app">→</button>
+              <div class="deckPills" id="deck-pills" role="tablist" aria-label="Choose a live app to feature">
+                <button class="deckPill isActive" type="button" role="tab" aria-selected="true" data-deck-idx="0">Better Coffee</button>
+                <button class="deckPill" type="button" role="tab" aria-selected="false" data-deck-idx="1">Better Pictures</button>
+                <button class="deckPill" type="button" role="tab" aria-selected="false" data-deck-idx="2">My World</button>
+                <button class="deckPill" type="button" role="tab" aria-selected="false" data-deck-idx="3">Sentences</button>
+                <button class="deckPill" type="button" role="tab" aria-selected="false" data-deck-idx="4">Countdowns</button>
+              </div>
+            </div>
+          </div>
+
           <div class="heroProof" aria-label="Let’s Build Apps HQ at a glance">
-            <div><strong>04</strong><span>available now</span></div>
+            <div><strong>06</strong><span>available now</span></div>
             <div><strong>09</strong><span>focused apps</span></div>
-            <div><strong>01</strong><span>independent maker</span></div>
+            <div><strong>00</strong><span>ad or tracking SDKs</span></div>
           </div>
         </div>
 
-        <div class="coverStory" aria-label="Current screens from four live Let’s Build apps">
-          <div class="coverField"></div>
-          <figure class="coverPhone coverPhoneA"><img src="./assets/site-v4/my-world-01-world.jpg" alt="Let’s Build My World personal travel map"></figure>
-          <figure class="coverPhone coverPhoneB"><img src="./assets/site-v4/better-pics-01-never-guess.jpg" alt="Let’s Build Better Pictures camera coach"></figure>
-          <figure class="coverPhone coverPhoneC"><img src="./assets/site-v4/sentences-1.jpg" alt="Let’s Build Sentences handwriting practice"></figure>
-          <p class="coverCaption"><span>01—04</span> A glimpse inside four apps you can download today.</p>
+        <div class="coverflowWrap" aria-label="Interactive 3D showcase of selected live Let’s Build apps">
+          <div class="coverflowStage" id="coverflow-stage">
+            <figure class="coverflowCard" data-card-idx="0">
+              <img src="./assets/site-v5/coffee-onboarding.jpg" alt="Let’s Build Better Coffee experience-level onboarding">
+            </figure>
+            <figure class="coverflowCard" data-card-idx="1">
+              <img src="./assets/site-v4/better-pics-01-never-guess.jpg" alt="Let’s Build Better Pictures Shot Coach home screen">
+            </figure>
+            <figure class="coverflowCard" data-card-idx="2">
+              <img src="./assets/site-v4/my-world-01-world.jpg" alt="Let’s Build My World personal travel map">
+            </figure>
+            <figure class="coverflowCard" data-card-idx="3">
+              <img src="./assets/site-v4/sentences-1.jpg" alt="Let’s Build Sentences handwriting practice">
+            </figure>
+            <figure class="coverflowCard" data-card-idx="4">
+              <img src="./assets/site-v4/countdowns-next.jpg" alt="Let’s Build Countdowns Moments and Next Up">
+            </figure>
+          </div>
+          <p class="coverflowHint">Click any card or press ← / → to spin the deck</p>
         </div>
       </div>
     </section>
 
     <aside class="releaseRail" aria-label="Current release summary">
       <div class="wrap releaseRailInner">
-        <span><b class="liveDot"></b> Live now: Sentences · My World · Countdowns · Better Pictures</span>
-        <span>In review: Better Coffee</span>
+        <span><b class="liveDot" aria-hidden="true"></b> Live now: Sentences · My World · Countdowns · Better Pictures · Better Coffee</span>
+        <span>Freshly released: Better Coffee</span>
         <span>Private and pre-release: 4</span>
       </div>
     </aside>
+
+    <section class="lightTableSection" id="light-table" aria-labelledby="light-table-title">
+      <div class="wrap">
+        <div class="sectionHead">
+          <span class="kicker">Interactive Light Table</span>
+          <h2 id="light-table-title">Inspect every app side by side.</h2>
+          <p class="intro">Pick any of the nine apps below to compare real screens, see what stays free versus optional upgrades, and check where your data lives.</p>
+        </div>
+
+        <div class="ltDock" id="lt-dock" role="tablist" aria-label="Select an app on the Light Table">
+          <button class="ltTab isActive" type="button" role="tab" aria-selected="true" data-lt-key="coffee" data-stage="live">
+            <img src="./assets/site-v5/icon-coffee.png" alt="Better Coffee icon">
+            <span><b>Better Coffee</b><small>Live · Newest</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="pics" data-stage="live">
+            <img src="./assets/site-v4/icon-better-pics.png" alt="Better Pictures icon">
+            <span><b>Better Pictures</b><small>Live</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="world" data-stage="live">
+            <img src="./assets/site-v4/icon-my-world.png" alt="My World icon">
+            <span><b>My World</b><small>Live</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="sentences" data-stage="live">
+            <img src="./assets/site-v4/icon-sentences.png" alt="Sentences icon">
+            <span><b>Sentences</b><small>Live</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="countdowns" data-stage="live">
+            <img src="./assets/site-v3/icon-countdowns.png" alt="Countdowns icon">
+            <span><b>Countdowns</b><small>Live</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="family-trips" data-stage="upcoming">
+            <img src="./assets/site-v4/icon-family-trips.png" alt="Family Trips icon">
+            <span><b>Family Trips</b><small>TestFlight</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="travel-plans" data-stage="live">
+            <img src="./assets/site-v4/icon-travel-plans.png" alt="Travel Plans icon">
+            <span><b>Travel Plans</b><small>Live</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="paw-care" data-stage="upcoming">
+            <img src="./assets/site-v4/icon-paw-care.png" alt="Paw Care icon">
+            <span><b>Paw Care</b><small>TestFlight</small></span>
+          </button>
+          <button class="ltTab" type="button" role="tab" aria-selected="false" data-lt-key="weddings" data-stage="upcoming">
+            <img src="./assets/site-v3/icon-weddings.png" alt="Weddings icon">
+            <span><b>Weddings</b><small>App Store prep</small></span>
+          </button>
+        </div>
+
+        <div class="ltPanel" id="lt-panel" aria-live="polite">
+          <div class="ltScreens" id="lt-screens">
+            <figure class="ltScreenFrame"><img src="./assets/site-v5/coffee-onboarding.jpg" alt="Better Coffee experience-level onboarding"></figure>
+            <figure class="ltScreenFrame"><img src="./assets/site-v5/coffee-beans.jpg" alt="Better Coffee roaster discovery screen"></figure>
+          </div>
+          <div class="ltCopy">
+            <div class="ltHeader">
+              <img id="lt-icon" src="./assets/site-v5/icon-coffee.png" alt="Let’s Build Better Coffee app icon">
+              <div>
+                <span id="lt-status">Live on App Store · Coffee</span>
+                <h3 id="lt-title">Let’s Build Better Coffee</h3>
+              </div>
+            </div>
+            <p id="lt-desc">Dial in better espresso, one shot at a time. Keep the bean, recipe and result together—then use successful same-bean history to make one explainable adjustment.</p>
+            <div class="ltToggle" role="tablist" aria-label="Commercial model details">
+              <button class="isActive" id="lt-mode-free" type="button" role="tab" aria-selected="true">Free Core</button>
+              <button id="lt-mode-pro" type="button" role="tab" aria-selected="false">Optional Upgrade</button>
+            </div>
+            <div class="ltDetailBox" id="lt-detail">Manual logging, manual beans, every experience level, basic coaching and full Files backup stay free.</div>
+            <p class="ltPrivacy" id="lt-privacy">✓ Local file-backed records · No account, advertising or analytics SDK</p>
+            <div class="actions">
+              <a class="btn" id="lt-primary-cta" href="https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962">Download on App Store <span aria-hidden="true">↗</span></a>
+              <a class="btn alt" id="lt-page-link" href="./perfect-coffee/">Explore full details <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="products" class="catalogue">
       <div class="wrap">
         <div class="sectionHead catalogueHead" id="live-now">
           <div><span class="kicker">Available now</span><h2>Pick the moment.<br>Find the app.</h2></div>
-          <p class="intro">Four complete experiences are live on the App Store. Start free where shown; Apple always presents the exact price and terms before a purchase.</p>
+          <p class="intro">Six complete experiences are live on the App Store. Start free where shown; Apple always presents the exact price and terms before a purchase.</p>
         </div>
 
         <div class="productGrid liveGrid">
@@ -102,7 +249,7 @@
               <div class="chips"><span>Free starter</span><span>One-time Plus</span><span>No subscription</span></div>
               <div class="actions"><a class="btn" href="https://apps.apple.com/gb/app/lets-build-countdowns/id6777798794">Download on App Store</a><a class="textLink" href="./countdowns/">View product page <span aria-hidden="true">→</span></a></div>
             </div>
-            <div class="wideShot"><img loading="lazy" src="./assets/site-v4/countdowns-next.jpg" alt="Countdowns showing Your Moments and Next Up"></div>
+            <div class="miniShots"><img loading="lazy" src="./assets/site-v4/countdowns-next.jpg" alt="Countdowns showing Your Moments and Next Up"><img loading="lazy" src="./assets/site-v4/countdowns-list.jpg" alt="Countdowns visual Moment list"></div>
           </article>
 
           <article class="product photography" id="better-pics">
@@ -116,53 +263,66 @@
             </div>
             <div class="miniShots"><img loading="lazy" src="./assets/site-v4/better-pics-01-never-guess.jpg" alt="Better Pictures Shot Coach home"><img loading="lazy" src="./assets/site-v4/better-pics-05-real-kit.jpg" alt="Better Pictures multi-brand camera kit"></div>
           </article>
+
+          <article class="product coffee" id="perfect-coffee">
+            <div class="productCopy">
+              <div class="productMeta"><span>05 / Coffee</span><span class="status">Available on App Store</span></div>
+              <div class="appIdentity"><img class="appIcon" src="./assets/site-v5/icon-coffee.png" alt="Let’s Build Better Coffee app icon"><span class="productName">Let’s Build Better Coffee</span></div>
+              <h3>Dial in better espresso, one shot at a time.</h3>
+              <p>Keep the bean, recipe and result together—then use successful same-bean history to make one explainable adjustment at a time.</p>
+              <div class="chips"><span>Essentials stay free</span><span>Optional Better Coffee Pro</span><span>No account</span></div>
+              <div class="actions"><a class="btn" href="https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962">Download on App Store</a><a class="textLink" href="./perfect-coffee/">View product page <span aria-hidden="true">→</span></a></div>
+            </div>
+            <div class="miniShots"><img loading="lazy" src="./assets/site-v5/coffee-onboarding.jpg" alt="Better Coffee experience-level onboarding"><img loading="lazy" src="./assets/site-v5/coffee-beans.jpg" alt="Better Coffee roaster discovery screen"></div>
+          </article>
         </div>
 
         <div class="sectionHead worksHead" id="in-the-works">
           <div><span class="kicker">In the works</span><h2>What’s coming next.</h2></div>
-          <p class="intro">Five more focused apps are moving through private testing, App Store review and release preparation. Explore what each one is being built to do.</p>
+          <p class="intro">Four more focused apps are moving through private testing and release preparation. Explore what each one is being built to do.</p>
         </div>
 
         <div class="productGrid worksGrid">
-          <article class="product coffee" id="perfect-coffee">
-            <div class="productMeta"><span>05 / Coffee</span><span class="status statusReview">In App Store review</span></div>
-            <div class="appIdentity"><img class="appIcon" src="./assets/site-v5/icon-coffee.png" alt="Let’s Build Better Coffee app icon"><span class="productName">Let’s Build Better Coffee</span></div>
-            <h3>Dial in better espresso, one shot at a time.</h3>
-            <p>Move from bean shelf to guided pull, then use successful same-bean history to make one explainable adjustment at a time.</p>
-            <div class="chips"><span>Essentials stay free</span><span>Optional Better Coffee Pro</span><span>No account</span></div>
-            <div class="wideShot"><img loading="lazy" src="./assets/site-v5/coffee-home.jpg" alt="Better Coffee Dial in home screen"></div>
-            <div class="actions"><a class="btn" href="mailto:support@letsbuildappshq.com?subject=Let%27s%20Build%20Better%20Coffee%20release">Follow the release</a><a class="textLink" href="./perfect-coffee/">View product page <span aria-hidden="true">→</span></a></div>
-          </article>
-
           <article class="product travel" id="family-trips">
-            <div class="productMeta"><span>06 / Shared travel</span><span class="status statusPrivate">Private TestFlight</span></div>
-            <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-family-trips.png" alt="Let’s Build Family Trips app icon"><span class="productName">Let’s Build Family Trips</span></div>
-            <h3>Every trip detail. Everyone together.</h3>
-            <p>Share itineraries, costs, chat, photos and documents through one invited family space—with no subscription or in-app purchase.</p>
+            <div>
+              <div class="productMeta"><span>06 / Shared travel</span><span class="status statusPrivate">Private TestFlight</span></div>
+              <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-family-trips.png" alt="Let’s Build Family Trips app icon"><span class="productName">Let’s Build Family Trips</span></div>
+              <div class="worksShot"><img loading="lazy" src="./assets/site-v4/family-trips-itinerary.jpg" alt="Let’s Build Family Trips shared itinerary"></div>
+              <h3 style="margin-top:16px">Every trip detail. Everyone together.</h3>
+              <p>Share itineraries, costs, chat, photos and documents through one invited family space—with no subscription or in-app purchase.</p>
+            </div>
             <div class="actions"><a class="btn" href="mailto:support@letsbuildappshq.com?subject=TestFlight%20Interest%20-%20Let%27s%20Build%20Family%20Trips">Register interest</a><a class="textLink" href="./family-trips/">View product page <span aria-hidden="true">→</span></a></div>
           </article>
 
           <article class="product travelPlans" id="travel-plans">
-            <div class="productMeta"><span>07 / Trip readiness</span><span class="status statusPrivate">Private TestFlight</span></div>
-            <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-travel-plans.png" alt="Let’s Build Travel Plans app icon"><span class="productName">Let’s Build Travel Plans</span></div>
-            <h3>Know what’s sorted—and what still needs attention.</h3>
-            <p>Plan, Pack, Pay, Paperwork and People feed one calm Trip Ready view. The first trip is free and local-first.</p>
-            <div class="actions"><a class="btn" href="mailto:support@letsbuildappshq.com?subject=TestFlight%20Interest%20-%20Let%27s%20Build%20Travel%20Plans">Register interest</a><a class="textLink" href="./travel-plans/">View product page <span aria-hidden="true">→</span></a></div>
+            <div>
+              <div class="productMeta"><span>07 / Trip readiness</span><span class="status">Available on App Store</span></div>
+              <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-travel-plans.png" alt="Let’s Build Travel Plans app icon"><span class="productName">Let’s Build Travel Plans</span></div>
+
+              <h3 style="margin-top:16px">Plan each day. Keep the details close.</h3>
+              <p>Plan one trip free with day maps, saved ideas and packing. One-time Full Version (£3.99 in the UK) adds unlimited trips, booking documents, expenses and PDF exports.</p>
+            </div>
+            <div class="actions"><a class="btn" href="https://apps.apple.com/gb/app/lets-build-travel-plans/id6808593913">Download on the App Store</a><a class="textLink" href="./travel-plans/">View product page <span aria-hidden="true">→</span></a></div>
           </article>
 
           <article class="product habits" id="paw-care">
-            <div class="productMeta"><span>08 / Dog care</span><span class="status statusPrivate">Private TestFlight</span></div>
-            <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-paw-care.png" alt="Paw Care app icon"><span class="productName">Paw Care</span></div>
-            <h3>Know what your dog needs next.</h3>
-            <p>Meals, medication, reminders, notes and walks in one private local iPhone care log. GPS records only a walk you choose to start.</p>
+            <div>
+              <div class="productMeta"><span>08 / Dog care</span><span class="status statusPrivate">Private TestFlight</span></div>
+              <div class="appIdentity"><img class="appIcon" src="./assets/site-v4/icon-paw-care.png" alt="Paw Care app icon"><span class="productName">Paw Care</span></div>
+              <h3>Know what your dog needs next.</h3>
+              <p>Meals, medication, reminders, notes and walks in one private local iPhone care log. GPS records only a walk you choose to start.</p>
+            </div>
             <div class="actions"><a class="btn" href="mailto:support@letsbuildappshq.com?subject=TestFlight%20Interest%20-%20Paw%20Care">Register interest</a><a class="textLink" href="./paw-care/">View product page <span aria-hidden="true">→</span></a></div>
           </article>
 
           <article class="product wedding" id="weddings">
-            <div class="productMeta"><span>09 / Weddings</span><span class="status statusPrivate">App Store preparation</span></div>
-            <div class="appIdentity"><img class="appIcon" src="./assets/site-v3/icon-weddings.png" alt="Let’s Build Weddings app icon"><span class="productName">Let’s Build Weddings</span></div>
-            <h3>Plan beautifully, together.</h3>
-            <p>Timelines, budgets, guests, tables, suppliers, documents and a private Planning Circle—brought together in one Wedding HQ.</p>
+            <div>
+              <div class="productMeta"><span>09 / Weddings</span><span class="status statusPrivate">App Store preparation</span></div>
+              <div class="appIdentity"><img class="appIcon" src="./assets/site-v3/icon-weddings.png" alt="Let’s Build Weddings app icon"><span class="productName">Let’s Build Weddings</span></div>
+              <div class="worksShot"><img loading="lazy" src="./assets/site-v4/weddings-today.jpg" alt="Let’s Build Weddings Today planning view"></div>
+              <h3 style="margin-top:16px">Plan beautifully, together.</h3>
+              <p>Timelines, budgets, guests, tables, suppliers, documents and a private Planning Circle—brought together in one Wedding HQ.</p>
+            </div>
             <div class="actions"><a class="btn" href="https://weddings.letsbuildappshq.com/">Visit the wedding site</a><a class="textLink" href="https://weddings.letsbuildappshq.com/privacy">Privacy details <span aria-hidden="true">→</span></a></div>
           </article>
         </div>
@@ -209,18 +369,405 @@
 
     <section class="ctaSection" id="download">
       <div class="wrap ctaBox">
-        <p class="edition">Four apps are ready today</p>
+        <p class="edition">Five apps are ready today</p>
         <h2>Start with the one that fits your life.</h2>
         <div class="downloadList">
           <a href="https://apps.apple.com/gb/app/lets-build-sentences/id6761413051"><span>Writing</span><b>Sentences</b><i aria-hidden="true">↗</i></a>
           <a href="https://apps.apple.com/gb/app/lets-build-my-world/id6790905052"><span>Travel memories</span><b>My World</b><i aria-hidden="true">↗</i></a>
           <a href="https://apps.apple.com/gb/app/lets-build-countdowns/id6777798794"><span>Anticipation</span><b>Countdowns</b><i aria-hidden="true">↗</i></a>
           <a href="https://apps.apple.com/gb/app/lets-build-better-pictures/id6794868739"><span>Photography</span><b>Better Pictures</b><i aria-hidden="true">↗</i></a>
+          <a href="https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962"><span>Coffee</span><b>Better Coffee</b><i aria-hidden="true">↗</i></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap foot"><a class="logo" href="./"><i aria-hidden="true">LB</i><span>Let’s Build Apps <strong>HQ</strong></span></a><p>Independent apps from Let’s Build Apps HQ.<br>© 2026 Let’s Build Apps HQ.</p><div class="footlinks"><a href="https://x.com/letsbuildappshq" rel="me">X</a><a href="https://www.instagram.com/letsbuildappshq/" rel="me">Instagram</a><a href="https://www.youtube.com/@letsbuildappshq" rel="me">YouTube</a><a href="./press/">Press</a><a href="./privacy/">Privacy</a><a href="./support/">Support</a><a href="mailto:support@letsbuildappshq.com">Email</a></div></div></footer>
+  <footer>
+    <div class="wrap foot">
+      <a class="logo" href="./"><i aria-hidden="true">LB</i><span>Let’s Build Apps <strong>HQ</strong></span></a>
+      <p>Independent apps from Let’s Build Apps HQ.<br>© 2026 Let’s Build Apps HQ.</p>
+      <div class="footlinks">
+        <a href="https://x.com/letsbuildappshq" rel="me">X</a>
+        <a href="https://www.instagram.com/letsbuildappshq/" rel="me">Instagram</a>
+        <a href="https://www.youtube.com/@letsbuildappshq" rel="me">YouTube</a>
+        <a href="./press/">Press</a>
+        <a href="./privacy/">Privacy</a>
+        <a href="./support/">Support</a>
+        <a href="mailto:support@letsbuildappshq.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { startAmbient, wireTabs } from './assets/home-interactions.js';
+    (() => {
+      /* Mobile navigation drawer */
+      const menuBtn = document.getElementById('mobile-nav-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const open = drawer.classList.toggle('isOpen');
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.textContent = open ? '✕' : '☰';
+        });
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            drawer.classList.remove('isOpen');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.textContent = '☰';
+          });
+        });
+      }
+
+      /* 3D Coverflow Showroom Data */
+      const deckApps = [
+        {
+          name: 'Let’s Build Better Coffee',
+          meta: 'Coffee · Freshly released on App Store',
+          desc: 'Keep the bean, recipe and result together—then use successful same-bean history to make one explainable adjustment at a time.',
+          icon: './assets/site-v5/icon-coffee.png',
+          cta: 'https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962',
+          accent: '#dc7b41',
+          glow: 'rgba(220,123,65,0.34)'
+        },
+        {
+          name: 'Let’s Build Better Pictures',
+          meta: 'Photography · Available on App Store',
+          desc: 'Choose the subject, lens and light across six camera brands, understand why the setup works, then privately review a frame on-device.',
+          icon: './assets/site-v4/icon-better-pics.png',
+          cta: 'https://apps.apple.com/gb/app/lets-build-better-pictures/id6794868739',
+          accent: '#f0a846',
+          glow: 'rgba(240,168,70,0.34)'
+        },
+        {
+          name: 'Let’s Build My World',
+          meta: 'Travel memories · Available on App Store',
+          desc: 'Turn countries, cities, airports and all 50 US states into routes, timelines, miles, yearbooks and private stories.',
+          icon: './assets/site-v4/icon-my-world.png',
+          cta: 'https://apps.apple.com/gb/app/lets-build-my-world/id6790905052',
+          accent: '#2ec987',
+          glow: 'rgba(46,201,135,0.32)'
+        },
+        {
+          name: 'Let’s Build Sentences',
+          meta: 'Learning · Available on App Store',
+          desc: 'Hear letters, build words, trace shapes and practise complete sentences one friendly writing box at a time—with calm feedback.',
+          icon: './assets/site-v4/icon-sentences.png',
+          cta: 'https://apps.apple.com/gb/app/lets-build-sentences/id6761413051',
+          accent: '#34d399',
+          glow: 'rgba(52,211,153,0.32)'
+        },
+        {
+          name: 'Let’s Build Countdowns',
+          meta: 'Anticipation · Available on App Store',
+          desc: 'Create visual Moments for birthdays, trips and milestones; keep Next Up close with widgets; and turn past countdowns into memories.',
+          icon: './assets/site-v3/icon-countdowns.png',
+          cta: 'https://apps.apple.com/gb/app/lets-build-countdowns/id6777798794',
+          accent: '#f0764a',
+          glow: 'rgba(240,118,74,0.34)'
+        }
+      ];
+
+      let deckIdx = 0;
+      const cards = Array.from(document.querySelectorAll('.coverflowCard'));
+      const pills = Array.from(document.querySelectorAll('.deckPill'));
+      const heroSection = document.getElementById('showroom');
+      const deckIcon = document.getElementById('deck-icon');
+      const deckName = document.getElementById('deck-name');
+      const deckMeta = document.getElementById('deck-meta');
+      const deckDesc = document.getElementById('deck-desc');
+      const deckCta = document.getElementById('deck-cta');
+
+      function updateDeck() {
+        const app = deckApps[deckIdx];
+        const compact = window.innerWidth < 760;
+        const spread = compact ? 94 : 136;
+
+        if (heroSection) {
+          heroSection.style.setProperty('--stage-glow', app.glow);
+        }
+        if (deckIcon) { deckIcon.src = app.icon; deckIcon.alt = app.name + ' icon'; }
+        if (deckName) deckName.textContent = app.name;
+        if (deckMeta) { deckMeta.textContent = app.meta; deckMeta.style.color = app.accent; }
+        if (deckDesc) deckDesc.textContent = app.desc;
+        if (deckCta) deckCta.href = app.cta;
+
+        cards.forEach((card, idx) => {
+          let offset = idx - deckIdx;
+          if (offset > 2) offset -= deckApps.length;
+          if (offset < -2) offset += deckApps.length;
+          const abs = Math.abs(offset);
+          const tx = offset * spread;
+          const tz = -abs * 125;
+          const ry = offset * -28;
+          const scale = 1 - abs * 0.12;
+          card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+          card.style.opacity = abs === 0 ? '1' : abs === 1 ? '0.78' : '0.4';
+          card.style.zIndex = String(10 - abs);
+          card.style.borderColor = abs === 0 ? app.accent : 'rgba(255,255,255,0.16)';
+          card.style.boxShadow = abs === 0 ? `0 28px 64px ${app.glow}` : '0 14px 32px rgba(0,0,0,0.6)';
+        });
+
+        pills.forEach((pill, idx) => {
+          const active = idx === deckIdx;
+          pill.classList.toggle('isActive', active);
+          pill.setAttribute('aria-selected', String(active));
+          pill.tabIndex = active ? 0 : -1;
+          if (active && pill.id) document.getElementById('deck-feature-content')?.setAttribute('aria-labelledby', pill.id);
+          pill.style.setProperty('--pill-accent', deckApps[idx].accent);
+        });
+      }
+
+      cards.forEach((card, idx) => card.addEventListener('click', () => { deckIdx = idx; updateDeck(); }));
+      pills.forEach((pill, idx) => pill.addEventListener('click', () => { deckIdx = idx; updateDeck(); }));
+      document.getElementById('deck-prev')?.addEventListener('click', () => { deckIdx = (deckIdx + deckApps.length - 1) % deckApps.length; updateDeck(); });
+      document.getElementById('deck-next')?.addEventListener('click', () => { deckIdx = (deckIdx + 1) % deckApps.length; updateDeck(); });
+      window.addEventListener('resize', updateDeck);
+      wireTabs(document.getElementById('deck-pills'), document.getElementById('deck-feature-content'), () => deckIdx, index => { deckIdx = index; updateDeck(); });
+
+      updateDeck();
+
+      /* Interactive Darkroom Light Table */
+      const ltData = {
+        coffee: {
+          title: 'Let’s Build Better Coffee',
+          status: 'Live on App Store · Coffee',
+          icon: './assets/site-v5/icon-coffee.png',
+          desc: 'Dial in better espresso, one shot at a time. Keep the bean, recipe and result together—then use successful same-bean history to make one explainable adjustment.',
+          free: 'Manual logging, manual beans, every experience level, basic coaching and full Files backup stay free.',
+          pro: 'Optional Better Coffee Pro (£2.99 monthly, £19.99 annually or £39.99 lifetime in the UK) adds discovery across 34 roaster sources, Coffee Memory, Freshness Runway and Pattern Lab.',
+          privacy: '✓ Local file-backed records · No account, advertising or analytics SDK',
+          primaryLabel: 'Download on App Store ↗',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962',
+          pageHref: './perfect-coffee/',
+          accent: '#dc7b41',
+          shots: [
+            { src: './assets/site-v5/coffee-onboarding.jpg', alt: 'Better Coffee experience-level onboarding' },
+            { src: './assets/site-v5/coffee-beans.jpg', alt: 'Better Coffee roaster discovery screen' }
+          ]
+        },
+        pics: {
+          title: 'Let’s Build Better Pictures',
+          status: 'Live on App Store · Photography',
+          icon: './assets/site-v4/icon-better-pics.png',
+          desc: 'Walk up to the shot with a plan. Choose subject, lens and light across six camera brands, then privately review a frame on your iPhone.',
+          free: 'Shot Coach, one camera, three lenses, unlimited photo imports and the single most useful review recommendation stay free.',
+          pro: 'One-time lifetime Better Pictures Pro unlocks unlimited cameras and lenses, full review evidence, active-plan comparison and Family Sharing.',
+          privacy: '✓ On-device EXIF & image analysis · Original photograph is never uploaded',
+          primaryLabel: 'Download on App Store ↗',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-better-pictures/id6794868739',
+          pageHref: './better-pics/',
+          accent: '#f0a846',
+          shots: [
+            { src: './assets/site-v4/better-pics-01-never-guess.jpg', alt: 'Better Pictures Shot Coach home' },
+            { src: './assets/site-v4/better-pics-03-camera-plan.jpg', alt: 'Better Pictures guided camera plan' }
+          ]
+        },
+        world: {
+          title: 'Let’s Build My World',
+          status: 'Live on App Store · Travel memories',
+          icon: './assets/site-v4/icon-my-world.png',
+          desc: 'Build the story of everywhere you’ve been. Map countries, regions, cities, airports and all 50 US states into routes, timelines, miles and private yearbooks.',
+          free: 'Core personal travel map, places, stats and local-first travel tracking remain free with no account required.',
+          pro: 'Optional My World+ (monthly, annual or lifetime) expands private stories, rich yearbooks and comparing two travel worlds on-device.',
+          privacy: '✓ On-device Photo Discovery · Core experience stays local-first without an account',
+          primaryLabel: 'Download on App Store ↗',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-my-world/id6790905052',
+          pageHref: './my-world/',
+          accent: '#2ec987',
+          shots: [
+            { src: './assets/site-v4/my-world-01-world.jpg', alt: 'My World personal travel map' },
+            { src: './assets/site-v4/my-world-03-globe.jpg', alt: 'My World interactive travel globe' }
+          ]
+        },
+        sentences: {
+          title: 'Let’s Build Sentences',
+          status: 'Live on App Store · Early writing',
+          icon: './assets/site-v4/icon-sentences.png',
+          desc: 'Writing their first sentences should feel exciting. Hear letters, trace shapes and practise complete sentences in large friendly writing boxes.',
+          free: 'Starter sentence practice, child-friendly writing boxes, selectable iOS narrator voices and zero advertising.',
+          pro: 'One-time Premium unlock (no subscription) adds all sentence packs, custom parent-recorded audio prompts and iCloud sync.',
+          privacy: '✓ Zero advertising · Calm child-safe design · Optional Apple iCloud sync',
+          primaryLabel: 'Download on App Store ↗',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-sentences/id6761413051',
+          pageHref: './sentences/',
+          accent: '#34d399',
+          shots: [
+            { src: './assets/site-v4/sentences-1.jpg', alt: 'Let’s Build Sentences handwriting practice' },
+            { src: './assets/site-v4/sentences-5.jpg', alt: 'Let’s Build Sentences narrator voice chooser' }
+          ]
+        },
+        countdowns: {
+          title: 'Let’s Build Countdowns',
+          status: 'Live on App Store · Anticipation',
+          icon: './assets/site-v3/icon-countdowns.png',
+          desc: 'Make waiting feel wonderful. Create visual Moments for birthdays, trips and milestones, keep Next Up close with widgets, and keep memories after the date.',
+          free: 'Visual Moments with icons, colours, Next Up view and Home or Lock Screen widgets.',
+          pro: 'One-time Countdowns Plus adds iCloud sync, shared Moments and Memory Mode—never a subscription.',
+          privacy: '✓ Local-first Moment storage · No advertising or tracking SDK',
+          primaryLabel: 'Download on App Store ↗',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-countdowns/id6777798794',
+          pageHref: './countdowns/',
+          accent: '#f0764a',
+          shots: [
+            { src: './assets/site-v4/countdowns-next.jpg', alt: 'Countdowns Next Up and Moments' },
+            { src: './assets/site-v4/countdowns-list.jpg', alt: 'Countdowns visual Moment list' }
+          ]
+        },
+        'family-trips': {
+          title: 'Let’s Build Family Trips',
+          status: 'Private TestFlight · Shared travel',
+          icon: './assets/site-v4/icon-family-trips.png',
+          desc: 'Every trip detail. Everyone together. Share itineraries, costs, chat, photos and documents inside one invited family space.',
+          free: 'The current private TestFlight is free for invited families with no subscription, paywall or in-app purchase.',
+          pro: 'Sign in with Apple and an EU-hosted Supabase backend keep shared family spaces private to invited members.',
+          privacy: '✓ EU-hosted Supabase · Visible only to invited family members · Zero ad SDKs',
+          primaryLabel: 'Register TestFlight interest →',
+          primaryHref: 'mailto:support@letsbuildappshq.com?subject=TestFlight%20Interest%20-%20Let%27s%20Build%20Family%20Trips',
+          pageHref: './family-trips/',
+          accent: '#38b2c4',
+          shots: [
+            { src: './assets/site-v4/family-trips-trips.jpg', alt: 'Family Trips upcoming trips' },
+            { src: './assets/site-v4/family-trips-itinerary.jpg', alt: 'Family Trips shared itinerary' }
+          ]
+        },
+        'travel-plans': {
+          title: 'Let’s Build Travel Plans',
+          status: 'Available on App Store · Travel planning',
+          icon: './assets/site-v4/icon-travel-plans.png',
+          desc: 'Keep day maps, saved ideas and packing in one private travel journal.',
+          free: 'Plan one trip free, with day-image sharing and backup recovery.',
+          pro: 'One-time Full Version (£3.99 in the UK) unlocks unlimited trips, documents, spending and PDF exports. Previous paid buyers keep full access; Restore purchases is available.',
+          privacy: '✓ Local trip plans · Optional iCloud Drive booking files · Automatic trip sync and chat disabled',
+          primaryLabel: 'Download on the App Store →',
+          primaryHref: 'https://apps.apple.com/gb/app/lets-build-travel-plans/id6808593913',
+          pageHref: './travel-plans/',
+          accent: '#73b86e',
+          shots: [{ src: './assets/site-v4/icon-travel-plans.png', alt: 'Travel Plans app icon — see App Store for current screens' }]
+        },
+        'paw-care': {
+          title: 'Paw Care',
+          status: 'Private TestFlight · Dog care',
+          icon: './assets/site-v4/icon-paw-care.png',
+          desc: 'Know what your dog needs next. Meals, medication, reminders, notes and walks stay together locally, with optional household iCloud sharing.',
+          free: 'The current private TestFlight has no subscription, no account requirement and no advertising.',
+          pro: 'Local iOS reminders and clear daily handover views keep every household member on the same page.',
+          privacy: '✓ Local by default · Optional household CloudKit sharing · Route and sensitive-document privacy controls',
+          primaryLabel: 'Register TestFlight interest →',
+          primaryHref: 'mailto:support@letsbuildappshq.com?subject=TestFlight%20Interest%20-%20Paw%20Care',
+          pageHref: './paw-care/',
+          accent: '#9b82f3',
+          iconOnly: true,
+          shots: [
+            { src: './assets/site-v4/icon-paw-care.png', alt: 'Paw Care app icon' }
+          ]
+        },
+        weddings: {
+          title: 'Let’s Build Weddings',
+          status: 'App Store preparation · Weddings',
+          icon: './assets/site-v3/icon-weddings.png',
+          desc: 'Plan beautifully, together. Timelines, budgets, guests, tables, suppliers, documents and a private Planning Circle in one Wedding HQ.',
+          free: 'Current public details and updates live at the dedicated wedding site.',
+          pro: 'Public purchase terms will be published clearly when the App Store listing is ready.',
+          privacy: '✓ Private Planning Circle · Dedicated privacy details on weddings.letsbuildappshq.com',
+          primaryLabel: 'Visit the wedding site ↗',
+          primaryHref: 'https://weddings.letsbuildappshq.com/',
+          pageHref: 'https://weddings.letsbuildappshq.com/privacy',
+          accent: '#df8292',
+          shots: [
+            { src: './assets/site-v4/weddings-today.jpg', alt: 'Let’s Build Weddings Today planning view' },
+            { src: './assets/site-v4/weddings-budget.jpg', alt: 'Let’s Build Weddings budget view' }
+          ]
+        }
+      };
+
+      let ltKey = 'coffee';
+      let ltMode = 'free';
+      const ltTabs = Array.from(document.querySelectorAll('.ltTab'));
+      const ltPanel = document.getElementById('lt-panel');
+      const ltScreens = document.getElementById('lt-screens');
+      const ltIcon = document.getElementById('lt-icon');
+      const ltStatus = document.getElementById('lt-status');
+      const ltTitle = document.getElementById('lt-title');
+      const ltDesc = document.getElementById('lt-desc');
+      const ltDetail = document.getElementById('lt-detail');
+      const ltPrivacy = document.getElementById('lt-privacy');
+      const ltPrimaryCta = document.getElementById('lt-primary-cta');
+      const ltPageLink = document.getElementById('lt-page-link');
+      const ltModeFree = document.getElementById('lt-mode-free');
+      const ltModePro = document.getElementById('lt-mode-pro');
+
+      function renderLightTable() {
+        const item = ltData[ltKey];
+        if (!item || !ltPanel) return;
+        ltPanel.style.setProperty('--lt-accent', item.accent);
+        ltTabs.forEach((tab) => {
+          const active = tab.dataset.ltKey === ltKey;
+          tab.classList.toggle('isActive', active);
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (active) tab.style.setProperty('--lt-accent', item.accent);
+        });
+        ltScreens.replaceChildren();
+        item.shots.forEach((shot) => {
+          const fig = document.createElement('figure');
+          fig.className = item.iconOnly ? 'ltScreenFrame isIcon' : (item.shots.length === 1 ? 'ltScreenFrame isSingle' : 'ltScreenFrame');
+          const img = document.createElement('img');
+          img.src = shot.src;
+          img.alt = shot.alt;
+          img.loading = 'lazy';
+          fig.appendChild(img);
+          ltScreens.appendChild(fig);
+        });
+        ltIcon.src = item.icon;
+        ltIcon.alt = item.title + ' app icon';
+        ltStatus.textContent = item.status;
+        ltTitle.textContent = item.title;
+        ltDesc.textContent = item.desc;
+        ltDetail.textContent = ltMode === 'free' ? item.free : item.pro;
+        ltPrivacy.textContent = item.privacy;
+        ltPrimaryCta.textContent = item.primaryLabel;
+        ltPrimaryCta.href = item.primaryHref;
+        ltPageLink.href = item.pageHref;
+        ltPageLink.textContent = ltKey === 'weddings' ? 'Privacy details →' : 'Explore full details →';
+        ltModeFree.classList.toggle('isActive', ltMode === 'free');
+        ltModePro.classList.toggle('isActive', ltMode === 'pro');
+        ltModeFree.setAttribute('aria-selected', String(ltMode === 'free'));
+        ltModePro.setAttribute('aria-selected', String(ltMode === 'pro'));
+      }
+
+      ltTabs.forEach((tab) => tab.addEventListener('click', () => { ltKey = tab.dataset.ltKey; renderLightTable(); }));
+      ltModeFree?.addEventListener('click', () => { ltMode = 'free'; renderLightTable(); });
+      ltModePro?.addEventListener('click', () => { ltMode = 'pro'; renderLightTable(); });
+      wireTabs(document.getElementById('lt-dock'), ltPanel, () => ltTabs.findIndex(tab => tab.dataset.ltKey === ltKey), index => { ltKey = ltTabs[index].dataset.ltKey; renderLightTable(); });
+      wireTabs(ltModeFree?.parentElement, document.getElementById('lt-detail'), () => ltMode === 'free' ? 0 : 1, index => { ltMode = index === 0 ? 'free' : 'pro'; renderLightTable(); });
+      renderLightTable();
+
+      /* Subtle Ambient Optical Bokeh Canvas (respects reduced motion) */
+      const canvas = document.getElementById('darkroom-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let orbs = [];
+        if (ctx) startAmbient(canvas, (size, animate) => {
+          if (!orbs.length) orbs = Array.from({length:24}, (_,i) => ({x:Math.random()*size.width,y:Math.random()*size.height,r:3+Math.random()*14,vx:(Math.random()-0.5)*0.24,vy:-0.1-Math.random()*0.25,hue:i%3===0?'232,155,60':i%3===1?'46,201,135':'255,224,180',alpha:0.07+Math.random()*0.2}));
+          ctx.clearRect(0,0,size.width,size.height);
+          for (const o of orbs) {
+            if (animate) o.x += o.vx;
+            if (animate) o.y += o.vy;
+            if (o.y < -20) { o.y = size.height + 20; o.x = Math.random() * size.width; }
+            if (o.x < -20) o.x = size.width + 20;
+            if (o.x > size.width + 20) o.x = -20;
+            const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+            grad.addColorStop(0, `rgba(${o.hue},${o.alpha})`);
+            grad.addColorStop(1, `rgba(${o.hue},0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

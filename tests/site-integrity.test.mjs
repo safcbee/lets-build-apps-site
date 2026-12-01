@@ -17,6 +17,8 @@ const pages = [
   'my-world/index.html',
   'press/index.html',
   'privacy/index.html',
+  'meta/privacy/index.html',
+  'meta/data-deletion/index.html',
   'support/index.html',
   'portaflow/index.html',
 ];
@@ -146,24 +148,23 @@ assert.deepEqual(
 const coffee = read('perfect-coffee/index.html');
 assert.match(coffee, /Essentials stay free/i, 'Better Coffee describes its free essentials');
 assert.match(coffee, /Optional Better Coffee Pro/i, 'Better Coffee describes its optional Pro model');
-assert.match(coffee, /currently in App Store review/i, 'Better Coffee reports its current App Store review state');
+assert.match(coffee, /available now for iPhone/i, 'Better Coffee reports its current public release state');
 assert.match(coffee, /£2\.99 monthly, £19\.99 annually or £39\.99 lifetime/i, 'Better Coffee publishes its confirmed UK Pro prices');
 assert.match(coffee, /34 roaster sources/i, 'Better Coffee publishes the current roaster discovery breadth');
 assert.doesNotMatch(coffee, /No extras to buy/i, 'Better Coffee does not imply there is no purchase');
 assert.match(home, /Optional Better Coffee Pro/, 'homepage describes the Better Coffee Pro model');
-assert.match(home, /id=["']perfect-coffee["'][\s\S]*?In App Store review[\s\S]*?Let’s Build Better Coffee/, 'homepage reports Better Coffee is in App Store review');
+assert.match(home, /id=["']perfect-coffee["'][\s\S]*?Available on App Store[\s\S]*?Let’s Build Better Coffee/, 'homepage reports Better Coffee is available on the App Store');
 
 const travelPlans = read('travel-plans/index.html');
-assert.match(travelPlans, /Plan, Pack, Pay, Paperwork, People/, 'Travel Plans reflects the verified V2 pillars');
-assert.match(travelPlans, /First trip free/, 'Travel Plans explains the V2 free experience');
-assert.match(travelPlans, /Each person who wants Plus subscribes individually/, 'Travel Plans does not repeat the retired family-wide entitlement claim');
-assert.match(travelPlans, /Travel Plans Plus/, 'Travel Plans explains the optional Plus experience');
-
+assert.match(travelPlans, /First trip free/, 'Travel Plans retains the free trip');
+assert.match(travelPlans, /one non-consumable purchase/, 'Travel Plans uses permanent Full Version');
+assert.match(travelPlans, /Previous paid buyers keep full access/, 'previous buyer promise is retained');
+assert.doesNotMatch(travelPlans, /Plus|TestFlight|£2\.99|£19\.99/, 'obsolete subscription and private-launch copy is absent');
 const travelPrivacy = read('travel-plans/privacy/index.html');
-assert.match(travelPrivacy, /does not require an account, Sign in with Apple login or Supabase account/, 'Travel Plans privacy reflects the mounted V2 app');
-assert.match(travelPrivacy, /Apple CloudKit/, 'Travel Plans privacy discloses Plus sync');
-assert.match(travelPrivacy, /Apple Foundation Models/, 'Travel Plans privacy discloses on-device assistance');
-assert.match(travelPrivacy, /covers the current private TestFlight version/, 'Travel Plans privacy reflects the private TestFlight implementation');
+assert.match(travelPrivacy, /does not require an account, Sign in with Apple login or Supabase account/);
+assert.match(travelPrivacy, /CloudKit trip sync.*disabled/);
+assert.match(travelPrivacy, /iCloud Drive/);
+assert.match(travelPrivacy, /including 2\.1\.1/);
 
 const betterPics = read('better-pics/index.html');
 assert.match(betterPics, /Available on App Store/, 'Better Pictures reports its live availability');

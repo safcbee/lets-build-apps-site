@@ -29,11 +29,11 @@ function normaliseName(value) {
     .toLowerCase();
 }
 
-async function lookupApp(appleId, storefront = 'gb') {
+export async function lookupApp(appleId, storefront = 'gb', fetchImpl = fetch) {
   const url = new URL('https://itunes.apple.com/lookup');
   url.searchParams.set('id', appleId);
   url.searchParams.set('country', storefront);
-  const response = await fetch(url, {
+  const response = await fetchImpl(url, {
     headers: { 'user-agent': 'LetsBuildAppsHQ-AppStoreMonitor/1.0' },
     signal: AbortSignal.timeout(15_000),
   });
@@ -45,7 +45,10 @@ async function lookupApp(appleId, storefront = 'gb') {
     name: result.trackName,
     version: result.version,
     url: result.trackViewUrl,
-    price: result.formattedPrice,
+    price: result.formattedPrice ?? null,
+    downloadPrice: typeof result.price === 'number' && Number.isFinite(result.price) && result.price >= 0 ? result.price : null,
+    currency: typeof result.currency === 'string' && /^[A-Z]{3}$/.test(result.currency) ? result.currency : null,
+    storefront: storefront.toLowerCase(),
   };
 }
 
@@ -90,6 +93,16 @@ export function evaluateStatuses(catalog, observations) {
       });
     }
 
+    if (expectedPublic && isPublic) {
+      const review = (type, message) => alerts.push({type, severity: 'review', appKey: app.key, appName: app.name, message});
+      if (!observation.version) review('storefront-version-unavailable', `${app.name}: Apple did not supply a version; matching is unverified.`);
+      else if (app.publicVersion && observation.version !== app.publicVersion) review('storefront-version-changed', `${app.name}: Apple lists v${observation.version}; the catalogue expects v${app.publicVersion}. Review before changing product claims.`);
+      const expected = app.expectedDownloadPrice;
+      if (!expected) review('download-price-expectation-missing', `${app.name}: record a verified storefront download-price expectation. In-app purchase prices are separate.`);
+      else if (!Number.isFinite(observation.downloadPrice) || observation.downloadPrice === null || !observation.currency || !observation.storefront) review('download-price-unavailable', `${app.name}: numeric download price, currency or storefront is unavailable; price matching is unverified.`);
+      else if (expected.storefront !== observation.storefront || expected.currency !== observation.currency || expected.amount !== observation.downloadPrice) review('download-price-changed', `${app.name}: Apple reports ${observation.downloadPrice} ${observation.currency} in ${observation.storefront}; expected ${expected.amount} ${expected.currency} in ${expected.storefront}. Review download price; this does not validate in-app purchases.`);
+    }
+
     return {
       appKey: app.key,
       appName: app.name,
@@ -100,6 +113,10 @@ export function evaluateStatuses(catalog, observations) {
       observedVersion: observation?.version ?? null,
       observedUrl: observation?.url ?? null,
       observedPrice: observation?.price ?? null,
+      observedDownloadPrice: observation?.downloadPrice ?? null,
+      observedCurrency: observation?.currency ?? null,
+      observedStorefront: observation?.storefront ?? null,
+      needsReview: alerts.some(alert => alert.appKey === app.key),
     };
   });
 
@@ -111,7 +128,7 @@ function buildMarkdown({ generatedAt, storefront, statuses, alerts }) {
     const observed = status.isPublic
       ? `${status.observedName} · v${status.observedVersion} · ${status.observedPrice}`
       : 'Not public';
-    const match = status.expectedPublic === status.isPublic ? 'Matches' : 'Action needed';
+    const match = !status.needsReview && status.expectedPublic === status.isPublic ? 'Matches' : 'Action needed';
     return `| ${status.appName} | ${status.expectedStage} | ${observed} | ${match} |`;
   }).join('\n');
 

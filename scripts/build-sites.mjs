@@ -17,6 +17,8 @@ const pages = {
   '/support/': 'public/support/index.html',
   '/press/': 'public/press/index.html',
   '/privacy/': 'public/privacy/index.html',
+  '/meta/privacy/': 'public/meta/privacy/index.html',
+  '/meta/data-deletion/': 'public/meta/data-deletion/index.html',
   '/travel-plans/privacy/': 'public/travel-plans/privacy/index.html',
   '/family-trips/privacy/': 'public/family-trips/privacy/index.html',
 };
@@ -45,9 +47,10 @@ const sourcePages = Object.fromEntries(
     ]),
   ),
 );
+const homeInteractions = (await readFile('public/assets/home-interactions.js', 'utf8')).replace(/export function /g, 'function ');
 const builtPages = {};
 for (const [route, sourceHTML] of Object.entries(sourcePages)) {
-  let html = sourceHTML;
+  let html = sourceHTML.replace("import { startAmbient, wireTabs } from './assets/home-interactions.js';", homeInteractions);
   html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/site-v2\.css">/g, `<style>${css}</style>`);
   html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/sentences-refresh\.css">/g, `<style>${sentencesCss}</style>`);
   html = html.replace(

@@ -12,7 +12,7 @@ test('product pages describe the verified commercial models', () => {
     ['my-world/index.html', /essentials stay free/i, /monthly, annual and lifetime/i],
     ['better-pics/index.html', /Free core\. One-time Pro\./i, /one lifetime purchase/i],
     ['family-trips/index.html', /Free for the whole family/i, /without a subscription or paywall/i],
-    ['travel-plans/index.html', /first trip is free/i, /£2\.99 monthly or £19\.99 annually/i],
+    ['travel-plans/index.html', /one trip is free/i, /£3\.99.*one.time|one.time.*£3\.99/i, /Full Version/i],
     ['paw-care/index.html', /no subscription/i, /no account/i],
     ['perfect-coffee/index.html', /essentials stay free/i, /monthly, annually or with one lifetime purchase/i],
   ];

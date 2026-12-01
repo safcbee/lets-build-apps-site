@@ -82,24 +82,13 @@
 
       <section id="travel-plans-privacy">
         <h2>Let’s Build Travel Plans</h2>
-        <p>The current Travel Plans V2 product is local-first and does not use the Family Trips account or Supabase backend. Its <a href="../travel-plans/privacy/">dedicated privacy policy</a> explains the current TestFlight implementation.</p>
-        <ul>
-          <li><strong>Local data:</strong> the free trip and its planning information are stored in the app’s private Application Support area.</li>
-          <li><strong>Plus iCloud features:</strong> TestFlight build 37 uses Apple CloudKit and CKShare for sync, family trip sharing, chat and document-vault assets.</li>
-          <li><strong>Documents:</strong> files, photos and scans are added only when you choose them. Apple Vision and PDFKit recognise text on the device.</li>
-          <li><strong>On-device assistance:</strong> supported iOS 26 devices use Apple Foundation Models locally for note import and grounded trip checks.</li>
-          <li><strong>Purchases:</strong> monthly or annual Plus is processed by Apple StoreKit and is an individual entitlement, not a family-wide Supabase subscription.</li>
-        </ul>
+        <p>Travel Plans 2.1, including 2.1.1, keeps trip plans on your iPhone without an app account. Read its <a href="../travel-plans/privacy/">dedicated privacy policy</a>.</p>
+        <ul><li><strong>Local journal:</strong> plans, ideas, packing, traveller details, notes and saved trip information stay in private device storage.</li><li><strong>Optional iCloud Drive:</strong> enabled file storage applies to attached booking files. Automatic CloudKit trip sync and chat are disabled.</li><li><strong>Search and sharing:</strong> maps, place/photo searches and external research use the selected providers. Exports leave only through destinations you choose; full backups can include attachments and photos.</li><li><strong>Purchases:</strong> One trip is free; the £3.99 one-time Full Version purchase in the UK and Restore purchases use Apple StoreKit. Apple presents the local price before purchase. Previous paid buyers keep full access; no recurring subscription.</li></ul>
       </section>
-
       <section id="paw-care-privacy">
         <h2>Paw Care</h2>
-        <p>Paw Care does not require an account. Its <a href="../paw-care/privacy/">dedicated privacy policy</a> explains the current local-only implementation.</p>
-        <ul>
-          <li><strong>Local care log:</strong> the dog profile, optional photo, family names, reminders, activity history and walk routes are stored in the app’s private local storage.</li>
-          <li><strong>Location:</strong> when you explicitly start a walk and grant access, iOS location services supply points used to calculate and save that walk’s route and distance. Tracking stops when the walk ends or is cancelled.</li>
-          <li><strong>No app cloud service:</strong> Paw Care has no account, advertising, analytics or app-operated backend and does not currently sync or upload care data.</li>
-        </ul>
+        <p>Households stay local by default. iCloud sync and invited-family sharing are explicit per-household choices in supporting Paw Care builds. Read the <a href="../paw-care/privacy/">dedicated privacy policy</a> before sharing.</p>
+        <ul><li><strong>Care records:</strong> profiles, caregiver/contact information, medication, health records, photos, documents and walks are kept locally and can be shared through Apple CloudKit when enabled.</li><li><strong>Invited participants:</strong> shared household records and permitted attachments are visible according to Apple sharing permissions. Privacy controls can keep precise routes and sensitive documents local.</li><li><strong>Location:</strong> a walk you start can continue while the iPhone is locked; pausing or ending stops location updates.</li><li><strong>Your controls:</strong> export, remove local data, leave a shared household or, as its owner, delete remote CloudKit data. Disabling sync pauses transfers without deleting cloud copies. No advertising or analytics SDKs.</li></ul>
       </section>
 
       <section id="coffee-privacy">

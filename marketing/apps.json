@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-08-09",
+  "updated": "2026-09-17",
   "brand": {
     "name": "Let’s Build Apps HQ",
     "siteUrl": "https://letsbuildappshq.com/",
@@ -13,11 +13,13 @@
       "youtubeHandle": "@letsbuildappshq",
       "youtubeUrl": "https://www.youtube.com/@letsbuildappshq"
     },
-    "owner": "Brian Leary",
-    "copyright": "© 2026 Brian Leary"
+    "owner": "Let’s Build Apps HQ",
+    "copyright": "© 2026 Let’s Build Apps HQ"
   },
   "guardrails": {
-    "humanApprovalRequired": true,
+    "humanApprovalRequired": false,
+    "approvalMode": "standing_policy",
+    "standingPolicyPath": "/Users/bri/projects/Codex Projects/Marketing/config/marketing-policy.json",
     "forbiddenClaims": [
       "awards that have not been verified",
       "user or download numbers that have not been verified",
@@ -33,7 +35,13 @@
       "name": "Let’s Build Sentences",
       "storefrontName": "Let's Build Sentences",
       "appleId": "6761413051",
-      "publicVersion": "1.0.7",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "1.2.2",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/sentences/",
@@ -59,7 +67,11 @@
           "body": "Create a sentence yourself, record your own voice and let the app guide each letter calmly."
         }
       ],
-      "hashtags": ["EarlyWriting", "HandwritingPractice", "ParentingTools"],
+      "hashtags": [
+        "EarlyWriting",
+        "HandwritingPractice",
+        "ParentingTools"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/sentences-1.jpg",
@@ -76,7 +88,13 @@
       "name": "Let’s Build My World",
       "storefrontName": "Let's Build My World",
       "appleId": "6790905052",
-      "publicVersion": "1.0",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "1.1.2",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/my-world/",
@@ -102,7 +120,11 @@
           "body": "Build a private map, retrace the route and see how the places fit together over time."
         }
       ],
-      "hashtags": ["TravelMemories", "TravelMap", "iPhoneApps"],
+      "hashtags": [
+        "TravelMemories",
+        "TravelMap",
+        "iPhoneApps"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/my-world-01-world.jpg",
@@ -123,7 +145,13 @@
       "name": "Let’s Build Countdowns",
       "storefrontName": "Let's Build Countdowns",
       "appleId": "6777798794",
-      "publicVersion": "1.1",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "1.2",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/countdowns/",
@@ -149,7 +177,11 @@
           "body": "Put it on the Home or Lock Screen so the anticipation stays close without taking over the day."
         }
       ],
-      "hashtags": ["FamilyMoments", "CountdownApp", "LookingForwardTo"],
+      "hashtags": [
+        "FamilyMoments",
+        "CountdownApp",
+        "LookingForwardTo"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/countdowns-next.jpg",
@@ -166,7 +198,13 @@
       "name": "Let’s Build Better Pictures",
       "storefrontName": "Let’s Build Better Pictures",
       "appleId": "6794868739",
-      "publicVersion": "1.0",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "1.1",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/better-pics/",
@@ -192,7 +230,11 @@
           "body": "Start with a guided camera plan, take the frame and privately review what to change next."
         }
       ],
-      "hashtags": ["PhotographyTips", "CameraSettings", "LearnPhotography"],
+      "hashtags": [
+        "PhotographyTips",
+        "CameraSettings",
+        "LearnPhotography"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/better-pics-01-never-guess.jpg",
@@ -213,16 +255,22 @@
       "name": "Let’s Build Better Coffee",
       "storefrontName": "Let's Build Better Coffee",
       "appleId": "6785081962",
-      "publicVersion": null,
-      "stage": "review",
-      "stageLabel": "In App Store review",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "1.0.1",
+      "stage": "live",
+      "stageLabel": "Available on the App Store",
       "sitePath": "/perfect-coffee/",
-      "appStoreUrl": null,
+      "appStoreUrl": "https://apps.apple.com/gb/app/lets-build-better-coffee/id6785081962",
       "category": "Coffee",
       "audience": "Home espresso makers who want to understand and repeat a better shot",
       "promise": "Move from bean shelf to guided pull, then make one explainable adjustment using successful same-bean history.",
       "commercialModel": "Manual logging and core guidance stay free; optional Better Coffee Pro is monthly, annual or lifetime.",
-      "ctaLabel": "Follow the release",
+      "ctaLabel": "Download on the App Store",
       "claims": [
         "Choose an experience level and follow a complete espresso setup and shot workflow.",
         "Successful same-bean history supports one clear next adjustment.",
@@ -235,19 +283,19 @@
           "body": "Better Coffee keeps the bean, recipe and result together so the next change has a reason."
         }
       ],
-      "hashtags": ["HomeBarista", "Espresso", "CoffeeJournal"],
+      "hashtags": [
+        "HomeBarista",
+        "Espresso",
+        "CoffeeJournal"
+      ],
       "approvedAssets": [
         {
-          "path": "/assets/site-v5/coffee-home.jpg",
-          "alt": "Let’s Build Better Coffee dial-in home screen"
+          "path": "/assets/site-v5/coffee-onboarding.jpg",
+          "alt": "Let’s Build Better Coffee experience-level onboarding"
         },
         {
-          "path": "/assets/site-v5/coffee-log.jpg",
-          "alt": "Let’s Build Better Coffee guided shot workflow"
-        },
-        {
-          "path": "/assets/site-v5/coffee-history.jpg",
-          "alt": "Let’s Build Better Coffee shot history"
+          "path": "/assets/site-v5/coffee-beans.jpg",
+          "alt": "Let’s Build Better Coffee roaster discovery screen"
         }
       ]
     },
@@ -278,7 +326,11 @@
           "body": "Keep the itinerary, costs, chat, photographs and documents beside the family trip they belong to."
         }
       ],
-      "hashtags": ["FamilyTravel", "TripPlanning", "TestFlight"],
+      "hashtags": [
+        "FamilyTravel",
+        "TripPlanning",
+        "TestFlight"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/family-trips-trips.jpg",
@@ -294,22 +346,28 @@
       "key": "travel-plans",
       "name": "Let’s Build Travel Plans",
       "storefrontName": "Let's Build Travel Plans",
-      "appleId": "6770116855",
-      "publicVersion": null,
-      "stage": "private-testflight",
-      "stageLabel": "Private TestFlight",
+      "appleId": "6808593913",
+      "expectedDownloadPrice": {
+        "amount": 0,
+        "currency": "GBP",
+        "storefront": "gb",
+        "verifiedOn": "2026-11-30"
+      },
+      "publicVersion": "2.1.1",
+      "stage": "live",
+      "stageLabel": "Available on App Store",
       "sitePath": "/travel-plans/",
-      "appStoreUrl": null,
-      "category": "Trip readiness",
+      "appStoreUrl": "https://apps.apple.com/gb/app/lets-build-travel-plans/id6808593913",
+      "category": "Travel planning",
       "audience": "Family trip planners who want to know what is sorted and what still needs attention",
-      "promise": "Bring Plan, Pack, Pay, Paperwork and People into one calm Trip Ready view.",
-      "commercialModel": "The first trip is free; optional individual Plus is £2.99 monthly or £19.99 annually in the current plan.",
-      "ctaLabel": "Register TestFlight interest",
+      "promise": "Keep day maps, saved ideas and packing together in a private travel journal.",
+      "commercialModel": "One trip is free. A £3.99 one-time Full Version purchase in the UK unlocks unlimited trips, booking documents, spending and PDF exports. Apple shows the local price; no subscription. Previous paid buyers keep full access.",
+      "ctaLabel": "Download on the App Store",
       "claims": [
-        "The first trip works locally without a Travel Plans account.",
-        "Five planning pillars feed one honest Trip Ready view and next action.",
-        "Plus adds Apple CloudKit sync, sharing, chat and document storage.",
-        "Each person who wants Plus subscribes individually through Apple."
+        "Plan one trip with maps, saved ideas, packing and day-image sharing for free.",
+        "Full Version is a £3.99 one-time non-consumable purchase in the UK with Restore purchases; previous paid buyers keep full access.",
+        "Trip plans stay on the iPhone; automatic CloudKit trip sync and chat are disabled.",
+        "Optional iCloud Drive stores attached booking files only when enabled."
       ],
       "angles": [
         {
@@ -317,15 +375,15 @@
           "body": "Plan, Pack, Pay, Paperwork and People become one clear Trip Ready view."
         }
       ],
-      "hashtags": ["TravelPlanning", "FamilyTravel", "TestFlight"],
+      "hashtags": [
+        "TravelPlanning",
+        "PackingList",
+        "TravelJournal"
+      ],
       "approvedAssets": [
         {
-          "path": "/assets/site-v4/travel-plans-ready.jpg",
-          "alt": "Let’s Build Travel Plans Trip Ready dashboard"
-        },
-        {
-          "path": "/assets/site-v4/travel-plans-itinerary.jpg",
-          "alt": "Let’s Build Travel Plans day-by-day itinerary"
+          "path": "/assets/site-v4/icon-travel-plans.png",
+          "alt": "Let’s Build Travel Plans app icon"
         }
       ]
     },
@@ -341,14 +399,14 @@
       "appStoreUrl": null,
       "category": "Dog care",
       "audience": "Dog households that need a clear handover for meals, medication, notes and walks",
-      "promise": "Keep the next care need visible in one private local iPhone log.",
+      "promise": "Keep the next care need visible locally, with optional invited-household sharing.",
       "commercialModel": "The current private TestFlight has no subscription or advertising.",
       "ctaLabel": "Register TestFlight interest",
       "claims": [
         "Meals, medication, reminders, notes and walks stay together in one Today view.",
-        "Care data is stored in the app’s private local storage without an app account.",
-        "GPS records a route only during a walk the user chooses to start.",
-        "Local reminders are scheduled through iOS on the device."
+        "Households stay local by default; iCloud sync or an invited family share is an explicit per-household choice.",
+        "User-started GPS walks can continue while the iPhone is locked; pausing or ending stops updates.",
+        "Household privacy controls govern photos, routes and sensitive documents shared through CloudKit."
       ],
       "angles": [
         {
@@ -356,7 +414,11 @@
           "body": "Keep meals, medication, notes and walks in one calm local care log on iPhone."
         }
       ],
-      "hashtags": ["DogCare", "PetCare", "TestFlight"],
+      "hashtags": [
+        "DogCare",
+        "PetCare",
+        "TestFlight"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/icon-paw-care.png",
@@ -390,7 +452,11 @@
           "body": "Bring the practical wedding plan and the people helping with it into one calm Wedding HQ."
         }
       ],
-      "hashtags": ["WeddingPlanning", "WeddingApp", "PlanningTogether"],
+      "hashtags": [
+        "WeddingPlanning",
+        "WeddingApp",
+        "PlanningTogether"
+      ],
       "approvedAssets": [
         {
           "path": "/assets/site-v4/weddings-today.jpg",
