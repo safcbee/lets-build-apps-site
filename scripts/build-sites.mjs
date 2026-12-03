@@ -20,7 +20,6 @@ const pages = {
   '/better-pics/privacy/': 'public/better-pics/privacy/index.html',
   '/support/': 'public/support/index.html',
   '/testflight/': 'public/testflight/index.html',
-  '/press/': 'public/press/index.html',
   '/privacy/': 'public/privacy/index.html',
   '/travel-plans/privacy/': 'public/travel-plans/privacy/index.html',
   '/family-trips/privacy/': 'public/family-trips/privacy/index.html',
@@ -118,6 +117,9 @@ export default {
     }
     if (url.pathname === '/portaflow' || url.pathname === '/portaflow/') {
       return Response.redirect(new URL('/perfect-coffee/', url), 302);
+    }
+    if (url.pathname === '/press' || url.pathname === '/press/') {
+      return Response.redirect(new URL('/', url), 301);
     }
     const route = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
     const html = PAGES[route];

@@ -9,6 +9,7 @@ const publishPath = fileURLToPath(new URL('../public/', import.meta.url));
 const requiredFiles = [
   '404.html',
   '_headers',
+  '_redirects',
   'index.html',
   'CNAME',
   'apple-touch-icon.png',
@@ -30,7 +31,6 @@ const requiredFiles = [
   'better-pics/index.html',
   'better-pics/privacy/index.html',
   'my-world/index.html',
-  'press/index.html',
   'robots.txt',
   'sitemap.xml',
   'support/index.html',
@@ -40,6 +40,7 @@ const requiredFiles = [
 const allowedTopLevelEntries = new Set([
   '404.html',
   '_headers',
+  '_redirects',
   'CNAME',
   'apple-touch-icon.png',
   'assets',
@@ -50,7 +51,6 @@ const allowedTopLevelEntries = new Set([
   'favicon.ico',
   'my-world',
   'paw-care',
-  'press',
   'index.html',
   'og-editorial.png',
   'og.png',

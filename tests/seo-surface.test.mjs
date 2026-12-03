@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const root = new URL('../public/', import.meta.url);
@@ -18,12 +18,12 @@ test('robots exposes the root sitemap', () => {
   assert.match(robots, /^Sitemap: https:\/\/letsbuildappshq\.com\/sitemap\.xml$/m);
 });
 
-test('sitemap lists canonical public pages and excludes the legacy redirect', () => {
+test('sitemap lists canonical public pages and excludes legacy redirects', () => {
   const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
-  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/family-memories/', '/family-memories/privacy/', '/press/', '/privacy/', '/support/', '/testflight/']) {
+  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/family-memories/', '/family-memories/privacy/', '/privacy/', '/support/', '/testflight/']) {
     assert.match(sitemap, new RegExp(`<loc>https://letsbuildappshq\\.com${route.replaceAll('/', '\\/')}</loc>`));
   }
-  assert.doesNotMatch(sitemap, /\/portaflow\//);
+  assert.doesNotMatch(sitemap, /\/portaflow\/|\/press\//);
 });
 
 test('every live app page has canonical, social, Smart App Banner and software metadata', () => {
@@ -40,18 +40,9 @@ test('every live app page has canonical, social, Smart App Banner and software m
   }
 });
 
-test('press desk contains only current public App Store links and omits the retired assets section', () => {
-  const press = readFileSync(new URL('press/index.html', root), 'utf8');
-  assert.match(press, /Six apps are available on the App Store/);
-  assert.equal((press.match(/https:\/\/apps\.apple\.com\/gb\/app\//g) || []).length, 6);
-  assert.doesNotMatch(press, /placeholder|award-winning|five-star|testimonial/i);
-  assert.doesNotMatch(press, /id="assets"|href="#assets"|class="assetDesk"/);
-  assert.doesNotMatch(press, /Download the originals below|assets\/social\/lets-build-apps-hq-/);
-  for (const screen of [
-    'nightfall/site-v4-countdowns-next-480.webp',
-    'nightfall/site-v4-better-pics-03-camera-plan-480.webp',
-    'nightfall/site-v4-my-world-02-story-480.webp',
-  ]) {
-    assert.match(press, new RegExp(screen.replaceAll('/', '\\/')));
-  }
+test('retired press route is removed and redirected cleanly to the homepage', () => {
+  assert.equal(existsSync(new URL('press/index.html', root)), false);
+  const redirects = readFileSync(new URL('_redirects', root), 'utf8');
+  assert.match(redirects, /^\/press \/ 301$/m);
+  assert.match(redirects, /^\/press\/ \/ 301$/m);
 });

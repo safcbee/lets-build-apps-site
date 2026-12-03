@@ -13,7 +13,7 @@ assert.match(visibleText, /Small apps\. Big everyday\./, 'production homepage ha
 assert.match(html, /href=["']#products["']/, 'homepage has a products anchor CTA');
 assert.match(html, /href=["']#in-the-works["']/, 'homepage links to the pre-release catalogue');
 assert.match(html, /href=["']#download["']|id=["']download["']/, 'homepage has a live-app download section');
-assert.match(html, /href=["']\.\/press\/["']/, 'homepage exposes the press and creator desk');
+assert.doesNotMatch(html, /href=["']\.\/press\/["']/, 'homepage does not link to retired press page');
 
 for (const id of ['sentences', 'countdowns', 'my-world', 'family-memories', 'travel-plans', 'paw-care', 'perfect-coffee', 'better-pics', 'weddings']) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `homepage exposes ${id} product section`);

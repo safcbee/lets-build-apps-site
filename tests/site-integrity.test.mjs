@@ -17,7 +17,6 @@ const pages = [
   'better-pics/index.html',
   'better-pics/privacy/index.html',
   'my-world/index.html',
-  'press/index.html',
   'privacy/index.html',
   'support/index.html',
   'testflight/index.html',
@@ -104,7 +103,7 @@ for (const page of appPages) {
 const home = read('index.html');
 assert.match(home, /href=["']\.\/support\/["']/, 'homepage links to support');
 assert.match(home, /href=["']\.\/privacy\/["']/, 'homepage links to Privacy');
-assert.match(home, /href=["']\.\/press\/["']/, 'homepage links to the press and creator desk');
+assert.doesNotMatch(home, /href=["']\.\/press\/["']/, 'homepage does not link to retired press page');
 assert.match(home, /href=["']https:\/\/x\.com\/letsbuildappshq["']/, 'homepage links to the verified X profile');
 assert.match(home, /href=["']https:\/\/www\.instagram\.com\/letsbuildappshq\/["']/, 'homepage links to the verified Instagram profile');
 assert.match(home, /href=["']https:\/\/www\.youtube\.com\/@letsbuildappshq["']/, 'homepage links to the verified YouTube channel');

@@ -150,7 +150,7 @@ ${lightTableSection}
 <section class="hq-download" id="download"><div class="hq-sectionhead"><h2>Make one of them yours.</h2><p>Six apps available now on the App Store.</p></div><div class="downloadList">${live.map(a => `<a href="${a.appStoreUrl}"><span>${escape(a.category)}</span><b>${a.short}</b><i aria-hidden="true">↗</i></a>`).join('')}</div></section>
 <section class="hq-follow" id="follow"><p class="hq-eyebrow">Follow the build</p><h2>The small details. As they happen.</h2><div><a href="https://x.com/letsbuildappshq" rel="me">X ↗</a><a href="https://www.instagram.com/letsbuildappshq/" rel="me">Instagram ↗</a><a href="https://www.youtube.com/@letsbuildappshq" rel="me">YouTube ↗</a></div></section>
 </main>
-<footer class="hq-footer"><span>© 2026 Let’s Build Apps HQ</span><div><a href="./testflight/">TestFlight</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="./press/">Press</a></div></footer>
+<footer class="hq-footer"><span>© 2026 Let’s Build Apps HQ</span><div><a href="./testflight/">TestFlight</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></div></footer>
 </div><dialog class="hq-dialog" aria-labelledby="hq-detail-title"><div class="hq-dialogbar"><span>A closer look</span><button type="button" class="hq-close" aria-label="Close product preview">×</button></div><div class="hq-detail"></div></dialog>
 <script type="application/json" id="site-catalogue">${json}</script>
 <script type="application/json" id="light-table-catalogue">${ltJson}</script>
