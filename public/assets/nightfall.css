@@ -449,17 +449,26 @@ body.nightfall .hq-download {
   background: radial-gradient(circle at 50% 0%, rgba(232, 155, 60, 0.12), transparent 55%), var(--hq-bg-elevated);
   border-top: 1px solid var(--hq-line);
 }
-body.nightfall .downloadList { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+body.nightfall .downloadList { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0; }
 body.nightfall .downloadList a {
-  display: flex; flex-direction: column; gap: 14px; padding: 24px 22px;
-  border: 1px solid var(--hq-line); border-radius: 20px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--hq-line); border-radius: 18px;
   background: var(--hq-panel);
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
-body.nightfall .downloadList a:hover { background: var(--hq-panel-2); border-color: var(--hq-accent); transform: translateY(-4px); }
-body.nightfall .downloadList span { font-family: var(--kd-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hq-muted); }
-body.nightfall .downloadList b { font-size: 21px; font-weight: 700; font-family: 'Manrope', sans-serif; line-height: 1.2; }
-body.nightfall .downloadList i { font-style: normal; font-size: 20px; color: var(--hq-accent); margin-top: auto; }
+body.nightfall .downloadList a:hover { background: var(--hq-panel-2); border-color: var(--hq-accent); transform: translateY(-3px); }
+body.nightfall .downloadList .downloadIcon {
+  width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  display: block;
+}
+body.nightfall .downloadList a > div { min-width: 0; }
+body.nightfall .downloadList span { display: block; margin-bottom: 3px; font-family: var(--kd-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hq-muted); }
+body.nightfall .downloadList b { display: block; font-size: 18.5px; font-weight: 700; font-family: 'Manrope', sans-serif; line-height: 1.2; color: var(--hq-ink); }
+body.nightfall .downloadList i { font-style: normal; font-size: 19px; color: var(--hq-accent); transition: transform 0.2s ease; }
+body.nightfall .downloadList a:hover i { transform: translate(2px, -2px); }
 
 body.nightfall .hq-follow { padding: 72px max(5%, calc((100% - 1260px) / 2)); text-align: center; border-top: 1px solid var(--hq-line); }
 body.nightfall .hq-follow .hq-eyebrow { justify-content: center; margin-bottom: 16px; }

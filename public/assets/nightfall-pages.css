@@ -336,6 +336,12 @@ body.nightfall .ctaSection { border-radius: 0; border-inline: 0; border-bottom: 
 body.nightfall .ctaBox, body.nightfall .final-card { padding: 42px; }
 body.nightfall :is(.pressHero, .pressApp, .assetCard, .pressBoilerplate) { background: var(--hq-panel); border-color: var(--hq-line); box-shadow: none; border-radius: 20px; }
 body.nightfall .pressHero { border-radius: 0; background: var(--hq-bg); }
+body.nightfall .manifesto { background: var(--hq-bg-elevated); color: var(--hq-ink); border-color: var(--hq-line); }
+body.nightfall .manifesto h2 { color: var(--hq-ink); }
+body.nightfall .principles { border-top-color: var(--hq-line); }
+body.nightfall .principles li { border-bottom-color: var(--hq-line); }
+body.nightfall .principles b { color: var(--hq-ink); }
+body.nightfall .principles p { color: var(--hq-muted); }
 body.nightfall .pressStatus { color: #6ee7b7; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
 body.nightfall .pressBoilerplate p { font-family: var(--kd-editorial); font-size: 1.25rem; color: var(--hq-ink); }
 body.nightfall .assetImage { background: #0a0d14; border-color: var(--hq-line); }

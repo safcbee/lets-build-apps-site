@@ -40,23 +40,18 @@ test('every live app page has canonical, social, Smart App Banner and software m
   }
 });
 
-test('press desk contains only current public App Store links and current approved screens', () => {
+test('press desk contains only current public App Store links and omits the retired assets section', () => {
   const press = readFileSync(new URL('press/index.html', root), 'utf8');
   assert.match(press, /Six apps are available on the App Store/);
   assert.equal((press.match(/https:\/\/apps\.apple\.com\/gb\/app\//g) || []).length, 6);
   assert.doesNotMatch(press, /placeholder|award-winning|five-star|testimonial/i);
-  for (const asset of [
-    'site-v4/sentences-1.jpg',
-    'site-v4/my-world-01-world.jpg',
-    'site-v4/countdowns-next.jpg',
-    'site-v4/better-pics-03-camera-plan.jpg',
+  assert.doesNotMatch(press, /id="assets"|href="#assets"|class="assetDesk"/);
+  assert.doesNotMatch(press, /Download the originals below|assets\/social\/lets-build-apps-hq-/);
+  for (const screen of [
+    'nightfall/site-v4-countdowns-next-480.webp',
+    'nightfall/site-v4-better-pics-03-camera-plan-480.webp',
+    'nightfall/site-v4-my-world-02-story-480.webp',
   ]) {
-    assert.match(press, new RegExp(asset.replaceAll('/', '\\/')));
-  }
-  for (const asset of [
-    'assets/social/lets-build-apps-hq-x-header.png',
-    'assets/social/lets-build-apps-hq-instagram-banner-4x5.png',
-  ]) {
-    assert.match(press, new RegExp(asset.replaceAll('/', '\\/')));
+    assert.match(press, new RegExp(screen.replaceAll('/', '\\/')));
   }
 });
