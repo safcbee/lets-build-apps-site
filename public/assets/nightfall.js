@@ -94,6 +94,41 @@
   const apps = JSON.parse(catalogueNode.textContent);
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+  // Interactive 1-Screen Spotlight Switcher
+  const spSection = document.querySelector('.sp-section');
+  const spTabs = Array.from(document.querySelectorAll('.sp-tab[data-spotlight]'));
+  const spPanels = Array.from(document.querySelectorAll('.sp-panel[role="tabpanel"]'));
+  if (spSection && spTabs.length && spPanels.length) {
+    const spCounter = document.getElementById('sp-counter');
+    let spIdx = 0;
+    function showSpotlight(nextIdx) {
+      spIdx = (nextIdx + spTabs.length) % spTabs.length;
+      const tab = spTabs[spIdx];
+      const targetId = tab.dataset.spotlight;
+      if (tab.dataset.accent) spSection.style.setProperty('--spot-accent', tab.dataset.accent);
+      if (tab.dataset.glow) spSection.style.setProperty('--spot-glow', tab.dataset.glow);
+      spTabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === spIdx)));
+      spPanels.forEach(p => { p.hidden = p.id !== targetId; });
+      if (spCounter) spCounter.textContent = `${String(spIdx + 1).padStart(2, '0')} / ${String(spTabs.length).padStart(2, '0')}`;
+    }
+    spTabs.forEach((btn, i) => btn.addEventListener('click', () => showSpotlight(i)));
+    document.getElementById('sp-prev')?.addEventListener('click', () => showSpotlight(spIdx - 1));
+    document.getElementById('sp-next')?.addEventListener('click', () => showSpotlight(spIdx + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') showSpotlight(spIdx + 1);
+      if (e.key === 'ArrowLeft') showSpotlight(spIdx - 1);
+    });
+    function syncFromHash() {
+      const id = location.hash.slice(1);
+      const matchIdx = spTabs.findIndex(t => t.dataset.spotlight === id);
+      if (matchIdx >= 0) showSpotlight(matchIdx);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    showSpotlight(0);
+    syncFromHash();
+  }
+
   // Category filters
   const filters = document.querySelector('.hq-filters');
   if (filters) {
