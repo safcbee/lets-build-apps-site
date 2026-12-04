@@ -23,6 +23,13 @@ const pages = {
   '/privacy/': 'public/privacy/index.html',
   '/travel-plans/privacy/': 'public/travel-plans/privacy/index.html',
   '/family-trips/privacy/': 'public/family-trips/privacy/index.html',
+  '/guides/': 'public/guides/index.html',
+  '/guides/uk-family-holiday-packing-and-itinerary-guide/': 'public/guides/uk-family-holiday-packing-and-itinerary-guide/index.html',
+  '/guides/private-travel-map-and-memory-journal-guide/': 'public/guides/private-travel-map-and-memory-journal-guide/index.html',
+  '/guides/calm-uk-handwriting-and-sentence-practice-guide/': 'public/guides/calm-uk-handwriting-and-sentence-practice-guide/index.html',
+  '/guides/family-countdowns-and-milestone-widgets-guide/': 'public/guides/family-countdowns-and-milestone-widgets-guide/index.html',
+  '/guides/camera-starting-settings-for-kids-pets-and-changing-light/': 'public/guides/camera-starting-settings-for-kids-pets-and-changing-light/index.html',
+  '/guides/home-espresso-dial-in-guide/': 'public/guides/home-espresso-dial-in-guide/index.html',
 };
 
 await rm('dist', { recursive: true, force: true });

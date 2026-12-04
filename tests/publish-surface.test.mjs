@@ -58,6 +58,7 @@ const allowedTopLevelEntries = new Set([
   'portaflow',
   'privacy',
   'sentences',
+  'guides',
   'robots.txt',
   'sitemap.xml',
   'support',
