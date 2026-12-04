@@ -49,15 +49,20 @@
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!orbs.length) {
-        orbs = Array.from({ length: 24 }, (_, i) => ({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: 3 + Math.random() * 14,
-          vx: (Math.random() - 0.5) * 0.24,
-          vy: -0.1 - Math.random() * 0.24,
-          hue: i % 3 === 0 ? '232,155,60' : i % 3 === 1 ? '52,211,153' : '255,224,180',
-          alpha: 0.08 + Math.random() * 0.2,
-        }));
+        const palette = ['242,248,255', '242,248,255', '242,248,255', '244,204,122', '56,196,138', '214,84,96'];
+        orbs = Array.from({ length: 42 }, (_, i) => {
+          const isSnow = i % 6 < 3;
+          return {
+            x: Math.random() * rect.width,
+            y: Math.random() * rect.height,
+            r: isSnow ? 1.8 + Math.random() * 2.8 : 5 + Math.random() * 12,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: isSnow ? 0.34 + Math.random() * 0.44 : 0.14 + Math.random() * 0.2,
+            phase: Math.random() * Math.PI * 2,
+            hue: palette[i % palette.length],
+            alpha: isSnow ? 0.34 + Math.random() * 0.34 : 0.1 + Math.random() * 0.16,
+          };
+        });
       }
     }
     resizeCanvas();
@@ -70,9 +75,10 @@
         const rect = canvas.getBoundingClientRect();
         ctx.clearRect(0, 0, rect.width, rect.height);
         for (const o of orbs) {
-          o.x += o.vx;
+          o.phase += 0.015;
+          o.x += o.vx + Math.sin(o.phase) * 0.2;
           o.y += o.vy;
-          if (o.y < -20) { o.y = rect.height + 20; o.x = Math.random() * rect.width; }
+          if (o.y > rect.height + 20) { o.y = -20; o.x = Math.random() * rect.width; }
           if (o.x < -20) o.x = rect.width + 20;
           if (o.x > rect.width + 20) o.x = -20;
           const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
