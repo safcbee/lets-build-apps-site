@@ -19,10 +19,20 @@ test('guides hub and all 6 SEO guide pages exist with canonical, Smart App Banne
 
   for (const [slug, appleId] of guides) {
     const html = readFileSync(new URL(`guides/${slug}/index.html`, root), 'utf8');
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://letsbuildappshq\.com/guides/${slug}/">`));
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://letsbuildappshq\\.com/guides/${slug}/">`));
     assert.match(html, new RegExp(`<meta name="apple-itunes-app" content="app-id=${appleId}">`));
     assert.match(html, /"@type":\s*"FAQPage"/);
     assert.doesNotMatch(html, /apps\.leary\.cloud|aggregateRating|reviewRating/);
-    assert.match(sitemap, new RegExp(`https://letsbuildappshq\.com/guides/${slug}/`));
+    assert.match(sitemap, new RegExp(`https://letsbuildappshq\\.com/guides/${slug}/`));
+    assert.match(html, /https:\/\/www\.instagram\.com\/letsbuildappshq\//);
+    assert.match(html, /https:\/\/www\.tiktok\.com\/@letsbuildappshq/);
+    assert.match(html, /https:\/\/x\.com\/letsbuildappshq/);
+  }
+
+  for (const page of ['index.html', 'guides/index.html']) {
+    const html = readFileSync(new URL(page, root), 'utf8');
+    assert.match(html, /https:\/\/www\.instagram\.com\/letsbuildappshq\//);
+    assert.match(html, /https:\/\/www\.tiktok\.com\/@letsbuildappshq/);
+    assert.match(html, /https:\/\/x\.com\/letsbuildappshq/);
   }
 });
