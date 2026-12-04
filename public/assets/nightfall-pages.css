@@ -726,10 +726,24 @@ body.nightfall main::before {
   letter-spacing: 0.025em;
   line-height: 1.4;
 }
-body.nightfall main.privacyWrap::before {
+body.nightfall main.privacyWrap::before,
+body.nightfall main.hq-catalogue::before {
   display: block;
   width: fit-content;
   margin-bottom: 22px;
+  padding: 7px 15px;
+  border: 1px solid rgba(242, 201, 120, 0.28);
+  border-radius: 999px;
+  text-align: left;
+}
+body.nightfall main#main.support-layout {
+  row-gap: 28px;
+  padding-top: 34px;
+}
+body.nightfall main#main.support-layout::before {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: fit-content;
   padding: 7px 15px;
   border: 1px solid rgba(242, 201, 120, 0.28);
   border-radius: 999px;
