@@ -190,7 +190,7 @@ test('analytics is cookieless and fails silently when Umami is unavailable', () 
   });
 });
 
-test('every live non-redirect public HTML page loads Umami Cloud and analytics.js', () => {
+test('every live non-redirect public HTML page loads first-party Umami and analytics.js', () => {
   const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
   const htmlFiles = walk(publicDir)
     .filter((f) => f.endsWith('.html') && !f.endsWith('/portaflow/index.html'))
@@ -210,8 +210,8 @@ test('every live non-redirect public HTML page loads Umami Cloud and analytics.j
 
     assert.match(
       html,
-      /<script defer src="https:\/\/cloud\.umami\.is\/script\.js" data-website-id="855207c2-2ad0-4507-94b5-82669766a37c" data-domains="letsbuildappshq\.com,www\.letsbuildappshq\.com"><\/script>/,
-      `${rel} includes domain-scoped Umami Cloud script`,
+      /<script defer src="https:\/\/metrics\.letsbuildappshq\.com\/script\.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq\.com,www\.letsbuildappshq\.com"><\/script>/,
+      `${rel} includes domain-scoped first-party Umami script`,
     );
     assert.ok(
       html.includes(`<script defer src="${expectedSrc}"></script>`),
@@ -220,6 +220,7 @@ test('every live non-redirect public HTML page loads Umami Cloud and analytics.j
   }
 
   const privacy = readFileSync(new URL('privacy/index.html', root), 'utf8');
-  assert.match(privacy, /Umami Cloud \(EU\)/);
+  assert.match(privacy, /self-hosted.*Umami/i);
+  assert.match(privacy, /metrics\.letsbuildappshq\.com/);
   assert.match(privacy, /without setting cookies/i);
 });

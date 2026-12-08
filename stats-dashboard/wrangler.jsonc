@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lets-build-stats-dashboard",
+  "account_id": "bd90020e411d9c3cf5a15df37d8af0c9",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "stats.letsbuildappshq.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "SITE_NAME": "Let’s Build Apps HQ",
+    "SITE_DOMAIN": "letsbuildappshq.com",
+    "UMAMI_WEBSITE_ID": "fab9ea66-0dc3-4c96-8ee6-5e44e3d76300",
+    "UMAMI_API_BASE": "https://metrics.letsbuildappshq.com/api",
+    "DEFAULT_TIMEZONE": "Europe/London",
+    "ACCESS_TEAM_DOMAIN": "safcmedia.cloudflareaccess.com",
+    "ACCESS_AUD": "57ce71e423d09685abe2b4ecbf3452552a877efc00a0b644534f628405881278"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

@@ -136,7 +136,7 @@ const html = `<!doctype html>
   <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@letsbuildappshq">
   <link rel="stylesheet" href="./assets/nightfall.css"><link rel="stylesheet" href="./assets/nightfall-pages.css"><script src="./assets/nightfall.js" defer></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="855207c2-2ad0-4507-94b5-82669766a37c" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
+  <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
   <script defer src="./assets/analytics.js"></script>
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, catalogue.brand.social.youtubeUrl] })}</script>
 </head>
