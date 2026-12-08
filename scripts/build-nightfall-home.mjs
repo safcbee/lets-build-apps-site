@@ -1,160 +1,350 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const catalogue = JSON.parse(await readFile('marketing/apps.json', 'utf8'));
-const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const presentation = {
-  'my-world': { short: 'My World', icon: '◎', colour: '#2ec987', glow: 'rgba(46,201,135,0.34)', group: 'life', image: 'site-v4/my-world-01-world.jpg', secondImage: 'site-v7/my-world-02-rhythm.jpg', line: 'Every journey, part of your story.', price: 'Free core · Optional My World+' },
-  'travel-plans': { short: 'Travel Plans', icon: '◇', colour: '#f0956a', glow: 'rgba(240,149,106,0.36)', group: 'life', image: 'duo/travel-plans-standard.jpg', secondImage: 'travel-plans-journal/journal-plan-day-switching.png', line: 'Plan one trip free. Unlock full access once.', price: 'Free to start · £3.99 one-time full unlock' },
-  'sentences': { short: 'Sentences', icon: 'Aa', colour: '#f4c95d', glow: 'rgba(244,201,93,0.32)', group: 'create', image: 'site-v4/sentences-1.jpg', secondImage: 'site-v4/sentences-4.jpg', line: 'Their next sentence starts here.', price: 'Free starter · One-time Premium' },
-  'better-coffee': { short: 'Better Coffee', icon: '≋', colour: '#dc7b41', glow: 'rgba(220,123,65,0.36)', group: 'life', image: 'site-v5/coffee-home.jpg', secondImage: 'site-v5/coffee-beans.jpg', line: 'Make your next shot a better one.', price: 'Essentials stay free · Optional Better Coffee Pro' },
-  'better-pictures': { short: 'Better Pictures', icon: '⊙', colour: '#e89b3c', glow: 'rgba(232,155,60,0.36)', group: 'create', image: 'site-v4/better-pics-01-never-guess.jpg', secondImage: 'site-v4/better-pics-03-camera-plan.jpg', line: 'Walk up to the shot with a plan.', price: 'Free core · One-time Pro' },
-  'countdowns': { short: 'Countdowns', icon: '↗', colour: '#f0764a', glow: 'rgba(240,118,74,0.34)', group: 'life', image: 'site-v4/countdowns-next.jpg', secondImage: 'site-v4/countdowns-list.jpg', line: 'Something good to look forward to.', price: 'Free starter · One-time Plus' },
-};
-const upcomingPresentation = {
-  'family-memories': { short: 'Family Memories', colour: '#7dd3fc', iconFile: 'site-v6/icon-family-memories.png', shots: ['site-v6/family-memories-today.jpg', 'site-v6/family-memories-capture.jpg'] },
-  'paw-care': { short: 'Paw Care', colour: '#a78bfa', iconFile: 'site-v4/icon-paw-care.png', iconOnly: true, shots: ['site-v4/icon-paw-care.png'] },
-  'weddings': { short: 'Weddings', colour: '#f48fb1', iconFile: 'site-v3/icon-weddings.png', shots: ['site-v4/weddings-today.jpg', 'site-v4/weddings-budget.jpg'] },
-};
+const escape = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-const live = Object.keys(presentation).map(key => ({ ...catalogue.apps.find(a => a.key === key), ...presentation[key] }));
-if (live.some(a => a.stage !== 'live' || !a.appStoreUrl)) throw new Error('Every featured app must have a verified live listing.');
-const upcoming = catalogue.apps.filter(a => a.stage !== 'live' && a.stage !== 'retired');
-const route = a => a.sitePath.startsWith('https:') ? a.sitePath : `.${a.sitePath}`;
-const appId = a => a.sitePath.startsWith('https:') ? a.key : a.sitePath.replaceAll('/', '');
-const liveIconFile = a => a.key === 'travel-plans'
-  ? 'duo/travel-plans-icon.jpg'
-  : a.key === 'better-coffee'
-    ? 'site-v5/icon-coffee.png'
-    : a.key === 'countdowns'
-      ? 'site-v3/icon-countdowns.png'
-      : 'site-v4/icon-' + ({ 'better-pictures': 'better-pics' }[a.key] || a.key) + '.png';
-
-const nav = `<header class="hq-nav">
-  <a class="hq-logo" href="./" aria-label="Let’s Build Apps HQ home"><span class="hq-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>let’s build<small>apps hq</small></span></a>
-  <nav class="hq-navlinks" aria-label="Primary navigation"><a href="#light-table">Light Table</a><a href="#products">The apps</a><a href="#iphone-duo">iPhone Duo</a><a href="#philosophy">Our story</a><a href="./support/">Support</a><a class="hq-navcta" href="#products">Six apps live ↗</a></nav>
-  <details class="hq-mobile-nav"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="#light-table">Light Table</a><a href="#products">The apps</a><a href="#iphone-duo">iPhone Duo</a><a href="#philosophy">Our story</a><a href="#in-the-works">In the works</a><a href="./testflight/">TestFlight</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></nav></details>
-</header>`;
-
-let hero = await readFile('scripts/templates/nightfall-hero.html', 'utf8');
-hero = hero.replace(/<div class="nf-dock"[\s\S]*$/, '');
-hero = hero.replace(/data-scroll="[^"]*"/g, '');
-hero = hero.replace('<section class="nf-hero hq-enter">', '<section class="nf-hero hq-enter"><canvas class="kd-canvas" aria-hidden="true"></canvas>');
-hero = hero.replace('<div class="nf-caption">', '<a class="nf-caption" href="./my-world/" aria-label="Explore My World">').replace('<b>My World ↗</b></div>', '<b>My World ↗</b></a>');
-hero = hero.replace('</section>', '<button class="hq-motion" type="button" aria-pressed="false" hidden>Pause motion</button></section>');
-hero = hero.replace('class="nf-phone"', 'class="nf-phone" id="featured-screen"');
-
-const duo = await readFile('scripts/templates/nightfall-duo.html', 'utf8');
-const dock = `<div class="nf-dock" role="group" aria-label="Choose a featured app">${live.map((a, i) => `<button type="button" data-feature="${a.key}" aria-pressed="${i === 0}" aria-controls="featured-screen"><span class="hq-miniicon" aria-hidden="true">${a.icon}</span>${a.short}</button>`).join('')}</div>`;
-
-const cards = live.map(a => `<article class="hq-appcard" id="${appId(a)}" data-category="${a.group}" style="--hq-card-color:${a.colour}">
-  <div class="hq-cardtop"><img class="hq-appicon" src="./assets/${liveIconFile(a)}" alt="${escape(a.name)} app icon" width="60" height="60" loading="lazy"><small>${escape(a.category)}</small></div>
-  <p class="hq-availability">Available on App Store</p><h3><a href="${route(a)}">${escape(a.name)}</a></h3><p>${escape(a.line)}</p><p class="hq-price">${escape(a.price)}</p>
-  <div class="hq-cardlinks"><a href="${route(a)}">View product page <span aria-hidden="true">↗</span></a><a href="./testflight/?app=${a.key}">Test upcoming versions ↗</a><button type="button" data-preview="${a.key}" aria-label="Preview ${a.short}" hidden>Quick look <span aria-hidden="true">+</span></button></div>
-</article>`).join('\n');
-
-const future = upcoming.map(a => `<article id="${appId(a)}"><div><span class="hq-availability">${escape(a.stageLabel)}</span><h3>${escape(a.name)}</h3><p>${escape(a.promise)}</p></div><div class="hq-coming-actions"><a class="hq-textlink" href="./testflight/?app=${a.key}">Request TestFlight access ↗</a><a class="hq-textlink" href="${route(a)}">${a.key === 'weddings' ? 'Visit the wedding site' : 'View product page'} <span aria-hidden="true">↗</span></a></div></article>`).join('');
-
-const data = live.map(a => ({
-  key: a.key,
-  name: a.short,
-  fullName: a.name,
-  category: a.category,
-  image: `./assets/${a.image}`,
-  secondImage: `./assets/${a.secondImage}`,
-  icon: `./assets/${liveIconFile(a)}`,
-  accent: a.colour,
-  glow: a.glow,
-  description: a.promise,
-  price: a.price,
-  commercialModel: a.commercialModel,
-  url: a.appStoreUrl,
-  page: route(a),
-  testflight: `./testflight/?app=${a.key}`,
-  points: a.claims.slice(0, 3),
-}));
-
-const lightTableData = [
-  ...data.map(a => ({
-    key: a.key,
-    name: a.name,
-    fullName: a.fullName,
-    stage: 'live',
-    stageLabel: 'Live on App Store',
-    category: a.category,
-    accent: a.accent,
-    icon: a.icon,
-    shots: [a.image, a.secondImage],
-    description: a.description,
-    points: a.points,
-    commercialModel: a.commercialModel,
-    primaryLabel: 'Download on App Store ↗',
-    primaryHref: a.url,
-    pageHref: a.page,
-    testflightHref: a.testflight,
-  })),
-  ...upcoming.map(a => {
-    const meta = upcomingPresentation[a.key] || { short: a.name, colour: '#e89b3c', iconFile: 'brand/lets-build-apps-hq-mark.webp', shots: [] };
-    return {
-      key: a.key,
-      name: meta.short,
-      fullName: a.name,
-      stage: 'upcoming',
-      stageLabel: a.stageLabel,
-      category: a.category,
-      accent: meta.colour,
-      icon: `./assets/${meta.iconFile}`,
-      iconOnly: Boolean(meta.iconOnly),
-      shots: meta.shots.map(s => `./assets/${s}`),
-      description: a.promise,
-      points: a.claims.slice(0, 3),
-      commercialModel: a.commercialModel,
-      primaryLabel: 'Request TestFlight access ↗',
-      primaryHref: `./testflight/?app=${a.key}`,
-      pageHref: route(a),
-      testflightHref: `./testflight/?app=${a.key}`,
-    };
-  }),
+const spotlightApps = [
+  {
+    key: 'better-coffee',
+    panelId: 'perfect-coffee',
+    short: 'Better Coffee',
+    accent: '#dc7b41',
+    tabGlow: 'rgba(220,123,65,0.24)',
+    glow: 'rgba(220,123,65,0.36)',
+    icon: './assets/nightfall/site-v5-icon-coffee-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Make your next shot a better one.',
+    summary: 'Simple espresso logging, bean shelves and one clear adjustment at a time.',
+    pills: ['Free essentials', 'Optional Better Coffee Pro', 'No account'],
+    price: 'Essentials stay free · Optional Better Coffee Pro',
+    phones: [
+      { stem: 'site-v8/coffee-onboarding', width: 780, height: 1694, alt: 'Let’s Build Better Coffee experience-level onboarding screen' },
+      { stem: 'site-v8/coffee-beans', width: 780, height: 1694, alt: 'Let’s Build Better Coffee roaster discovery screen' },
+    ],
+  },
+  {
+    key: 'better-pictures',
+    panelId: 'better-pics',
+    short: 'Better Pictures',
+    accent: '#e89b3c',
+    tabGlow: 'rgba(232,155,60,0.24)',
+    glow: 'rgba(232,155,60,0.36)',
+    icon: './assets/nightfall/site-v4-icon-better-pics-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Walk up to the shot with a plan.',
+    summary: 'Starting camera settings across six brands plus private on-device photo review.',
+    pills: ['Free core', 'One-time Pro', 'On-device only'],
+    price: 'Free core · One-time Pro',
+    phones: [
+      { stem: 'site-v8/better-pics-home', width: 644, height: 1400, alt: 'Let’s Build Better Pictures Shot Coach home screen' },
+      { stem: 'site-v8/better-pics-plan', width: 644, height: 1400, alt: 'Let’s Build Better Pictures guided camera settings plan' },
+    ],
+  },
+  {
+    key: 'my-world',
+    panelId: 'my-world',
+    short: 'My World',
+    accent: '#2ec987',
+    tabGlow: 'rgba(46,201,135,0.22)',
+    glow: 'rgba(46,201,135,0.34)',
+    icon: './assets/nightfall/site-v4-icon-my-world-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Every journey, part of your story.',
+    summary: 'Map countries, cities and US states into routes, miles and private yearbooks.',
+    pills: ['Free atlas', 'Optional My World+', 'iPhone Duo'],
+    price: 'Free core · Optional My World+',
+    phones: [
+      { stem: 'site-v8/my-world-atlas', width: 780, height: 1694, alt: 'Let’s Build My World dark mode personal travel atlas' },
+      { stem: 'site-v8/my-world-routes', width: 780, height: 1682, isLight: true, alt: 'Let’s Build My World Paper Yearbook routes and journeys' },
+    ],
+  },
+  {
+    key: 'sentences',
+    panelId: 'sentences',
+    short: 'Sentences',
+    accent: '#f4c95d',
+    tabGlow: 'rgba(244,201,93,0.22)',
+    glow: 'rgba(244,201,93,0.32)',
+    icon: './assets/nightfall/site-v4-icon-sentences-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    iconInset: true,
+    headline: 'Their next sentence starts here.',
+    summary: 'Calm early writing practice with Pip the Pencil — from letter sounds to full sentences.',
+    pills: ['Free starter', 'One-time Premium', 'iPhone Duo'],
+    price: 'Free starter · One-time Premium',
+    phones: [
+      { stem: 'site-v8/sentences-adventures', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Sentences Pip’s adventures starter screen' },
+      { stem: 'site-v8/sentences-check', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Sentences letter-by-letter handwriting check' },
+    ],
+  },
+  {
+    key: 'countdowns',
+    panelId: 'countdowns',
+    short: 'Countdowns',
+    accent: '#f0764a',
+    tabGlow: 'rgba(240,118,74,0.22)',
+    glow: 'rgba(240,118,74,0.34)',
+    icon: './assets/nightfall/site-v3-icon-countdowns-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Something good to look forward to.',
+    summary: 'Visual Moments for birthdays and trips, with widgets and Memory Mode after the date.',
+    pills: ['Free starter', 'One-time Plus', 'Widgets'],
+    price: 'Free starter · One-time Plus',
+    phones: [
+      { stem: 'site-v8/countdowns-next', width: 780, height: 1588, isLight: true, alt: 'Let’s Build Countdowns Next Up and Moment Templates' },
+      { stem: 'site-v8/countdowns-list', width: 780, height: 1588, isLight: true, alt: 'Let’s Build Countdowns visual list of upcoming Moments' },
+    ],
+  },
+  {
+    key: 'travel-plans',
+    panelId: 'travel-plans',
+    short: 'Travel Plans',
+    accent: '#f0956a',
+    tabGlow: 'rgba(240,149,106,0.24)',
+    glow: 'rgba(240,149,106,0.36)',
+    icon: './assets/duo/travel-plans-icon.jpg',
+    iconWidth: 120,
+    iconHeight: 120,
+    headline: 'Plan one trip free. Unlock once.',
+    summary: 'Photo-led trip shelf with daily mapped itineraries, saved ideas and essentials.',
+    pills: ['1 trip free', '£3.99 once', 'iPhone Duo'],
+    price: 'Free to start · £3.99 one-time full unlock',
+    phones: [
+      { stem: 'site-v8/travel-plans-day', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Travel Plans mapped day itinerary' },
+      { stem: 'site-v8/travel-plans-full', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Travel Plans £3.99 one-time full unlock overview' },
+    ],
+  },
+  {
+    key: 'differences',
+    panelId: 'differences',
+    short: 'Differences',
+    accent: '#34d399',
+    tabGlow: 'rgba(52,211,153,0.24)',
+    glow: 'rgba(52,211,153,0.34)',
+    icon: './assets/nightfall/site-v8-icon-differences-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Spot & relax across 72 puzzles.',
+    summary: 'Hand-crafted storybook scenes and K-Pop Spirit Hunters stages — zero ads, zero timers.',
+    pills: ['18 free levels', '£3.99 once', 'Zero ads'],
+    price: '18 free levels · £3.99 one-time Full Unlock',
+    phones: [
+      { stem: 'site-v8/differences-packs', width: 780, height: 1696, isLight: true, alt: 'Let’s Build Differences Puzzle Packs screen featuring K-Pop Spirit Hunters and storybook worlds' },
+      { stem: 'site-v8/differences-gameplay', width: 780, height: 1696, isLight: true, alt: 'Let’s Build Differences Cosy Cat Lounge gameplay with zoom and hint controls' },
+    ],
+  },
+  {
+    key: 'book-trails',
+    panelId: 'book-trails',
+    short: 'Book Trails',
+    accent: '#60a5fa',
+    tabGlow: 'rgba(96,165,250,0.24)',
+    glow: 'rgba(96,165,250,0.34)',
+    icon: './assets/nightfall/site-v8-icon-book-trails-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    headline: 'Good books. Real journeys.',
+    summary: 'Release physical books with a printable QR passport and follow the cities and notes they gather.',
+    pills: ['Free', 'No account', 'No GPS tracking'],
+    price: 'Free · No account or ads',
+    phones: [
+      { stem: 'site-v8/book-trails-stories', width: 780, height: 1691, isLight: true, alt: 'Let’s Build Book Trails Stories feed with travelling book handover note' },
+      { stem: 'site-v8/book-trails-map', width: 780, height: 1691, isLight: true, alt: 'Let’s Build Book Trails illustrated world book map' },
+    ],
+  },
 ];
 
-const json = JSON.stringify(data).replaceAll('<', '\\u003c');
-const ltJson = JSON.stringify(lightTableData).replaceAll('<', '\\u003c');
-const webAnalytics = await readFile('scripts/templates/web-analytics.html', 'utf8');
+const live = spotlightApps.map((meta) => {
+  const entry = catalogue.apps.find((a) => a.key === meta.key);
+  if (!entry || entry.stage !== 'live' || !entry.appStoreUrl) {
+    throw new Error(`Every featured app must have a verified live listing: ${meta.key}`);
+  }
+  return { ...entry, ...meta };
+});
 
-const lightTableSection = `<section class="kd-lighttable" id="light-table" aria-labelledby="light-table-title" hidden>
-  <div class="hq-sectionhead"><div><p class="hq-eyebrow"><span class="hq-dot"></span>Interactive Light Table</p><h2 id="light-table-title">Inspect every app side by side.</h2></div><p>Six live apps and three in preparation. Compare real screens, key features and plain-English purchase terms.</p></div>
-  <div class="kd-lt-dock" id="kd-lt-dock" role="tablist" aria-label="Select an app to inspect"></div>
-  <div class="kd-lt-panel" id="kd-lt-panel" aria-live="polite"></div>
-</section>`;
+const upcomingMeta = {
+  'family-memories': {
+    colour: '#7dd3fc',
+    icon: './assets/nightfall/site-v6-icon-family-memories-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    copy: 'Catch photos, voices, quotes and children’s artwork in a private Family Circle.',
+  },
+  'paw-care': {
+    colour: '#a78bfa',
+    icon: './assets/nightfall/site-v4-icon-paw-care-160.webp',
+    iconWidth: 160,
+    iconHeight: 160,
+    copy: 'Keep your dog’s meals, medication, reminders and walks in one calm care log.',
+  },
+  weddings: {
+    colour: '#f48fb1',
+    icon: './assets/site-v8/icon-weddings-120.jpg',
+    iconWidth: 120,
+    iconHeight: 120,
+    copy: 'Timelines, budgets, guests, tables and a private Planning Circle in one HQ.',
+  },
+};
+
+const upcoming = catalogue.apps.filter((a) => a.stage !== 'live' && a.stage !== 'retired');
+const route = (a) => (a.sitePath.startsWith('https:') ? a.sitePath : `.${a.sitePath}`);
+
+const tabsHtml = live.map((a, index) => `        <button type="button" class="sp-tab" role="tab" id="tab-${a.panelId}" aria-controls="${a.panelId}" aria-selected="${index === 0}" data-spotlight="${a.panelId}" data-accent="${a.accent}" data-glow="${a.tabGlow}">
+          <span class="apple-icon"><img${a.iconInset ? ' class="is-inset"' : ''} src="${a.icon}" width="${a.iconWidth}" height="${a.iconHeight}" loading="eager" decoding="async" alt="${escape(a.name)} app icon"></span>
+          <span>${escape(a.short)}</span>
+        </button>`).join('\n');
+
+const panelsHtml = live.map((a, index) => {
+  const iconLoading = index === 0 ? 'eager' : 'lazy';
+  const phonesHtml = a.phones.map((p) => `            <div class="sp-phone${p.isLight ? ' is-light' : ''}"><img src="./assets/${p.stem}-180.jpg" srcset="./assets/${p.stem}-180.jpg 180w, ./assets/${p.stem}-780.jpg 780w" sizes="(max-width: 640px) 44vw, 220px" width="${p.width}" height="${p.height}" loading="${iconLoading}" decoding="async" alt="${escape(p.alt)}"></div>`).join('\n');
+  return `        <article class="sp-panel" id="${a.panelId}" role="tabpanel" aria-labelledby="tab-${a.panelId}"${index === 0 ? '' : ' hidden'}>
+          <div class="sp-copy">
+            <div class="sp-head">
+              <div class="sp-id">
+                <span class="apple-icon"><img${a.iconInset ? ' class="is-inset"' : ''} src="${a.icon}" width="${a.iconWidth}" height="${a.iconHeight}" loading="${iconLoading}" decoding="async" alt="${escape(a.name)} app icon"></span>
+                <div><small>${escape(a.category)}</small><strong>${escape(a.name)}</strong></div>
+              </div>
+              <span class="ed-status">Available on App Store</span>
+            </div>
+            <h2>${escape(a.headline)}</h2>
+            <p>${escape(a.summary)}</p>
+            <div class="sp-pills">${a.pills.map((pill) => `<span>${escape(pill)}</span>`).join('')}</div>
+            <div class="sp-actions">
+              <a class="ed-btn" href="${escape(a.appStoreUrl)}">Download on App Store ↗</a>
+              <a class="ed-btn is-alt" href="${escape(route(a))}">View product page</a>
+              <a class="sp-tf" href="./testflight/?app=${a.key}">TestFlight ↗</a>
+            </div>
+          </div>
+          <div class="sp-phones">
+${phonesHtml}
+          </div>
+        </article>`;
+}).join('\n\n');
+
+const upcomingHtml = upcoming.map((a) => {
+  const u = upcomingMeta[a.key];
+  const primaryHref = route(a);
+  const primaryLabel = a.key === 'weddings' ? 'Visit wedding site ↗' : 'View product page →';
+  return `        <article class="sp-mini-card" id="${a.key}" style="--c:${u.colour}">
+          <div class="sp-mini-top">
+            <span class="apple-icon"><img src="${u.icon}" width="${u.iconWidth}" height="${u.iconHeight}" loading="lazy" decoding="async" alt="${escape(a.name)} app icon"></span>
+            <div><small>${escape(a.stageLabel)}</small><h3>${escape(a.name)}</h3></div>
+          </div>
+          <p>${escape(u.copy)}</p>
+          <div class="sp-mini-links">
+            <a href="${escape(primaryHref)}">${primaryLabel}</a>
+            <a href="./testflight/?app=${a.key}">TestFlight ↗</a>
+          </div>
+        </article>`;
+}).join('\n\n');
+
+const catalogueOrder = ['my-world', 'travel-plans', 'sentences', 'better-coffee', 'better-pictures', 'countdowns', 'differences', 'book-trails'];
+const catalogueData = catalogueOrder.map((key) => {
+  const a = live.find((item) => item.key === key);
+  return {
+    key: a.key,
+    name: a.short,
+    fullName: a.name,
+    category: a.category,
+    image: `./assets/${a.phones[0].stem}-780.jpg`,
+    secondImage: `./assets/${a.phones[1].stem}-780.jpg`,
+    icon: a.icon,
+    accent: a.accent,
+    glow: a.glow,
+    description: a.promise,
+    price: a.price,
+    commercialModel: a.commercialModel,
+    url: a.appStoreUrl,
+    page: route(a),
+    testflight: `./testflight/?app=${a.key}`,
+    points: a.claims.slice(0, 3),
+  };
+});
+
+const json = JSON.stringify(catalogueData).replaceAll('<', '\\u003c');
+const webAnalytics = await readFile('scripts/templates/web-analytics.html', 'utf8');
+const counterTotal = String(live.length).padStart(2, '0');
 
 const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Let’s Build Apps HQ — Small Apps. Big Everyday.</title>
-  <meta name="description" content="Independent Apple apps for travel memories, trip planning, first sentences, better photographs, everyday moments and better coffee. Find your everyday favourite.">
+  <meta name="description" content="Independent Apple apps for coffee, photography, travel memories, early writing, everyday moments, trip planning, spot-the-difference puzzles and travelling books. Zero ads.">
   <meta name="theme-color" content="#080a0f"><link rel="canonical" href="https://letsbuildappshq.com/">
-  <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
+  <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent Apple apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@letsbuildappshq">
-  <link rel="stylesheet" href="./assets/nightfall.css"><link rel="stylesheet" href="./assets/nightfall-pages.css"><script src="./assets/nightfall.js" defer></script>
+  <link rel="stylesheet" href="./assets/nightfall.css?v=20261204-xmas"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261204-xmas"><script src="./assets/nightfall.js?v=20261204-xmas" defer></script>
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, 'https://www.tiktok.com/@letsbuildappshq', catalogue.brand.social.youtubeUrl] })}</script>
   <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
   <script defer src="./assets/analytics.js"></script>
-  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, catalogue.brand.social.youtubeUrl] })}</script>
 </head>
 <body class="nightfall homePage"><a class="skip" href="#products">Skip to the apps</a><div class="hq-page">
-${nav}
-<main id="main">${hero}${dock}
-${duo}
-${lightTableSection}
-<section class="hq-catalogue" id="products" aria-labelledby="apps-title"><div class="hq-sectionhead" id="live-now"><div><p class="hq-eyebrow">The everyday collection</p><h2 id="apps-title">Find your everyday favourite.</h2></div><p>Six independent apps.<br>A little help with the things you love.</p></div>
-<div class="hq-filters" role="group" aria-label="Filter available apps" hidden><button type="button" class="hq-filter" data-filter="all" aria-pressed="true">All apps</button><button type="button" class="hq-filter" data-filter="create" aria-pressed="false">Learn & create</button><button type="button" class="hq-filter" data-filter="life" aria-pressed="false">Everyday life</button></div><p class="hq-sr-only" id="filter-status" aria-live="polite"></p><div class="hq-cards">${cards}</div></section>
-<section class="hq-about" id="philosophy"><div><p class="hq-eyebrow">Independent by choice</p><h2>Small details.<br>Personal care.</h2></div><div><p>Let’s Build Apps HQ is an independent maker of Apple apps for real life. Each starts with one everyday need, from remembering a journey to finding a better coffee recipe.</p><p>Useful things, made with care. Clear choices about purchases and privacy, explained app by app.</p><a class="hq-textlink" href="./privacy/">Our approach to privacy <span aria-hidden="true">↗</span></a></div></section>
-<section class="hq-coming" id="in-the-works"><div class="hq-sectionhead"><div><p class="hq-eyebrow">In the works</p><h2>More good things.</h2></div><p>Three more apps in private testing and release preparation.</p></div><div class="hq-cominglist">${future}</div></section>
-<section class="hq-download" id="download"><div class="hq-sectionhead"><h2>Make one of them yours.</h2><p>Six apps available now on the App Store.</p></div><div class="downloadList">${live.map(a => `<a href="${a.appStoreUrl}"><span>${escape(a.category)}</span><b>${a.short}</b><i aria-hidden="true">↗</i></a>`).join('')}</div></section>
-<section class="hq-follow" id="follow"><p class="hq-eyebrow">Follow the build</p><h2>The small details. As they happen.</h2><div><a href="https://x.com/letsbuildappshq" rel="me">X ↗</a><a href="https://www.instagram.com/letsbuildappshq/" rel="me">Instagram ↗</a><a href="https://www.youtube.com/@letsbuildappshq" rel="me">YouTube ↗</a></div></section>
+<header class="hq-nav">
+  <a class="hq-logo" href="./" aria-label="Let’s Build Apps HQ home"><span class="hq-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>let’s build<small>apps hq</small></span></a>
+  <nav class="hq-navlinks" aria-label="Primary navigation"><a href="#products">The apps</a><a href="./guides/">Guides</a><a href="#in-the-works">In the works</a><a href="./privacy/">Privacy</a><a href="./support/">Support</a><a class="hq-navcta" href="#download">Eight apps live ↗</a></nav>
+  <details class="hq-mobile-nav"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="#products">The apps (8 live)</a><a href="./guides/">UK Guides</a><a href="#in-the-works">In the works (${upcoming.length})</a><a href="./testflight/">TestFlight</a><a href="./privacy/">Privacy</a><a href="./support/">Support</a></nav></details>
+</header>
+
+<main id="main">
+  <section class="sp-section" id="products" aria-labelledby="hero-title" style="--spot-accent:#dc7b41;--spot-glow:rgba(220,123,65,0.22)">
+    <canvas class="kd-canvas" aria-hidden="true"></canvas>
+    <div class="sp-wrap">
+      <div class="sp-top">
+        <h1 id="hero-title">Small apps.<br><em>Big everyday.</em></h1>
+        <p class="sp-lead">Tap an app to explore — eight indie Apple apps live on the App Store, zero ads.</p>
+      </div>
+
+      <div class="sp-picker" role="tablist" aria-label="Choose a live app">
+${tabsHtml}
+      </div>
+
+      <div class="sp-stage" id="download">
+${panelsHtml}
+
+        <div class="sp-controls" aria-label="Switch spotlight app">
+          <span class="sp-counter" id="sp-counter">01 / ${counterTotal}</span>
+          <div class="sp-arrows">
+            <button type="button" id="sp-prev" aria-label="Previous live app">←</button>
+            <button type="button" id="sp-next" aria-label="Next live app">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-upcoming" id="in-the-works" aria-labelledby="upcoming-title">
+    <div class="sp-wrap">
+      <div class="sp-rowhead">
+        <h2 id="upcoming-title">In the works</h2>
+        <span>Three more in TestFlight &amp; App Store prep.</span>
+      </div>
+      <div class="sp-mini-grid">
+${upcomingHtml}
+      </div>
+
+      <div class="sp-social-bar" aria-label="Let’s Build Apps HQ social profiles">
+        <span><strong>Follow @letsbuildappshq</strong> — release notes, demos &amp; walkthroughs</span>
+        <div class="sp-social-links">
+          <a href="https://www.instagram.com/letsbuildappshq/" rel="me noopener" target="_blank">Instagram ↗</a>
+          <a href="https://www.tiktok.com/@letsbuildappshq" rel="me noopener" target="_blank">TikTok ↗</a>
+          <a href="https://x.com/letsbuildappshq" rel="me noopener" target="_blank">X ↗</a>
+          <a href="https://www.youtube.com/@letsbuildappshq" rel="me noopener" target="_blank">YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="hq-footer"><span>© 2026 Let’s Build Apps HQ</span><div><a href="./testflight/">TestFlight</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></div></footer>
-</div><dialog class="hq-dialog" aria-labelledby="hq-detail-title"><div class="hq-dialogbar"><span>A closer look</span><button type="button" class="hq-close" aria-label="Close product preview">×</button></div><div class="hq-detail"></div></dialog>
+
+<footer class="hq-footer"><span>© 2026 Let’s Build Apps HQ</span><div><a href="./guides/">Guides</a><a href="./testflight/">TestFlight</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="https://www.instagram.com/letsbuildappshq/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@letsbuildappshq" rel="me noopener" target="_blank">TikTok</a><a href="https://x.com/letsbuildappshq" rel="me noopener" target="_blank">X</a></div></footer>
+</div>
 <script type="application/json" id="site-catalogue">${json}</script>
-<script type="application/json" id="light-table-catalogue">${ltJson}</script>
-${webAnalytics}</body></html>`;
+${webAnalytics.trimEnd()}
+</body></html>`;
+
 await writeFile('public/index.html', html);

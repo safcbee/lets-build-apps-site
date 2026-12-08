@@ -196,7 +196,7 @@ test('every live non-redirect public HTML page loads first-party Umami and analy
     .filter((f) => f.endsWith('.html') && !f.endsWith('/portaflow/index.html'))
     .sort();
 
-  assert.equal(htmlFiles.length, 26, 'covers all 26 live public HTML pages');
+  assert.equal(htmlFiles.length, 30, 'covers all 30 live public HTML pages');
 
   for (const file of htmlFiles) {
     const rel = relative(publicDir, file);

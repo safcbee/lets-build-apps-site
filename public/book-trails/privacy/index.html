@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Privacy policy for Let’s Build Book Trails, covering local book storage, optional camera QR scanning, photos and opt-in shared journeys.">
+  <meta name="theme-color" content="#080c10">
+  <title>Let’s Build Book Trails Privacy Policy — Let’s Build Apps HQ</title>
+  <link rel="stylesheet" href="../../assets/site-v2.css">
+  <link rel="stylesheet" href="../../assets/nightfall.css">
+  <link rel="stylesheet" href="../../assets/nightfall-pages.css">
+  <script src="../../assets/nightfall.js" defer></script>
+  <link rel="canonical" href="https://letsbuildappshq.com/book-trails/privacy/">
+  <meta property="og:title" content="Let’s Build Book Trails Privacy Policy — Let’s Build Apps HQ">
+  <meta property="og:description" content="Privacy policy for Let’s Build Book Trails, covering local book storage, optional camera QR scanning and opt-in shared journeys.">
+  <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
+  <script defer src="../../assets/analytics.js"></script>
+</head>
+<body class="nightfall" data-theme="book-trails">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hq-nav"><a class="hq-logo" href="../../" aria-label="Let’s Build Apps HQ home"><span class="hq-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>let’s build<small>apps hq</small></span></a><nav class="hq-navlinks" aria-label="Primary navigation"><a href="../../#products">The apps</a><a href="../../#philosophy">Our story</a><a href="../../support/">Support</a><a class="hq-navcta" href="../">Back to Book Trails</a></nav><details class="hq-mobile-nav"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="#short-version">Summary</a><a href="#local-storage">Local shelf</a><a href="#shared-journeys">Shared journeys</a><a href="#permissions">Camera &amp; photos</a><a href="#controls">Your controls</a><a href="../../support/?app=book-trails&amp;topic=privacy">Privacy contact</a><a href="../">Back to Book Trails</a><a href="../../#products">All apps</a><a href="../../support/">Support</a></nav></details></header>
+  <nav class="hq-subnav" aria-label="On this page"><a href="#short-version">Summary</a><a href="#local-storage">Local shelf</a><a href="#shared-journeys">Shared journeys</a><a href="#permissions">Camera &amp; photos</a><a href="#controls">Your controls</a><a href="../../support/?app=book-trails&amp;topic=privacy">Privacy contact</a></nav>
+
+  <main id="main" class="privacyWrap">
+    <div class="appIdentity">
+      <img src="../../assets/nightfall/site-v8-icon-book-trails-160.webp" width="160" height="160" loading="eager" decoding="async" class="appIcon" alt="Let’s Build Book Trails app icon">
+      <span class="status">App privacy</span>
+    </div>
+    <span class="kicker">Local by default</span>
+    <h1>Let’s Build Book Trails privacy policy.</h1>
+    <p class="intro">Book Trails does not require an account, has no advertising and has no third-party analytics SDK. Books, shelves and photos stay on your iPhone unless you explicitly opt in to share a book’s journey.</p>
+    <p><strong>Last updated: 8 December 2026</strong></p>
+
+    <nav class="policyNav" aria-label="Privacy policy sections">
+      <a href="#short-version">The short version</a>
+      <a href="#local-storage">Local shelf &amp; backups</a>
+      <a href="#shared-journeys">Opt-in shared journeys</a>
+      <a href="#permissions">Camera, Photos &amp; location</a>
+      <a href="#app-privacy">App Store privacy summary</a>
+      <a href="#controls">Your controls</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <article class="policy">
+      <section id="short-version">
+        <h2>The short version</h2>
+        <ul>
+          <li>Your personal shelf, saved books, bookmarks, follows and photos stay locally on your iPhone.</li>
+          <li>Sharing a book’s journey across phones is opt-in and sends only book details, reader-typed city and country names, optional nicknames and journey notes.</li>
+          <li>Photos always stay on your device and are never uploaded to the shared journey service.</li>
+          <li>There is no GPS tracking: readers enter broad cities or towns manually.</li>
+          <li>The app contains no advertising, cross-app tracking or third-party analytics SDK.</li>
+        </ul>
+      </section>
+
+      <section id="local-storage">
+        <h2>Local shelf &amp; backups</h2>
+        <p>Book Trails stores your shelf, book entries, saved journeys, optional reader nickname, photos and personal bookmarks privately in your iPhone’s Application Support directory (with a local backup copy to guard against interrupted writes). Fictional sample books included for browsing stay local and cannot be published.</p>
+        <p>You can export a JSON backup of your personal book journeys from Settings whenever you choose.</p>
+      </section>
+
+      <section id="shared-journeys">
+        <h2>Opt-in shared journeys</h2>
+        <p>Existing local books are never uploaded automatically. Only when you choose to share a released book—or scan/enter a shared book code to log a handover stop—does the app communicate with the Book Trails sync service (hosted on Vercel with Neon Postgres storage).</p>
+        <ul>
+          <li><strong>What is shared:</strong> the book code, title, author, cover style, reader-entered city and country names, optional reader nickname and journey notes. Please do not enter private personal details into shared book notes.</li>
+          <li><strong>Anonymous installation key:</strong> an app-generated identifier is stored in your iOS Keychain so only your installation is recognised as the owner of books you released; its hash is stored with the shared book, alongside short-lived hashed rate-limit counters.</li>
+          <li><strong>Offline outbox:</strong> if you are offline when recording a stop on a shared book, the update is queued locally and retried later without affecting your local shelf.</li>
+          <li><strong>What stays private:</strong> photos, personal shelf likes, bookmarks and private shelves remain on your iPhone.</li>
+        </ul>
+      </section>
+
+      <section id="permissions">
+        <h2>Camera, Photos &amp; location</h2>
+        <ul>
+          <li><strong>Camera:</strong> requested only when you tap to scan a BookTrail QR code. Manual book-code entry always works without granting camera access.</li>
+          <li><strong>Photos:</strong> requested only when you choose an optional photo for your local book shelf. Photos stay on-device.</li>
+          <li><strong>Location:</strong> Book Trails does not request GPS location permission. City and country fields are typed manually by readers.</li>
+        </ul>
+      </section>
+
+      <section id="app-privacy">
+        <h2>App Store privacy summary</h2>
+        <p>Consistent with the App Store Privacy Nutrition Label for Let’s Build Book Trails, when you use opt-in shared journeys the following data is processed for <strong>App Functionality</strong> only and linked to your anonymous installation identifier (never used for advertising or cross-app tracking):</p>
+        <ul>
+          <li><strong>Name:</strong> optional reader nickname you choose to display on a shared stop.</li>
+          <li><strong>Coarse Location:</strong> broad city and country names you type manually.</li>
+          <li><strong>User ID:</strong> anonymous installation identifier used to manage shared-book ownership.</li>
+          <li><strong>Other User Content:</strong> shared book titles, authors and handover notes.</li>
+        </ul>
+      </section>
+
+      <section id="controls">
+        <h2>Your controls</h2>
+        <p>You can keep all books purely local without sharing, export your journeys as JSON from Settings, or manage Camera and Photo permissions in iOS Settings. Deleting the app removes its local store from your device, subject to any device backups you control.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Let’s Build Book Trails is developed by Let’s Build Apps HQ. For a privacy question or deletion request regarding shared journey entries, use the <a href="../../support/?app=book-trails&amp;topic=privacy">support form</a> and include the relevant BookTrail code if applicable.</p>
+        <p>You can also read the <a href="../../privacy/#book-trails-privacy">Let’s Build Book Trails summary in the Let’s Build Apps HQ family privacy policy</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="hq-footer"><span>© 2026 Let’s Build Apps HQ</span><div><a href="../../#products">All apps</a><a href="../../support/">Support</a><a href="../../privacy/">Privacy</a><a href="../../support/?app=book-trails&amp;topic=privacy">Contact</a></div></footer>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c9ea682564424e6da07fc0dec1b1a754"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

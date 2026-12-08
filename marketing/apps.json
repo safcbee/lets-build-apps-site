@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-22",
+  "updated": "2026-12-08",
   "brand": {
     "name": "Let’s Build Apps HQ",
     "siteUrl": "https://letsbuildappshq.com/",
@@ -33,7 +33,7 @@
       "name": "Let’s Build Sentences",
       "storefrontName": "Let's Build Sentences",
       "appleId": "6761413051",
-      "publicVersion": "1.2.1",
+      "publicVersion": "1.2.3",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/sentences/",
@@ -88,7 +88,7 @@
       "name": "Let’s Build My World",
       "storefrontName": "Let's Build My World",
       "appleId": "6790905052",
-      "publicVersion": "1.1.1",
+      "publicVersion": "1.1.2",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/my-world/",
@@ -139,7 +139,7 @@
       "name": "Let’s Build Countdowns",
       "storefrontName": "Let's Build Countdowns",
       "appleId": "6777798794",
-      "publicVersion": "1.1",
+      "publicVersion": "1.2",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/countdowns/",
@@ -186,7 +186,7 @@
       "name": "Let’s Build Better Pictures",
       "storefrontName": "Let’s Build Better Pictures",
       "appleId": "6794868739",
-      "publicVersion": "1.0",
+      "publicVersion": "1.1",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/better-pics/",
@@ -288,7 +288,7 @@
       "name": "Let’s Build Better Coffee",
       "storefrontName": "Let's Build Better Coffee",
       "appleId": "6785081962",
-      "publicVersion": "1.0",
+      "publicVersion": "1.0.1",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/perfect-coffee/",
@@ -383,7 +383,7 @@
       "name": "Let’s Build Travel Plans",
       "storefrontName": "Let's Build Travel Plans",
       "appleId": "6808593913",
-      "publicVersion": "2.1",
+      "publicVersion": "2.1.1",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/travel-plans/",
@@ -528,6 +528,108 @@
         {
           "path": "/assets/site-v4/weddings-budget.jpg",
           "alt": "Let’s Build Weddings budget view"
+        }
+      ]
+    },
+    {
+      "key": "differences",
+      "name": "Let’s Build Differences",
+      "storefrontName": "Let's Build Differences",
+      "appleId": "6839370198",
+      "publicVersion": "1.1.0",
+      "stage": "live",
+      "stageLabel": "Available on the App Store",
+      "sitePath": "/differences/",
+      "appStoreUrl": "https://apps.apple.com/gb/app/lets-build-differences/id6839370198",
+      "category": "Puzzle game",
+      "audience": "Families and puzzle players who want calm, zero-ad spot-the-difference scenes without timers or subscriptions",
+      "promise": "Relax, zoom in and spot every difference across 72 original, hand-crafted storybook scenes—with zero ads and zero timers.",
+      "commercialModel": "Play 18 levels free (including 2 K-Pop Spirit Hunters stages), Today’s UK Daily Puzzle free every day and 3 free hints per puzzle; a one-time £3.99 UK purchase unlocks all 72 puzzles, unlimited hints, the full Daily archive and all 4 cutscenes with Family Sharing. No ads or subscriptions.",
+      "ctaLabel": "Download on the App Store",
+      "claims": [
+        "72 original zero-sticker puzzles across 9 themed collections, including 8 K-Pop Spirit Hunters Special World stages.",
+        "Daily UK Puzzle & Streak Calendar with a fresh puzzle every day—Today’s puzzle is always free.",
+        "Family Easy Mode lets younger spotters switch to 5 clear differences per scene anytime.",
+        "Synchronised pinch-to-zoom, gentle hints, adaptive music, combo chimes and 4 animated cutscenes on iPhone and iPad."
+      ],
+      "angles": [
+        {
+          "hook": "Spot the difference without timers or adverts.",
+          "body": "Zoom in smoothly across 72 hand-crafted zero-sticker scenes—with Family Easy Mode and a free UK Daily Puzzle every day."
+        },
+        {
+          "hook": "18 levels free. One fair unlock for all 72.",
+          "body": "Explore 8 storybook collections and the K-Pop Spirit Hunters Special World with zero ads and zero subscriptions."
+        }
+      ],
+      "hashtags": [
+        "SpotTheDifference",
+        "FamilyGames",
+        "CozyGames"
+      ],
+      "approvedAssets": [
+        {
+          "path": "/assets/site-v8/differences-packs-780.jpg",
+          "alt": "Let’s Build Differences Puzzle Packs screen featuring K-Pop Spirit Hunters and storybook collections"
+        },
+        {
+          "path": "/assets/site-v8/differences-gameplay-780.jpg",
+          "alt": "Let’s Build Differences Cosy Cat Lounge spot-the-difference gameplay with hint and zoom controls"
+        },
+        {
+          "path": "/assets/site-v8/differences-kpop-780.jpg",
+          "alt": "Let’s Build Differences K-Pop Spirit Hunters Special World stage list"
+        }
+      ]
+    },
+    {
+      "key": "book-trails",
+      "name": "Let’s Build Book Trails",
+      "storefrontName": "Let's Build Book Trails",
+      "appleId": "6829547706",
+      "publicVersion": "1.0",
+      "stage": "live",
+      "stageLabel": "Available on the App Store",
+      "sitePath": "/book-trails/",
+      "appStoreUrl": "https://apps.apple.com/gb/app/lets-build-book-trails/id6829547706",
+      "category": "Books & travel",
+      "audience": "Readers who want to pass physical books forward and follow the cities and notes they collect along the way",
+      "promise": "Release physical books into the world, tuck a printable QR passport inside, and follow the cities and kind reader notes they collect.",
+      "commercialModel": "Free on the App Store with no account required, no in-app purchases, no subscription and no advertising.",
+      "ctaLabel": "Download on the App Store",
+      "claims": [
+        "Register a book, pick a cover colour, add a welcome note and print or save a scannable QR book passport.",
+        "Found a travelling book? Scan its QR tag with the iPhone camera or type its printed code with no account or login.",
+        "Local by default: your personal shelf, saved journeys and photos stay on your iPhone, with JSON backup export in Settings.",
+        "Opt-in sharing sends only city and country names, book details, optional nicknames and journey notes—no GPS tracking and photos stay on-device."
+      ],
+      "angles": [
+        {
+          "hook": "Every well-loved paperback deserves another chapter.",
+          "body": "Tuck a printable QR passport inside a book, pass it forward and watch its city-to-city trail unfold on a world map."
+        },
+        {
+          "hook": "Follow the trail without accounts or GPS tracking.",
+          "body": "Books and photos stay local by default, while opt-in shared journeys collect broad city stops and reader notes."
+        }
+      ],
+      "hashtags": [
+        "BookTrails",
+        "BookSharing",
+        "ReadingCommunity"
+      ],
+      "approvedAssets": [
+        {
+          "path": "/assets/site-v8/book-trails-stories-780.jpg",
+          "alt": "Let’s Build Book Trails Stories feed showing a travelling book’s city stops and reader note"
+        },
+        {
+          "path": "/assets/site-v8/book-trails-map-780.jpg",
+          "alt": "Let’s Build Book Trails Explore world book map with city-to-city reading trails"
+        },
+        {
+          "path": "/assets/site-v8/book-trails-passport-780.jpg",
+          "alt": "Let’s Build Book Trails printable QR book passport screen"
         }
       ]
     }

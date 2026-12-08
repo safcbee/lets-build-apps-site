@@ -20,14 +20,14 @@
     <p><strong>Last updated: 8 December 2026</strong></p>
 
     <nav class="policyNav" aria-label="Privacy policy sections">
-      <a href="#website">This website</a><a href="#support-requests">Support requests</a><a href="#sentences-privacy">Let’s Build Sentences</a><a href="#countdowns-privacy">Let’s Build Countdowns</a><a href="#my-world-privacy">Let’s Build My World</a><a href="#family-memories-privacy">Let’s Build Family Memories</a><a href="#family-trips-privacy">Let’s Build Family Trips</a><a href="#travel-plans-privacy">Let’s Build Travel Plans</a><a href="#paw-care-privacy">Paw Care</a><a href="#coffee-privacy">Let’s Build Better Coffee</a><a href="#better-pics-privacy">Better Pictures</a>
+      <a href="#website">This website</a><a href="#support-requests">Support requests</a><a href="#sentences-privacy">Let’s Build Sentences</a><a href="#countdowns-privacy">Let’s Build Countdowns</a><a href="#my-world-privacy">Let’s Build My World</a><a href="#family-memories-privacy">Let’s Build Family Memories</a><a href="#family-trips-privacy">Let’s Build Family Trips</a><a href="#travel-plans-privacy">Let’s Build Travel Plans</a><a href="#paw-care-privacy">Paw Care</a><a href="#coffee-privacy">Let’s Build Better Coffee</a><a href="#better-pics-privacy">Better Pictures</a><a href="#differences-privacy">Let’s Build Differences</a><a href="#book-trails-privacy">Let’s Build Book Trails</a>
     </nav>
 
     <article class="policy" id="apps">
       <section id="commitment">
         <h2>Our commitment</h2>
         <p>Let’s Build Apps HQ develops and operates these apps. We do not sell personal information, build advertising profiles, or track people across other companies’ apps and websites. Data is used only to provide the feature you choose to use, keep the service secure, and meet legal obligations.</p>
-        <p class="legalNote">This policy explains how each current app handles information. Apple, GitHub, Cloudflare, Supabase, Open Food Facts and FatSecret process information under their own terms and privacy policies.</p>
+        <p class="legalNote">This policy explains how each current app handles information. Apple, GitHub, Cloudflare, Supabase, Vercel, Neon, Open Food Facts and FatSecret process information under their own terms and privacy policies.</p>
       </section>
 
       <section id="website">
@@ -144,6 +144,27 @@
           <li><strong>Saved summaries:</strong> up to 20 small text summaries can be stored in the app’s private local preferences. They may contain camera settings and one suggested action, but never the original, a thumbnail, GPS coordinates or camera serial number.</li>
           <li><strong>Your controls:</strong> saved summaries can be cleared from the Camera tab. Deleting the app removes local data, subject to device backups you control.</li>
           <li><strong>Apple services:</strong> Photos and Files access begins only when you choose those actions. Apple processes the optional one-time Pro purchase and eligible Family Sharing entitlement. TestFlight or App Store diagnostics may be handled by Apple under your device and Apple privacy settings.</li>
+        </ul>
+      </section>
+
+      <section id="differences-privacy">
+        <h2>Let’s Build Differences</h2>
+        <p>Let’s Build Differences declares <strong>Data Not Collected</strong> on the App Store and has no account, advertising, cross-app tracking or analytics SDK. Its <a href="../differences/privacy/">dedicated privacy policy</a> explains the details.</p>
+        <ul>
+          <li><strong>Local game state:</strong> puzzle completions, star ratings, UK daily puzzle streaks, audio/haptic preferences and helper-bubble flags are stored locally on the device via iOS <code>UserDefaults</code>.</li>
+          <li><strong>Bundled artwork:</strong> all 72 scenes, soundtracks and cutscenes are bundled in the app; no player telemetry or device sensors are collected.</li>
+          <li><strong>Purchases:</strong> the optional £3.99 one-time Full Unlock and eligible Family Sharing access are processed by Apple through StoreKit 2 behind an in-app Grown-Up Check. We do not receive payment-card details.</li>
+        </ul>
+      </section>
+
+      <section id="book-trails-privacy">
+        <h2>Let’s Build Book Trails</h2>
+        <p>Book Trails is local by default and does not require an account, advertising or third-party analytics SDK. Its <a href="../book-trails/privacy/">dedicated privacy policy</a> covers local shelves and opt-in shared journeys in full.</p>
+        <ul>
+          <li><strong>Local shelf and backups:</strong> books, saved journeys, bookmarks, optional photos and your reader nickname are stored privately on your iPhone, with optional JSON backup export from Settings.</li>
+          <li><strong>Opt-in shared journeys:</strong> existing local books are never uploaded silently. When you explicitly share a released book or scan/enter a shared book code, only the book code, book details, reader-entered city and country names, optional nickname, journey notes and a hashed anonymous Keychain installation identifier are sent to the Book Trails sync service (hosted on Vercel with Neon Postgres storage).</li>
+          <li><strong>No GPS tracking or photo uploads:</strong> readers type broad cities or towns manually; photos always stay on your device.</li>
+          <li><strong>Camera and Photos:</strong> camera access is requested only when scanning a BookTrail QR tag (manual book-code entry always works), and Photo Library access is requested only when picking an optional local photo.</li>
         </ul>
       </section>
 

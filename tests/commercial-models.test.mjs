@@ -16,6 +16,8 @@ test('product pages describe the verified commercial models', () => {
     ['travel-plans/index.html', /unlimited local trips/i, /no account required/i],
     ['paw-care/index.html', /no subscription/i, /no account/i],
     ['perfect-coffee/index.html', /essentials stay free/i, /monthly, annually or with one lifetime purchase/i],
+    ['differences/index.html', /18 levels free/i, /£3\.99 UK one-time purchase/i, /Zero ads and zero subscriptions/i],
+    ['book-trails/index.html', /Free on the App Store/i, /no subscription/i, /no account required/i],
   ];
 
   for (const [relativePath, ...patterns] of expectations) {

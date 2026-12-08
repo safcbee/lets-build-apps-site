@@ -9,6 +9,8 @@ const livePages = [
   ['my-world/index.html', '6790905052'],
   ['better-pics/index.html', '6794868739'],
   ['perfect-coffee/index.html', '6785081962'],
+  ['differences/index.html', '6839370198'],
+  ['book-trails/index.html', '6829547706'],
 ];
 
 test('robots exposes the root sitemap', () => {
@@ -20,7 +22,7 @@ test('robots exposes the root sitemap', () => {
 
 test('sitemap lists canonical public pages and excludes legacy redirects', () => {
   const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
-  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/family-memories/', '/family-memories/privacy/', '/privacy/', '/support/', '/testflight/']) {
+  for (const route of ['/', '/sentences/', '/countdowns/', '/my-world/', '/better-pics/', '/differences/', '/differences/privacy/', '/book-trails/', '/book-trails/privacy/', '/family-memories/', '/family-memories/privacy/', '/privacy/', '/support/', '/testflight/']) {
     assert.match(sitemap, new RegExp(`<loc>https://letsbuildappshq\\.com${route.replaceAll('/', '\\/')}</loc>`));
   }
   assert.doesNotMatch(sitemap, /\/portaflow\/|\/press\//);

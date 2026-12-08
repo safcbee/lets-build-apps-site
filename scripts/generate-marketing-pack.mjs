@@ -16,6 +16,8 @@ const tokenStems = {
   'travel-plans': 'travel',
   'paw-care': 'paw',
   weddings: 'wed',
+  differences: 'diff',
+  'book-trails': 'book',
 };
 
 function parseArgs(argv) {

@@ -16,6 +16,10 @@ const pages = [
   'travel-plans/privacy/index.html',
   'better-pics/index.html',
   'better-pics/privacy/index.html',
+  'differences/index.html',
+  'differences/privacy/index.html',
+  'book-trails/index.html',
+  'book-trails/privacy/index.html',
   'my-world/index.html',
   'privacy/index.html',
   'support/index.html',
@@ -32,6 +36,8 @@ const appPages = [
   'family-trips/index.html',
   'travel-plans/index.html',
   'better-pics/index.html',
+  'differences/index.html',
+  'book-trails/index.html',
   'my-world/index.html',
 ];
 
@@ -91,7 +97,9 @@ for (const page of appPages) {
     page === 'family-memories/index.html' ||
     page === 'family-trips/index.html' ||
     page === 'paw-care/index.html' ||
-    page === 'better-pics/index.html'
+    page === 'better-pics/index.html' ||
+    page === 'differences/index.html' ||
+    page === 'book-trails/index.html'
   ) {
     assert.match(html, /href=["']\.\/privacy\/["']/, `${page} links to its app-specific Privacy policy`);
   } else {
@@ -110,7 +118,7 @@ assert.match(home, /href=["']https:\/\/www\.tiktok\.com\/@letsbuildappshq["']/, 
 assert.match(home, /href=["']https:\/\/www\.youtube\.com\/@letsbuildappshq["']/, 'homepage links to the verified YouTube channel');
 assert.match(home, /"sameAs":\["https:\/\/x\.com\/letsbuildappshq","https:\/\/www\.instagram\.com\/letsbuildappshq\/","https:\/\/www\.tiktok\.com\/@letsbuildappshq","https:\/\/www\.youtube\.com\/@letsbuildappshq"\]/, 'homepage publishes social identity metadata');
 assert.match(home, /Small apps\.<br><em>Big everyday\.<\/em>/, 'homepage uses the selected Nightfall experience');
-assert.equal((visibleText(home).match(/\bView product page\b/g) || []).length, 8, 'homepage has a visible product page link for each active product page');
+assert.equal((visibleText(home).match(/\bView product page\b/g) || []).length, 10, 'homepage has a visible product page link for each active product page');
 assert.doesNotMatch(home, /testflight\/\?app=family-trips/, 'retired Family Trips is not promoted for testing');
 assert.match(
   home,
@@ -121,6 +129,16 @@ assert.match(
   home,
   /Let’s Build Better Pictures[\s\S]*?Available on App Store[\s\S]*?https:\/\/apps\.apple\.com\/gb\/app\/lets-build-better-pictures\/id6794868739/,
   'homepage reports Better Pictures as live and links to its verified listing',
+);
+assert.match(
+  home,
+  /Let’s Build Differences[\s\S]*?Available on App Store[\s\S]*?https:\/\/apps\.apple\.com\/gb\/app\/lets-build-differences\/id6839370198/,
+  'homepage reports Differences as live and links to its verified listing',
+);
+assert.match(
+  home,
+  /Let’s Build Book Trails[\s\S]*?Available on App Store[\s\S]*?https:\/\/apps\.apple\.com\/gb\/app\/lets-build-book-trails\/id6829547706/,
+  'homepage reports Book Trails as live and links to its verified listing',
 );
 
 const privacy = read('privacy/index.html');
@@ -209,6 +227,30 @@ assert.match(betterPicsPrivacy, /Last updated:\s*5 September 2026/, 'Better Pics
 assert.match(betterPicsPrivacy, /up to 20 small review summaries/i, 'Better Pics privacy describes local review history');
 assert.match(betterPicsPrivacy, /GPS coordinates and camera serial number are not displayed or written to review history/, 'Better Pics privacy excludes sensitive metadata from history');
 assert.match(betterPicsPrivacy, /href=["'][^"']*support\//g, 'Better Pics privacy exposes the privacy contact');
+
+const differences = read('differences/index.html');
+assert.match(differences, /Available on App Store/, 'Differences reports its live availability');
+assert.match(differences, /https:\/\/apps\.apple\.com\/gb\/app\/lets-build-differences\/id6839370198/, 'Differences links to its verified App Store listing');
+assert.match(differences, /72 original, hand-crafted storybook scenes/i, 'Differences reflects its 72 hand-crafted scenes');
+assert.match(differences, /K-Pop Spirit Hunters/i, 'Differences describes the K-Pop Spirit Hunters Special World');
+assert.match(differences, /Data Not Collected/, 'Differences discloses its Data Not Collected App Store label');
+assert.match(differences, /href=["']\.\/privacy\/["']/, 'Differences links to its dedicated privacy policy');
+
+const differencesPrivacy = read('differences/privacy/index.html');
+assert.match(differencesPrivacy, /Data Not Collected/, 'Differences privacy confirms Data Not Collected');
+assert.match(differencesPrivacy, /href=["'][^"']*support\//g, 'Differences privacy exposes the privacy contact');
+
+const bookTrails = read('book-trails/index.html');
+assert.match(bookTrails, /Available on App Store/, 'Book Trails reports its live availability');
+assert.match(bookTrails, /https:\/\/apps\.apple\.com\/gb\/app\/lets-build-book-trails\/id6829547706/, 'Book Trails links to its verified App Store listing');
+assert.match(bookTrails, /QR book passport/i, 'Book Trails explains QR book passports');
+assert.match(bookTrails, /No GPS tracking/i, 'Book Trails makes its no-GPS-tracking boundary explicit');
+assert.match(bookTrails, /href=["']\.\/privacy\/["']/, 'Book Trails links to its dedicated privacy policy');
+
+const bookTrailsPrivacy = read('book-trails/privacy/index.html');
+assert.match(bookTrailsPrivacy, /Opt-in shared journeys/i, 'Book Trails privacy explains opt-in sharing');
+assert.match(bookTrailsPrivacy, /Photos always stay on your device/i, 'Book Trails privacy confirms photos remain local');
+assert.match(bookTrailsPrivacy, /href=["'][^"']*support\//g, 'Book Trails privacy exposes the privacy contact');
 
 const allText = pages.map((page) => visibleText(read(page))).join(' ');
 const allHtml = pages.map((page) => read(page)).join(' ');

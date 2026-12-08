@@ -17,6 +17,8 @@ export const APPS = {
   'family-trips': 'Let’s Build Family Trips',
   'travel-plans': 'Let’s Build Travel Plans',
   'paw-care': 'Paw Care',
+  differences: 'Let’s Build Differences',
+  'book-trails': 'Let’s Build Book Trails',
   weddings: 'Let’s Build Weddings',
 };
 export const TOPICS = {

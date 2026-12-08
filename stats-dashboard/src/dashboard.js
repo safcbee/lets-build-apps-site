@@ -807,6 +807,8 @@ export function renderDashboardHtml({ siteName, siteDomain, viewerEmail }) {
         'sentences': { label: 'Sentences', colour: '#f4c95d' },
         'countdowns': { label: 'Countdowns', colour: '#f0764a' },
         'travel-plans': { label: 'Travel Plans', colour: '#f0956a' },
+        'differences': { label: 'Differences', colour: '#34d399' },
+        'book-trails': { label: 'Book Trails', colour: '#60a5fa' },
         'family-memories': { label: 'Family Memories', colour: '#7dd3fc' },
         'paw-care': { label: 'Paw Care', colour: '#a78bfa' },
         'weddings': { label: 'Weddings', colour: '#f48fb1' },

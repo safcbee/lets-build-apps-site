@@ -35,6 +35,8 @@ body.nightfall[data-theme="countdowns"] { --sub-glow: rgba(251, 146, 108, 0.22);
 body.nightfall[data-theme="travel"] { --sub-glow: rgba(240, 149, 106, 0.22); --sub-glow-2: rgba(232, 155, 60, 0.12); }
 body.nightfall[data-theme="memory"] { --sub-glow: rgba(244, 179, 122, 0.22); --sub-glow-2: rgba(244, 114, 182, 0.11); }
 body.nightfall[data-theme="habits"] { --sub-glow: rgba(45, 212, 191, 0.22); --sub-glow-2: rgba(52, 211, 153, 0.12); }
+body.nightfall[data-theme="differences"] { --sub-glow: rgba(34, 197, 94, 0.22); --sub-glow-2: rgba(244, 201, 93, 0.12); }
+body.nightfall[data-theme="book-trails"] { --sub-glow: rgba(96, 165, 250, 0.24); --sub-glow-2: rgba(242, 201, 120, 0.11); }
 
 body.nightfall main { overflow: clip; }
 body.nightfall .wrap { width: min(1240px, 90%); margin-inline: auto; padding-inline: 0; }

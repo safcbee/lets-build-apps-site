@@ -18,6 +18,10 @@ const pages = {
   '/travel-plans/': 'public/travel-plans/index.html',
   '/better-pics/': 'public/better-pics/index.html',
   '/better-pics/privacy/': 'public/better-pics/privacy/index.html',
+  '/differences/': 'public/differences/index.html',
+  '/differences/privacy/': 'public/differences/privacy/index.html',
+  '/book-trails/': 'public/book-trails/index.html',
+  '/book-trails/privacy/': 'public/book-trails/privacy/index.html',
   '/support/': 'public/support/index.html',
   '/testflight/': 'public/testflight/index.html',
   '/privacy/': 'public/privacy/index.html',
@@ -73,9 +77,9 @@ for (const [route, sourceHTML] of Object.entries(sourcePages)) {
   html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/site-v2\.css">/g, `<style>${css}</style>`);
   html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/sentences-refresh\.css">/g, `<style>${sentencesCss}</style>`);
   html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/family-memories\.css">/g, `<style>${familyMemoriesCss}</style>`);
-  html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/nightfall\.css">/g, `<style>${nightfallCss}</style>`);
-  html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/nightfall-pages\.css">/g, `<style>${nightfallPagesCss}</style>`);
-  html = html.replace(/<script src="(?:(?:\.\.\/)+|\.\/)assets\/nightfall\.js" defer><\/script>/g, '');
+  html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/nightfall\.css(?:\?[^"]*)?">/g, `<style>${nightfallCss}</style>`);
+  html = html.replace(/<link rel="stylesheet" href="(?:(?:\.\.\/)+|\.\/)assets\/nightfall-pages\.css(?:\?[^"]*)?">/g, `<style>${nightfallPagesCss}</style>`);
+  html = html.replace(/<script src="(?:(?:\.\.\/)+|\.\/)assets\/nightfall\.js(?:\?[^"]*)?" defer><\/script>/g, '');
   html = html.replace('</body>', `<script>${nightfallJs}</script></body>`);
   html = html.replace(
     /(?:(?:\.\.\/)+|\.\/)assets\/([^"'?#\s>]+)/g,

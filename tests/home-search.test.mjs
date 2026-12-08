@@ -15,6 +15,6 @@ assert.match(html, /href=["']#in-the-works["']/, 'homepage links to the pre-rele
 assert.match(html, /href=["']#download["']|id=["']download["']/, 'homepage has a live-app download section');
 assert.doesNotMatch(html, /href=["']\.\/press\/["']/, 'homepage does not link to retired press page');
 
-for (const id of ['sentences', 'countdowns', 'my-world', 'family-memories', 'travel-plans', 'paw-care', 'perfect-coffee', 'better-pics', 'weddings']) {
+for (const id of ['sentences', 'countdowns', 'my-world', 'family-memories', 'travel-plans', 'paw-care', 'perfect-coffee', 'better-pics', 'differences', 'book-trails', 'weddings']) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `homepage exposes ${id} product section`);
 }

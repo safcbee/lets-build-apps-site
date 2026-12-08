@@ -17,6 +17,8 @@
     'family-trips',
     'travel-plans',
     'better-pics',
+    'differences',
+    'book-trails',
   ]);
 
   function normalisePath(pathname) {

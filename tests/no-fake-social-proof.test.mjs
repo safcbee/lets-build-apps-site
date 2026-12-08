@@ -12,6 +12,10 @@ const pages = [
   'family-memories/privacy/index.html',
   'family-trips/index.html',
   'travel-plans/index.html',
+  'differences/index.html',
+  'differences/privacy/index.html',
+  'book-trails/index.html',
+  'book-trails/privacy/index.html',
   'privacy/index.html',
 ];
 
