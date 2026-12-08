@@ -124,7 +124,7 @@ assert.match(
 );
 
 const privacy = read('privacy/index.html');
-assert.match(privacy, /Last updated:\s*22 November 2026/, 'privacy policy shows its current revision date');
+assert.match(privacy, /Last updated:\s*8 December 2026/, 'privacy policy shows its current revision date');
 assert.match(privacy, /href=["'][^"']*support\//g, 'privacy page exposes the private support form');
 assert.match(
   privacy,
