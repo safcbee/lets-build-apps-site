@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = new URL('../public/', import.meta.url);
@@ -190,7 +191,7 @@ test('analytics is cookieless and fails silently when Umami is unavailable', () 
 });
 
 test('every live non-redirect public HTML page loads Umami Cloud and analytics.js', () => {
-  const publicDir = new URL('../public/', import.meta.url).pathname;
+  const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
   const htmlFiles = walk(publicDir)
     .filter((f) => f.endsWith('.html') && !f.endsWith('/portaflow/index.html'))
     .sort();
