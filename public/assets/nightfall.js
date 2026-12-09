@@ -100,23 +100,77 @@
   const apps = JSON.parse(catalogueNode.textContent);
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-  // Interactive 1-Screen Spotlight Switcher
+  // Interactive 1-Screen Spotlight Switcher + Nano Banana 3 Darkroom Stage
   const spSection = document.querySelector('.sp-section');
+  const spStage = document.querySelector('.sp-stage');
   const spTabs = Array.from(document.querySelectorAll('.sp-tab[data-spotlight]'));
   const spPanels = Array.from(document.querySelectorAll('.sp-panel[role="tabpanel"]'));
   if (spSection && spTabs.length && spPanels.length) {
     const spCounter = document.getElementById('sp-counter');
+    const worldA = document.getElementById('sp-world-a');
+    const worldB = document.getElementById('sp-world-b');
+    let activeWorldEl = worldA;
+    let currentWorldUrl = spTabs[0]?.dataset.world || '';
     let spIdx = 0;
+
+    function swapWorldBackdrop(url) {
+      if (!url || !worldA || !worldB || url === currentWorldUrl) return;
+      const incoming = activeWorldEl === worldA ? worldB : worldA;
+      const outgoing = activeWorldEl;
+      incoming.style.backgroundImage = `url('${url}')`;
+      incoming.classList.add('is-active');
+      outgoing.classList.remove('is-active');
+      activeWorldEl = incoming;
+      currentWorldUrl = url;
+    }
+
+    function preloadAdjacent(idx) {
+      for (const offset of [-1, 1]) {
+        const adj = spTabs[(idx + offset + spTabs.length) % spTabs.length];
+        if (adj?.dataset.world && !adj.dataset.preloaded) {
+          adj.dataset.preloaded = '1';
+          const img = new Image();
+          img.src = adj.dataset.world;
+        }
+      }
+    }
+
     function showSpotlight(nextIdx) {
       spIdx = (nextIdx + spTabs.length) % spTabs.length;
       const tab = spTabs[spIdx];
       const targetId = tab.dataset.spotlight;
       if (tab.dataset.accent) spSection.style.setProperty('--spot-accent', tab.dataset.accent);
       if (tab.dataset.glow) spSection.style.setProperty('--spot-glow', tab.dataset.glow);
+      if (tab.dataset.world) swapWorldBackdrop(tab.dataset.world);
       spTabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === spIdx)));
       spPanels.forEach(p => { p.hidden = p.id !== targetId; });
       if (spCounter) spCounter.textContent = `${String(spIdx + 1).padStart(2, '0')} / ${String(spTabs.length).padStart(2, '0')}`;
+      preloadAdjacent(spIdx);
     }
+
+    if (spStage && matchMedia('(pointer: fine)').matches) {
+      let tiltRaf = 0;
+      let targetPx = 0;
+      let targetPy = 0;
+      spStage.addEventListener('pointermove', e => {
+        if (isMotionPaused()) return;
+        const rect = spStage.getBoundingClientRect();
+        targetPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+        targetPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+        if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(() => {
+            spStage.style.setProperty('--stage-px', targetPx.toFixed(3));
+            spStage.style.setProperty('--stage-py', targetPy.toFixed(3));
+            tiltRaf = 0;
+          });
+        }
+      });
+      spStage.addEventListener('pointerleave', () => {
+        spStage.style.setProperty('--stage-px', '0');
+        spStage.style.setProperty('--stage-py', '0');
+      });
+    }
+
     spTabs.forEach((btn, i) => btn.addEventListener('click', () => showSpotlight(i)));
     document.getElementById('sp-prev')?.addEventListener('click', () => showSpotlight(spIdx - 1));
     document.getElementById('sp-next')?.addEventListener('click', () => showSpotlight(spIdx + 1));

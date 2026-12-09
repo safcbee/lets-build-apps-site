@@ -1122,11 +1122,11 @@ body.nightfall .sp-wrap {
 body.nightfall .sp-section {
   position: relative;
   overflow: hidden;
-  padding: 36px 0 48px;
+  padding: 40px 0 54px;
   background:
-    radial-gradient(ellipse 72% 58% at 50% 4%, var(--spot-glow, rgba(220, 123, 65, 0.22)), transparent 66%),
-    linear-gradient(180deg, rgba(8, 10, 15, 0.72) 0%, #080a0f 100%),
-    url('./site-v8/hero-prism.jpg') center top / cover no-repeat;
+    radial-gradient(ellipse 68% 54% at 50% 4%, var(--spot-glow, rgba(220, 123, 65, 0.24)), transparent 64%),
+    linear-gradient(180deg, rgba(8, 10, 15, 0.42) 0%, rgba(8, 10, 15, 0.78) 62%, #080a0f 100%),
+    url('./nb3/hero-atelier.jpg') center top / cover no-repeat;
   isolation: isolate;
 }
 body.nightfall .sp-section .kd-canvas {
@@ -1200,27 +1200,70 @@ body.nightfall .sp-tab[aria-selected="true"] {
 }
 
 body.nightfall .sp-stage {
+  --stage-px: 0;
+  --stage-py: 0;
   position: relative;
   border-radius: 28px;
-  border: 1px solid var(--hq-line-strong);
-  background:
-    radial-gradient(circle at 78% 46%, var(--spot-glow, rgba(220, 123, 65, 0.2)), transparent 58%),
-    linear-gradient(155deg, #141a26 0%, #0d111a 100%);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: #0b0f17;
+  box-shadow:
+    0 34px 84px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
+  isolation: isolate;
 }
 body.nightfall .sp-stage::before {
   content: "";
   position: absolute;
+  z-index: 4;
   top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--spot-accent, var(--hq-accent)), transparent 78%);
+  background: linear-gradient(90deg, var(--spot-accent, var(--hq-accent)) 0%, rgba(255, 255, 255, 0.28) 38%, transparent 82%);
+  transition: background 0.45s ease;
+}
+body.nightfall .sp-stage-worlds {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+body.nightfall .sp-world-layer {
+  position: absolute;
+  inset: -18px;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.06) translate3d(calc(var(--stage-px, 0) * -10px), calc(var(--stage-py, 0) * -8px), 0);
+  transition: opacity 0.65s cubic-bezier(.22, 1, .36, 1), transform 0.75s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+body.nightfall .sp-world-layer.is-active {
+  opacity: 1;
+  transform: scale(1.02) translate3d(calc(var(--stage-px, 0) * -10px), calc(var(--stage-py, 0) * -8px), 0);
+}
+body.nightfall .sp-world-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 48%, var(--spot-glow, rgba(220, 123, 65, 0.22)), transparent 58%),
+    linear-gradient(98deg, rgba(10, 14, 21, 0.94) 0%, rgba(10, 14, 21, 0.8) 40%, rgba(10, 14, 21, 0.1) 70%, rgba(10, 14, 21, 0.16) 100%),
+    linear-gradient(180deg, rgba(8, 10, 15, 0.08) 0%, rgba(8, 10, 15, 0.36) 100%);
 }
 body.nightfall .sp-panel {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 0.96fr 1.04fr;
   gap: 32px;
   align-items: center;
-  padding: 32px 38px 26px;
+  padding: 36px 40px 30px;
+  animation: spPanelIn 0.42s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes spPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 body.nightfall .sp-head {
   display: flex;
@@ -1305,16 +1348,32 @@ body.nightfall .sp-phones {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
+  perspective: 1100px;
 }
 body.nightfall .sp-phone {
   width: 198px;
   padding: 6px;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  background: linear-gradient(150deg, #222b3d 0%, #0d111a 100%);
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(150deg, #273145 0%, #0d111a 100%);
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.72),
+    0 0 42px var(--spot-glow, rgba(220, 123, 65, 0.16)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   flex-shrink: 0;
+  transform:
+    rotateY(calc(var(--stage-px, 0) * 5deg - 3deg))
+    rotateX(calc(var(--stage-py, 0) * -4deg))
+    translateY(6px);
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+body.nightfall .sp-phone:nth-child(2) {
+  transform:
+    rotateY(calc(var(--stage-px, 0) * 5deg + 3deg))
+    rotateX(calc(var(--stage-py, 0) * -4deg))
+    translateY(-8px);
 }
 body.nightfall .sp-phone img {
   display: block;
@@ -1325,15 +1384,19 @@ body.nightfall .sp-phone img {
   border-radius: 22px;
   background: #080a0f;
 }
-body.nightfall .sp-phone.is-light img { filter: brightness(0.93) contrast(1.03) saturate(0.97); }
+body.nightfall .sp-phone.is-light img { filter: brightness(0.94) contrast(1.03) saturate(0.98); }
 
 body.nightfall .sp-controls {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 38px 16px;
-  border-top: 1px solid var(--hq-line);
-  background: rgba(8, 10, 15, 0.36);
+  padding: 12px 40px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 10, 15, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 body.nightfall .sp-counter {
   font-family: var(--kd-mono);
@@ -1356,6 +1419,87 @@ body.nightfall .sp-arrows button {
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 body.nightfall .sp-arrows button:hover { background: var(--hq-accent); color: #080a0f; border-color: var(--hq-accent); }
+
+/* Studio Craft Pillars (Nano Banana 3 Sculptural Medallions) */
+body.nightfall .sp-craft {
+  padding: 40px 0 42px;
+  border-top: 1px solid var(--hq-line);
+  background:
+    radial-gradient(ellipse 64% 60% at 50% 0%, rgba(232, 155, 60, 0.06), transparent 72%),
+    var(--hq-bg);
+}
+body.nightfall .sp-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+body.nightfall .sp-craft-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+  border-radius: 22px;
+  border: 1px solid var(--hq-line);
+  background: linear-gradient(165deg, #0d1119 0%, #080a0f 100%);
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+body.nightfall .sp-craft-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--craft-accent, var(--hq-accent)), transparent 70%);
+  opacity: 0.8;
+}
+body.nightfall .sp-craft-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+}
+body.nightfall .sp-craft-art {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+body.nightfall .sp-craft-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 94%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 94%);
+  transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+body.nightfall .sp-craft-card:hover .sp-craft-art img {
+  transform: scale(1.06) translateY(-2px);
+}
+body.nightfall .sp-craft-card small {
+  display: block;
+  font-family: var(--kd-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--craft-accent, var(--hq-accent));
+  margin-bottom: 6px;
+}
+body.nightfall .sp-craft-card h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+  color: var(--hq-ink);
+  margin-bottom: 8px;
+}
+body.nightfall .sp-craft-card p {
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: var(--hq-muted);
+}
 
 /* Compact In the Works + Social Bar */
 body.nightfall .sp-upcoming {
@@ -1383,27 +1527,83 @@ body.nightfall .sp-rowhead span { font-size: 13.5px; color: var(--hq-muted); }
 body.nightfall .sp-mini-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 body.nightfall .sp-mini-card {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px;
-  border-radius: 20px;
+  padding: 0;
+  border-radius: 22px;
   border: 1px solid var(--hq-line);
-  background: linear-gradient(155deg, #141a26 0%, #0e121b 100%);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background: linear-gradient(160deg, #131823 0%, #0b0e16 100%);
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 body.nightfall .sp-mini-card::before {
   content: "";
   position: absolute;
+  z-index: 3;
   top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, var(--c, var(--hq-accent)), transparent 75%);
 }
-body.nightfall .sp-mini-card:hover { transform: translateY(-2px); border-color: var(--hq-line-strong); }
+body.nightfall .sp-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--hq-line-strong);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+}
+body.nightfall .sp-mini-visual {
+  position: relative;
+  height: 152px;
+  overflow: hidden;
+  background: #080a0f;
+}
+body.nightfall .sp-mini-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 10, 15, 0.06) 0%, rgba(11, 14, 22, 0.18) 62%, #111622 100%),
+    linear-gradient(96deg, rgba(8, 10, 15, 0.52) 0%, transparent 46%);
+  pointer-events: none;
+}
+body.nightfall .sp-mini-art {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 82% center;
+  background-repeat: no-repeat;
+  transition: transform 0.55s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+body.nightfall .sp-mini-card:hover .sp-mini-art {
+  transform: scale(1.05);
+}
+body.nightfall .sp-mini-badge {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 10, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--kd-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c, #c4b5fd);
+}
+body.nightfall .sp-mini-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 16px 20px 20px;
+}
 body.nightfall .sp-mini-top {
   display: flex;
   align-items: center;
@@ -1411,13 +1611,7 @@ body.nightfall .sp-mini-top {
 }
 body.nightfall .sp-mini-top .apple-icon { --icon-size: 46px; }
 body.nightfall .sp-mini-top small {
-  display: block;
-  font-family: var(--kd-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: #c4b5fd;
+  display: none;
 }
 body.nightfall .sp-mini-top h3 {
   margin-top: 2px;
@@ -1477,7 +1671,22 @@ body.nightfall .sp-social-links a:hover { border-color: var(--hq-accent); color:
 @media (max-width: 980px) {
   body.nightfall .sp-panel { grid-template-columns: 1fr; padding: 26px 24px 22px; gap: 26px; }
   body.nightfall .sp-controls { padding: 12px 24px 16px; }
-  body.nightfall .sp-mini-grid { grid-template-columns: 1fr; }
+  body.nightfall .sp-mini-grid,
+  body.nightfall .sp-craft-grid { grid-template-columns: 1fr; }
+  body.nightfall .sp-world-layer { background-position: center bottom; }
+  body.nightfall .sp-world-scrim {
+    background:
+      radial-gradient(circle at 50% 78%, var(--spot-glow, rgba(220, 123, 65, 0.24)), transparent 60%),
+      linear-gradient(180deg, rgba(10, 14, 21, 0.94) 0%, rgba(10, 14, 21, 0.86) 46%, rgba(10, 14, 21, 0.34) 100%);
+  }
+  body.nightfall .sp-phone,
+  body.nightfall .sp-phone:nth-child(2) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.nightfall .sp-panel { animation: none; }
+  body.nightfall .sp-world-layer,
+  body.nightfall .sp-phone,
+  body.nightfall .sp-phone:nth-child(2) { transform: none; transition: none; }
 }
 @media (max-width: 640px) {
   body.nightfall .sp-section { padding: 24px 0 36px; }

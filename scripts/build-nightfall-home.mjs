@@ -11,6 +11,7 @@ const spotlightApps = [
     accent: '#dc7b41',
     tabGlow: 'rgba(220,123,65,0.24)',
     glow: 'rgba(220,123,65,0.36)',
+    world: './assets/nb3/world-coffee.jpg',
     icon: './assets/nightfall/site-v5-icon-coffee-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -30,6 +31,7 @@ const spotlightApps = [
     accent: '#e89b3c',
     tabGlow: 'rgba(232,155,60,0.24)',
     glow: 'rgba(232,155,60,0.36)',
+    world: './assets/nb3/world-pictures.jpg',
     icon: './assets/nightfall/site-v4-icon-better-pics-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -49,6 +51,7 @@ const spotlightApps = [
     accent: '#2ec987',
     tabGlow: 'rgba(46,201,135,0.22)',
     glow: 'rgba(46,201,135,0.34)',
+    world: './assets/nb3/world-my-world.jpg',
     icon: './assets/nightfall/site-v4-icon-my-world-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -68,6 +71,7 @@ const spotlightApps = [
     accent: '#f4c95d',
     tabGlow: 'rgba(244,201,93,0.22)',
     glow: 'rgba(244,201,93,0.32)',
+    world: './assets/nb3/world-sentences.jpg',
     icon: './assets/nightfall/site-v4-icon-sentences-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -88,6 +92,7 @@ const spotlightApps = [
     accent: '#f0764a',
     tabGlow: 'rgba(240,118,74,0.22)',
     glow: 'rgba(240,118,74,0.34)',
+    world: './assets/nb3/world-countdowns.jpg',
     icon: './assets/nightfall/site-v3-icon-countdowns-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -107,6 +112,7 @@ const spotlightApps = [
     accent: '#f0956a',
     tabGlow: 'rgba(240,149,106,0.24)',
     glow: 'rgba(240,149,106,0.36)',
+    world: './assets/nb3/world-travel.jpg',
     icon: './assets/duo/travel-plans-icon.jpg',
     iconWidth: 120,
     iconHeight: 120,
@@ -126,6 +132,7 @@ const spotlightApps = [
     accent: '#34d399',
     tabGlow: 'rgba(52,211,153,0.24)',
     glow: 'rgba(52,211,153,0.34)',
+    world: './assets/nb3/world-differences.jpg',
     icon: './assets/nightfall/site-v8-icon-differences-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -145,6 +152,7 @@ const spotlightApps = [
     accent: '#60a5fa',
     tabGlow: 'rgba(96,165,250,0.24)',
     glow: 'rgba(96,165,250,0.34)',
+    world: './assets/nb3/world-book-trails.jpg',
     icon: './assets/nightfall/site-v8-icon-book-trails-160.webp',
     iconWidth: 160,
     iconHeight: 160,
@@ -173,6 +181,7 @@ const upcomingMeta = {
     icon: './assets/nightfall/site-v6-icon-family-memories-160.webp',
     iconWidth: 160,
     iconHeight: 160,
+    world: './assets/nb3/world-family-memories.jpg',
     copy: 'Catch photos, voices, quotes and children’s artwork in a private Family Circle.',
   },
   'paw-care': {
@@ -180,6 +189,7 @@ const upcomingMeta = {
     icon: './assets/nightfall/site-v4-icon-paw-care-160.webp',
     iconWidth: 160,
     iconHeight: 160,
+    world: './assets/nb3/world-paw-care.jpg',
     copy: 'Keep your dog’s meals, medication, reminders and walks in one calm care log.',
   },
   weddings: {
@@ -187,6 +197,7 @@ const upcomingMeta = {
     icon: './assets/site-v8/icon-weddings-120.jpg',
     iconWidth: 120,
     iconHeight: 120,
+    world: './assets/nb3/world-weddings.jpg',
     copy: 'Timelines, budgets, guests, tables and a private Planning Circle in one HQ.',
   },
 };
@@ -194,7 +205,7 @@ const upcomingMeta = {
 const upcoming = catalogue.apps.filter((a) => a.stage !== 'live' && a.stage !== 'retired');
 const route = (a) => (a.sitePath.startsWith('https:') ? a.sitePath : `.${a.sitePath}`);
 
-const tabsHtml = live.map((a, index) => `        <button type="button" class="sp-tab" role="tab" id="tab-${a.panelId}" aria-controls="${a.panelId}" aria-selected="${index === 0}" data-spotlight="${a.panelId}" data-accent="${a.accent}" data-glow="${a.tabGlow}">
+const tabsHtml = live.map((a, index) => `        <button type="button" class="sp-tab" role="tab" id="tab-${a.panelId}" aria-controls="${a.panelId}" aria-selected="${index === 0}" data-spotlight="${a.panelId}" data-accent="${a.accent}" data-glow="${a.tabGlow}" data-world="${a.world}">
           <span class="apple-icon"><img${a.iconInset ? ' class="is-inset"' : ''} src="${a.icon}" width="${a.iconWidth}" height="${a.iconHeight}" loading="eager" decoding="async" alt="${escape(a.name)} app icon"></span>
           <span>${escape(a.short)}</span>
         </button>`).join('\n');
@@ -231,14 +242,20 @@ const upcomingHtml = upcoming.map((a) => {
   const primaryHref = route(a);
   const primaryLabel = a.key === 'weddings' ? 'Visit wedding site ↗' : 'View product page →';
   return `        <article class="sp-mini-card" id="${a.key}" style="--c:${u.colour}">
-          <div class="sp-mini-top">
-            <span class="apple-icon"><img src="${u.icon}" width="${u.iconWidth}" height="${u.iconHeight}" loading="lazy" decoding="async" alt="${escape(a.name)} app icon"></span>
-            <div><small>${escape(a.stageLabel)}</small><h3>${escape(a.name)}</h3></div>
+          <div class="sp-mini-visual" aria-hidden="true">
+            <div class="sp-mini-art" style="background-image:url('${u.world}')"></div>
+            <span class="sp-mini-badge">${escape(a.stageLabel)}</span>
           </div>
-          <p>${escape(u.copy)}</p>
-          <div class="sp-mini-links">
-            <a href="${escape(primaryHref)}">${primaryLabel}</a>
-            <a href="./testflight/?app=${a.key}">TestFlight ↗</a>
+          <div class="sp-mini-body">
+            <div class="sp-mini-top">
+              <span class="apple-icon"><img src="${u.icon}" width="${u.iconWidth}" height="${u.iconHeight}" loading="lazy" decoding="async" alt="${escape(a.name)} app icon"></span>
+              <div><small>${escape(a.stageLabel)}</small><h3>${escape(a.name)}</h3></div>
+            </div>
+            <p>${escape(u.copy)}</p>
+            <div class="sp-mini-links">
+              <a href="${escape(primaryHref)}">${primaryLabel}</a>
+              <a href="./testflight/?app=${a.key}">TestFlight ↗</a>
+            </div>
           </div>
         </article>`;
 }).join('\n\n');
@@ -279,7 +296,7 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#080a0f"><link rel="canonical" href="https://letsbuildappshq.com/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent Apple apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@letsbuildappshq">
-  <link rel="stylesheet" href="./assets/nightfall.css?v=20261204-xmas"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261204-xmas"><script src="./assets/nightfall.js?v=20261204-xmas" defer></script>
+  <link rel="stylesheet" href="./assets/nightfall.css?v=20261209-nb3b"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261209-nb3b"><script src="./assets/nightfall.js?v=20261209-nb3b" defer></script>
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, 'https://www.tiktok.com/@letsbuildappshq', catalogue.brand.social.youtubeUrl] })}</script>
   <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
   <script defer src="./assets/analytics.js"></script>
@@ -305,6 +322,11 @@ ${tabsHtml}
       </div>
 
       <div class="sp-stage" id="download">
+        <div class="sp-stage-worlds" aria-hidden="true">
+          <div class="sp-world-layer is-active" id="sp-world-a" style="background-image:url('${live[0].world}')"></div>
+          <div class="sp-world-layer" id="sp-world-b"></div>
+          <div class="sp-world-scrim"></div>
+        </div>
 ${panelsHtml}
 
         <div class="sp-controls" aria-label="Switch spotlight app">
@@ -314,6 +336,41 @@ ${panelsHtml}
             <button type="button" id="sp-next" aria-label="Next live app">→</button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-craft" id="philosophy" aria-labelledby="craft-title">
+    <div class="sp-wrap">
+      <div class="sp-rowhead">
+        <h2 id="craft-title">Built small. Built to last.</h2>
+        <span>Every app in the studio follows the same quiet rules.</span>
+      </div>
+      <div class="sp-craft-grid">
+        <article class="sp-craft-card" style="--craft-accent:#e89b3c">
+          <div class="sp-craft-art">
+            <img src="./assets/nb3/craft-focus-180.jpg" srcset="./assets/nb3/craft-focus-180.jpg 180w, ./assets/nb3/craft-focus-440.jpg 440w" sizes="(max-width: 640px) 128px, 148px" width="180" height="180" loading="lazy" decoding="async" alt="Smoked crystal prism refracting an amber light beam above a brushed titanium ring">
+          </div>
+          <small>01 · Zero ads</small>
+          <h3>Calm, focused tools</h3>
+          <p>No banners, pop-ups or attention traps. Every screen stays quiet and built for the moment in front of you.</p>
+        </article>
+        <article class="sp-craft-card" style="--craft-accent:#34d399">
+          <div class="sp-craft-art">
+            <img src="./assets/nb3/craft-privacy-180.jpg" srcset="./assets/nb3/craft-privacy-180.jpg 180w, ./assets/nb3/craft-privacy-440.jpg 440w" sizes="(max-width: 640px) 128px, 148px" width="180" height="180" loading="lazy" decoding="async" alt="Matte black anodized titanium aperture shield with an emerald optical core">
+          </div>
+          <small>02 · Private by default</small>
+          <h3>Yours on your device</h3>
+          <p>Photos, logs, routes and journals stay local by default — no forced accounts and no advertising SDKs.</p>
+        </article>
+        <article class="sp-craft-card" style="--craft-accent:#60a5fa">
+          <div class="sp-craft-art">
+            <img src="./assets/nb3/craft-apple-180.jpg" srcset="./assets/nb3/craft-apple-180.jpg 180w, ./assets/nb3/craft-apple-440.jpg 440w" sizes="(max-width: 640px) 128px, 148px" width="180" height="180" loading="lazy" decoding="async" alt="Brushed titanium and brass precision jewel compass with sapphire and amber highlights">
+          </div>
+          <small>03 · Apple-native craft</small>
+          <h3>Honest pricing, real utility</h3>
+          <p>Thoughtfully built for iPhone, iPad and widgets, with generous free starters and transparent unlocks.</p>
+        </article>
       </div>
     </div>
   </section>
