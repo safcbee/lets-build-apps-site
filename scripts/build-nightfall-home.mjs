@@ -17,7 +17,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Make your next shot a better one.',
     summary: 'Simple espresso logging, bean shelves and one clear adjustment at a time.',
-    pills: ['Free essentials', 'Optional Better Coffee Pro', 'No account'],
+    pills: ['iOS live · Android soon', 'Free essentials', 'Optional Better Coffee Pro', 'No account'],
     price: 'Essentials stay free · Optional Better Coffee Pro',
     phones: [
       { stem: 'site-v8/coffee-onboarding', width: 780, height: 1694, alt: 'Let’s Build Better Coffee experience-level onboarding screen' },
@@ -37,7 +37,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Walk up to the shot with a plan.',
     summary: 'Starting camera settings across six brands plus private on-device photo review.',
-    pills: ['Free core', 'One-time Pro', 'On-device only'],
+    pills: ['iOS live · Android soon', 'Free core', 'One-time Pro', 'On-device only'],
     price: 'Free core · One-time Pro',
     phones: [
       { stem: 'site-v8/better-pics-home', width: 644, height: 1400, alt: 'Let’s Build Better Pictures Shot Coach home screen' },
@@ -57,7 +57,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Every journey, part of your story.',
     summary: 'Map countries, cities and US states into routes, miles and private yearbooks.',
-    pills: ['Free atlas', 'Optional My World+', 'iPhone Duo'],
+    pills: ['iOS live · Android soon', 'Free atlas', 'Optional My World+', 'iPhone Duo'],
     price: 'Free core · Optional My World+',
     phones: [
       { stem: 'site-v8/my-world-atlas', width: 780, height: 1694, alt: 'Let’s Build My World dark mode personal travel atlas' },
@@ -78,7 +78,7 @@ const spotlightApps = [
     iconInset: true,
     headline: 'Their next sentence starts here.',
     summary: 'Calm early writing practice with Pip the Pencil — from letter sounds to full sentences.',
-    pills: ['Free starter', 'One-time Premium', 'iPhone Duo'],
+    pills: ['iOS live · Android soon', 'Free starter', 'One-time Premium', 'iPhone Duo'],
     price: 'Free starter · One-time Premium',
     phones: [
       { stem: 'site-v8/sentences-adventures', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Sentences Pip’s adventures starter screen' },
@@ -98,7 +98,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Something good to look forward to.',
     summary: 'Visual Moments for birthdays and trips, with widgets and Memory Mode after the date.',
-    pills: ['Free starter', 'One-time Plus', 'Widgets'],
+    pills: ['iOS live · Android soon', 'Free starter', 'One-time Plus', 'Widgets'],
     price: 'Free starter · One-time Plus',
     phones: [
       { stem: 'site-v8/countdowns-next', width: 780, height: 1588, isLight: true, alt: 'Let’s Build Countdowns Next Up and Moment Templates' },
@@ -118,7 +118,7 @@ const spotlightApps = [
     iconHeight: 120,
     headline: 'Plan one trip free. Unlock once.',
     summary: 'Photo-led trip shelf with daily mapped itineraries, saved ideas and essentials.',
-    pills: ['1 trip free', '£3.99 once', 'iPhone Duo'],
+    pills: ['iOS live · Android soon', '1 trip free', '£3.99 once', 'iPhone Duo'],
     price: 'Free to start · £3.99 one-time full unlock',
     phones: [
       { stem: 'site-v8/travel-plans-day', width: 780, height: 1694, isLight: true, alt: 'Let’s Build Travel Plans mapped day itinerary' },
@@ -138,7 +138,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Spot & relax across 72 puzzles.',
     summary: 'Hand-crafted storybook scenes and K-Pop Spirit Hunters stages — zero ads, zero timers.',
-    pills: ['18 free levels', '£3.99 once', 'Zero ads'],
+    pills: ['iOS live · Android soon', '18 free levels', '£3.99 once', 'Zero ads'],
     price: '18 free levels · £3.99 one-time Full Unlock',
     phones: [
       { stem: 'site-v8/differences-packs', width: 780, height: 1696, isLight: true, alt: 'Let’s Build Differences Puzzle Packs screen featuring K-Pop Spirit Hunters and storybook worlds' },
@@ -158,7 +158,7 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Good books. Real journeys.',
     summary: 'Release physical books with a printable QR passport and follow the cities and notes they gather.',
-    pills: ['Free', 'No account', 'No GPS tracking'],
+    pills: ['iOS live · Android soon', 'Free', 'No account', 'No GPS tracking'],
     price: 'Free · No account or ads',
     phones: [
       { stem: 'site-v8/book-trails-stories', width: 780, height: 1691, isLight: true, alt: 'Let’s Build Book Trails Stories feed with travelling book handover note' },
@@ -183,6 +183,7 @@ const upcomingMeta = {
     iconHeight: 160,
     world: './assets/nb3/world-family-memories.jpg',
     copy: 'Catch photos, voices, quotes and children’s artwork in a private Family Circle.',
+    androidSoon: true,
   },
   'paw-care': {
     colour: '#a78bfa',
@@ -191,6 +192,7 @@ const upcomingMeta = {
     iconHeight: 160,
     world: './assets/nb3/world-paw-care.jpg',
     copy: 'Keep your dog’s meals, medication, reminders and walks in one calm care log.',
+    androidSoon: true,
   },
   weddings: {
     colour: '#f48fb1',
@@ -249,7 +251,7 @@ const upcomingHtml = upcoming.map((a) => {
           <div class="sp-mini-body">
             <div class="sp-mini-top">
               <span class="apple-icon"><img src="${u.icon}" width="${u.iconWidth}" height="${u.iconHeight}" loading="lazy" decoding="async" alt="${escape(a.name)} app icon"></span>
-              <div><small>${escape(a.stageLabel)}</small><h3>${escape(a.name)}</h3></div>
+              <div><small>${escape(a.stageLabel)}${u.androidSoon ? ' · Android soon' : ''}</small><h3>${escape(a.name)}</h3></div>
             </div>
             <p>${escape(u.copy)}</p>
             <div class="sp-mini-links">
@@ -314,7 +316,7 @@ const html = `<!doctype html>
     <div class="sp-wrap">
       <div class="sp-top">
         <h1 id="hero-title">Small apps.<br><em>Big everyday.</em></h1>
-        <p class="sp-lead">Tap an app to explore — eight indie Apple apps live on the App Store, zero ads.</p>
+        <p class="sp-lead">Tap an app to explore — eight indie apps live on the App Store, native Android versions on the way, zero ads.</p>
       </div>
 
       <div class="sp-picker" role="tablist" aria-label="Choose a live app">
