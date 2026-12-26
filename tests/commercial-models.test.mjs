@@ -15,8 +15,8 @@ test('product pages describe the verified commercial models', () => {
     ['family-trips/index.html', /Retired/i, /no longer accepts testers/i],
     ['travel-plans/index.html', /unlimited local trips/i, /no account required/i],
     ['paw-care/index.html', /no subscription/i, /no account/i],
-    ['perfect-coffee/index.html', /essentials stay free/i, /monthly, annually or with one lifetime purchase/i],
-    ['differences/index.html', /18 levels free/i, /£3\.99 UK one-time purchase/i, /Zero ads and zero subscriptions/i],
+    ['perfect-coffee/index.html', /essentials stay free/i, /one-time £9\.99 UK purchase/i],
+    ['differences/index.html', /22 levels free/i, /£3\.99 UK one-time purchase/i, /Zero ads and zero subscriptions/i],
     ['book-trails/index.html', /Free on the App Store/i, /no subscription/i, /no account required/i],
   ];
 
@@ -34,5 +34,5 @@ test('Better Coffee describes its free and Pro boundary accurately', () => {
 
   assert.doesNotMatch(coffee, /No extras to buy/i);
   assert.match(coffee, /Manual logging, manual beans, every experience level, basic coaching and full backup stay free/i);
-  assert.match(privacy, /Better Coffee Pro monthly, annual and lifetime options are processed by Apple through StoreKit/i);
+  assert.match(privacy, /Better Coffee Pro one-time lifetime unlock is processed by Apple through StoreKit/i);
 });

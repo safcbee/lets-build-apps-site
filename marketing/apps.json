@@ -270,16 +270,16 @@
       ],
       "approvedAssets": [
         {
-          "path": "/assets/site-v6/family-memories-today.jpg",
-          "alt": "Let’s Build Family Memories Today screen"
+          "path": "/assets/nightfall/site-v9-family-memories-memories-804.webp",
+          "alt": "Let’s Build Family Memories Sunlit Garden Memories tab"
         },
         {
-          "path": "/assets/site-v6/family-memories-capture.jpg",
-          "alt": "Let’s Build Family Memories capture screen"
+          "path": "/assets/nightfall/site-v9-family-memories-add-804.webp",
+          "alt": "Let’s Build Family Memories Add a memory sheet"
         },
         {
-          "path": "/assets/site-v6/family-memories-family.jpg",
-          "alt": "Let’s Build Family Memories Family Circle screen"
+          "path": "/assets/nightfall/site-v9-family-memories-look-back-804.webp",
+          "alt": "Let’s Build Family Memories Look Back screen"
         }
       ]
     },
@@ -288,7 +288,7 @@
       "name": "Let’s Build Better Coffee",
       "storefrontName": "Let's Build Better Coffee",
       "appleId": "6785081962",
-      "publicVersion": "1.0.1",
+      "publicVersion": "1.1.1",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/perfect-coffee/",
@@ -296,13 +296,13 @@
       "category": "Coffee",
       "audience": "Home espresso makers who want to understand and repeat a better shot",
       "promise": "Move from bean shelf to guided pull, then make one explainable adjustment using successful same-bean history.",
-      "commercialModel": "Manual logging and core guidance stay free; optional Better Coffee Pro is monthly, annual or lifetime.",
+      "commercialModel": "Manual logging and core guidance stay free; optional Better Coffee Pro is a single one-time £9.99 UK purchase with no recurring subscriptions.",
       "ctaLabel": "Download on the App Store",
       "claims": [
         "Choose an experience level and follow a complete espresso setup and shot workflow.",
         "Successful same-bean history supports one clear next adjustment.",
         "Manual logging, manual beans, every experience level, basic coaching and full backup stay free.",
-        "UK Pro prices are £1.49 monthly, £9.99 annually or £19.99 lifetime; Apple presents local terms before purchase."
+        "Optional Better Coffee Pro is a single one-time £9.99 UK purchase with no recurring subscriptions; Apple presents local terms before purchase."
       ],
       "angles": [
         {
@@ -317,12 +317,12 @@
       ],
       "approvedAssets": [
         {
-          "path": "/assets/site-v5/coffee-home.jpg",
-          "alt": "Let’s Build Better Coffee dial-in home screen"
+          "path": "/assets/site-v8/coffee-eric-onboarding-780.jpg",
+          "alt": "Let’s Build Better Coffee Meet Eric Espresso guided onboarding"
         },
         {
-          "path": "/assets/site-v5/coffee-log.jpg",
-          "alt": "Let’s Build Better Coffee guided shot workflow"
+          "path": "/assets/site-v8/coffee-live-pour-780.jpg",
+          "alt": "Let’s Build Better Coffee full-screen live pouring HUD"
         },
         {
           "path": "/assets/site-v5/coffee-history.jpg",
@@ -536,18 +536,18 @@
       "name": "Let’s Build Differences",
       "storefrontName": "Let's Build Differences",
       "appleId": "6839370198",
-      "publicVersion": "1.1.0",
+      "publicVersion": "1.2.0",
       "stage": "live",
       "stageLabel": "Available on the App Store",
       "sitePath": "/differences/",
       "appStoreUrl": "https://apps.apple.com/gb/app/lets-build-differences/id6839370198",
       "category": "Puzzle game",
       "audience": "Families and puzzle players who want calm, zero-ad spot-the-difference scenes without timers or subscriptions",
-      "promise": "Relax, zoom in and spot every difference across 72 original, hand-crafted storybook scenes—with zero ads and zero timers.",
-      "commercialModel": "Play 18 levels free (including 2 K-Pop Spirit Hunters stages), Today’s UK Daily Puzzle free every day and 3 free hints per puzzle; a one-time £3.99 UK purchase unlocks all 72 puzzles, unlimited hints, the full Daily archive and all 4 cutscenes with Family Sharing. No ads or subscriptions.",
+      "promise": "Relax, zoom in and spot every difference across 92 original, hand-crafted storybook and festive scenes—with zero ads and zero timers.",
+      "commercialModel": "Play 22 levels free (including 4 Christmas Cheer scenes and 2 K-Pop Spirit Hunters stages), Today’s UK Daily Puzzle free every day and 3 free hints per puzzle; a one-time £3.99 UK purchase unlocks all 92 puzzles, unlimited hints, the full Daily archive and all 4 cutscenes with Family Sharing. No ads or subscriptions.",
       "ctaLabel": "Download on the App Store",
       "claims": [
-        "72 original zero-sticker puzzles across 9 themed collections, including 8 K-Pop Spirit Hunters Special World stages.",
+        "92 original zero-sticker puzzles across 12 family-safe collections, including Christmas Cheer (4 free), Santa’s Workshop, Winter Wonderland and K-Pop Spirit Hunters.",
         "Daily UK Puzzle & Streak Calendar with a fresh puzzle every day—Today’s puzzle is always free.",
         "Family Easy Mode lets younger spotters switch to 5 clear differences per scene anytime.",
         "Synchronised pinch-to-zoom, gentle hints, adaptive music, combo chimes and 4 animated cutscenes on iPhone and iPad."
@@ -555,11 +555,11 @@
       "angles": [
         {
           "hook": "Spot the difference without timers or adverts.",
-          "body": "Zoom in smoothly across 72 hand-crafted zero-sticker scenes—with Family Easy Mode and a free UK Daily Puzzle every day."
+          "body": "Zoom in smoothly across 92 hand-crafted zero-sticker scenes—with 3 Christmas packs, Family Easy Mode and a free UK Daily Puzzle every day."
         },
         {
-          "hook": "18 levels free. One fair unlock for all 72.",
-          "body": "Explore 8 storybook collections and the K-Pop Spirit Hunters Special World with zero ads and zero subscriptions."
+          "hook": "22 levels free. One fair unlock for all 92.",
+          "body": "Explore 8 storybook collections, 3 Christmas packs and the K-Pop Spirit Hunters Special World with zero ads and zero subscriptions."
         }
       ],
       "hashtags": [

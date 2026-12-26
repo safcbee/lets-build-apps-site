@@ -142,11 +142,11 @@ assert.match(
 );
 
 const privacy = read('privacy/index.html');
-assert.match(privacy, /Last updated:\s*13 December 2026/, 'privacy policy shows its current revision date');
+assert.match(privacy, /Last updated:\s*26 December 2026/, 'privacy policy shows its current revision date');
 assert.match(privacy, /href=["'][^"']*support\//g, 'privacy page exposes the private support form');
 assert.match(
   privacy,
-  /Better Coffee Pro monthly, annual and lifetime options are processed by Apple through StoreKit/,
+  /Better Coffee Pro one-time lifetime unlock is processed by Apple through StoreKit/,
   'privacy page describes the optional Better Coffee Pro purchase model',
 );
 
@@ -171,7 +171,7 @@ const coffee = read('perfect-coffee/index.html');
 assert.match(coffee, /Essentials stay free/i, 'Better Coffee describes its free essentials');
 assert.match(coffee, /Optional Better Coffee Pro/i, 'Better Coffee describes its optional Pro model');
 assert.match(coffee, /Available on (?:the )?App Store/i, 'Better Coffee reports its verified public release');
-assert.match(coffee, /£1\.49 monthly, £9\.99 annually or £19\.99 lifetime/i, 'Better Coffee publishes its confirmed UK Pro prices');
+assert.match(coffee, /one-time £9\.99 UK purchase/i, 'Better Coffee publishes its confirmed UK Pro price');
 assert.match(coffee, /34 roaster sources/i, 'Better Coffee publishes the current roaster discovery breadth');
 assert.doesNotMatch(coffee, /No extras to buy/i, 'Better Coffee does not imply there is no purchase');
 assert.match(home, /Optional Better Coffee Pro/, 'homepage describes the Better Coffee Pro model');
@@ -231,7 +231,7 @@ assert.match(betterPicsPrivacy, /href=["'][^"']*support\//g, 'Better Pics privac
 const differences = read('differences/index.html');
 assert.match(differences, /Available on App Store/, 'Differences reports its live availability');
 assert.match(differences, /https:\/\/apps\.apple\.com\/gb\/app\/lets-build-differences\/id6839370198/, 'Differences links to its verified App Store listing');
-assert.match(differences, /72 original, hand-crafted storybook scenes/i, 'Differences reflects its 72 hand-crafted scenes');
+assert.match(differences, /92 original, hand-crafted storybook and festive scenes/i, 'Differences reflects its 92 hand-crafted scenes');
 assert.match(differences, /K-Pop Spirit Hunters/i, 'Differences describes the K-Pop Spirit Hunters Special World');
 assert.match(differences, /Data Not Collected/, 'Differences discloses its Data Not Collected App Store label');
 assert.match(differences, /href=["']\.\/privacy\/["']/, 'Differences links to its dedicated privacy policy');
