@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Let’s Build Differences — Download | Let’s Build Apps HQ</title>
+  <meta name="description" content="92 storybook spot-the-difference puzzles with zero pop-up ads and zero timers.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="apple-itunes-app" content="app-id=6839370198">
+  <link rel="canonical" href="https://letsbuildappshq.com/differences/">
+  <link rel="stylesheet" href="../../assets/nightfall.css?v=20261230-craft">
+  <link rel="stylesheet" href="../../assets/nightfall-pages.css?v=20261230-craft">
+  <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
+  <script defer src="../../assets/analytics.js"></script>
+  <style>
+    .go-shell{min-height:calc(100svh - 90px);display:grid;place-items:center;padding:24px 16px 48px}
+    .go-card{width:min(100%,440px);background:#10141d;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.45)}
+    .go-icon{width:84px;height:84px;margin:0 auto 16px;border-radius:22.5%;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+    .go-icon img{width:100%;height:100%;object-fit:cover;display:block}
+    .go-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.08);color:#34d399;margin-bottom:12px}
+    .go-card h1{margin:0 0 10px;font-size:clamp(24px,6vw,30px);line-height:1.15;color:#fff;text-wrap:balance}
+    .go-card p{margin:0 0 20px;font-size:15px;line-height:1.5;color:#c2c9d6;text-wrap:balance}
+    .go-status{font-size:14px;color:#e5ebf5;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+    .go-actions{display:grid;gap:10px}
+    .go-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#34d399;color:#090b10;transition:transform 160ms cubic-bezier(.22,1,.36,1),opacity 160ms cubic-bezier(.22,1,.36,1)}
+    .go-btn:hover{transform:translateY(-1px)}
+    .go-btn:active{transform:scale(.98)}
+    .go-btn.is-secondary{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14)}
+    .go-btn.is-secondary:hover{background:rgba(255,255,255,.12)}
+    .go-links{margin-top:12px;display:flex;justify-content:center;gap:16px;font-size:13px}
+    .go-links a{min-height:44px;display:inline-flex;align-items:center;color:#9aa4b5;text-decoration:none;transition:color 160ms cubic-bezier(.22,1,.36,1)}
+    .go-links a:hover{color:#fff}
+    @media (prefers-reduced-motion:reduce){.go-btn,.go-links a{transition:none}.go-btn:hover,.go-btn:active{transform:none}}
+  </style>
+</head>
+<body class="nightfall goPage">
+<div class="hq-page">
+  <header class="hq-nav">
+    <a class="hq-logo" href="../../" aria-label="Let’s Build Apps HQ home"><span class="hq-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>let’s build<small>apps hq</small></span></a>
+    <nav class="hq-navlinks" aria-label="Primary navigation"><a href="../../apps/">All 8 apps</a><a href="../../guides/">Guides</a><a href="../../support/">Support</a></nav>
+    <details class="hq-mobile-nav"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="../../apps/">All 8 apps</a><a href="../../">Home</a><a href="../../guides/">UK Guides</a><a href="../../support/">Support</a></nav></details>
+  </header>
+  <main class="go-shell" id="main">
+    <section class="go-card" aria-labelledby="go-title">
+      <div class="go-icon"><img src="../../assets/nightfall/site-v8-icon-differences-160.webp" width="160" height="160" alt="Let’s Build Differences app icon"></div>
+      <span class="go-pill" id="go-pill">iOS Live · Native Android Soon</span>
+      <h1 id="go-title">Let’s Build Differences</h1>
+      <p>92 storybook spot-the-difference puzzles with zero pop-up ads and zero timers.</p>
+      <div class="go-status" id="go-status">Opening the App Store…</div>
+      <div class="go-actions" id="go-actions">
+        <a class="go-btn" id="go-primary" href="https://apps.apple.com/gb/app/lets-build-differences/id6839370198">Download on the App Store ↗</a>
+        <a class="go-btn is-secondary" href="../../differences/">Explore Differences</a>
+      </div>
+      <div class="go-links">
+        <a href="../../apps/">All 8 apps</a>
+        <a href="../../support/">Android launch updates</a>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  const cfg = {"slug":"differences","name":"Let’s Build Differences","appStoreUrl":"https://apps.apple.com/gb/app/lets-build-differences/id6839370198","androidUrl":null};
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const statusEl = document.getElementById('go-status');
+  const pillEl = document.getElementById('go-pill');
+  const primaryEl = document.getElementById('go-primary');
+
+  function fireUmami(dest) {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track('go_redirect', { app: cfg.slug, platform: isAndroid ? 'android' : 'apple_or_other', dest });
+      }
+    } catch {}
+  }
+
+  if (isAndroid) {
+    if (cfg.androidUrl) {
+      statusEl.textContent = 'Opening Google Play…';
+      primaryEl.textContent = 'Get it on Google Play ↗';
+      primaryEl.href = cfg.androidUrl;
+      fireUmami('google_play');
+      setTimeout(() => { window.location.replace(cfg.androidUrl); }, 140);
+    } else {
+      pillEl.textContent = 'Native Android Coming Soon';
+      statusEl.textContent = 'Native Android version is built and in final testing — iPhone & iPad live now.';
+      primaryEl.textContent = 'Request Android launch ping →';
+      primaryEl.href = '../../support/?topic=android-' + encodeURIComponent(cfg.slug);
+      fireUmami('android_coming_soon');
+    }
+    return;
+  }
+
+  fireUmami('app_store');
+  setTimeout(() => { window.location.replace(cfg.appStoreUrl); }, 140);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/gb/app/lets-build-differences/id6839370198"></noscript>
+</body>
+</html>

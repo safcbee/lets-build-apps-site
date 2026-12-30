@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 await import('./build-nightfall-home.mjs');
 await import('./apply-nightfall-assets.mjs');
+await import('./build-go-links.mjs');
 
 const canonicalAssetOrigin = 'https://letsbuildappshq.com/assets/';
 

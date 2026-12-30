@@ -4,6 +4,7 @@ const ORIGINS = new Set([
   'https://letsbuildappshq.com',
   'https://www.letsbuildappshq.com',
   'https://lets-build-sentences.safcbee.chatgpt.site',
+  'https://sponsorproof.letsbuildappshq.com',
 ]);
 const HOSTNAMES = new Set([...ORIGINS].map(origin => new URL(origin).hostname));
 export const APPS = {
@@ -20,6 +21,7 @@ export const APPS = {
   differences: 'Let’s Build Differences',
   'book-trails': 'Let’s Build Book Trails',
   weddings: 'Let’s Build Weddings',
+  sponsorproof: 'SponsorProof',
 };
 export const TOPICS = {
   help: 'App help', bug: 'Something is not working', purchase: 'Purchase or restore',
