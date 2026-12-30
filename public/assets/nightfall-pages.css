@@ -336,7 +336,27 @@ body.nightfall :is(.screenCard, .memoryScreenCard) img {
 body.nightfall :is(.screenCard, .memoryScreenCard) figcaption { width: 100%; padding: 16px 0 4px; border: 0; background: transparent; }
 body.nightfall :is(.screenCard, .memoryScreenCard) :is(b, h3) { color: var(--hq-ink); }
 body.nightfall :is(.screenCard, .memoryScreenCard) :is(p, small) { color: var(--hq-muted); font-size: 0.92rem; }
-body.nightfall .memoryArtImage { min-height: 0; border: 1px solid var(--hq-line); border-radius: 20px; background: var(--hq-panel); }
+body.nightfall .memoryArtImage {
+  min-height: 480px;
+  border: 1px solid var(--hq-line);
+  border-radius: 22px;
+  background-color: var(--hq-panel);
+  background-image: url("./site-v6/family-memories-living-canvas.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+body.nightfall .memoryArt { padding-block: 70px; border-block: 1px solid var(--hq-line); }
+body.nightfall .memoryArtGrid { width: min(1240px, 90%); margin-inline: auto; min-height: 0; gap: 44px; align-items: center; }
+body.nightfall .memoryArtCopy { padding: 0; }
+body.nightfall .memoryArtCopy::after,
+body.nightfall .memoryFeature::after,
+body.nightfall .memoryVisual::before { display: none !important; content: none !important; }
+body.nightfall .aliveSteps { margin-top: 28px; background: transparent; border-top: 1px solid var(--hq-line-strong); gap: 0; }
+body.nightfall .aliveSteps div { padding: 16px 0; background: transparent; border-bottom: 1px solid var(--hq-line); align-items: baseline; }
+body.nightfall .aliveSteps b { font-family: var(--kd-mono); font-variant-numeric: tabular-nums; font-size: 0.84rem; color: var(--hq-accent); }
+body.nightfall .aliveSteps span { color: var(--hq-ink); font-size: 0.94rem; line-height: 1.55; }
 body.nightfall .memoryArtImage img { max-height: 600px; object-fit: contain; }
 body.nightfall .memoryIpadFrame { transform: none; padding: 14px; background: linear-gradient(148deg, #202838 0%, #0e131d 60%, #080b10 100%); }
 body.nightfall .memoryIpadFrame img { border-radius: 14px; filter: brightness(0.94) contrast(1.03); }

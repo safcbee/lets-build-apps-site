@@ -60,7 +60,8 @@ const nightfallCss = (await readFile('public/assets/nightfall.css', 'utf8'))
   .replaceAll('./brand/', canonicalAssetOrigin + 'brand/')
   .replaceAll('./nb3/', canonicalAssetOrigin + 'nb3/');
 const nightfallPagesCss = (await readFile('public/assets/nightfall-pages.css', 'utf8'))
-  .replaceAll('./nb3/', canonicalAssetOrigin + 'nb3/');
+  .replaceAll('./nb3/', canonicalAssetOrigin + 'nb3/')
+  .replaceAll('./site-v6/', canonicalAssetOrigin + 'site-v6/');
 const nightfallJs = await readFile('public/assets/nightfall.js', 'utf8');
 const betterPicsSocialCard = await readFile('public/assets/site-v3/better-pics-social.jpg');
 const robots = await readFile('public/robots.txt', 'utf8');
