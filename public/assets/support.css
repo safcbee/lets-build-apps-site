@@ -26,7 +26,7 @@ body.nightfall .support-field :is(input, select, textarea) {
   font: inherit; font-size: 15.5px; color: var(--hq-ink);
   background: rgba(8, 10, 15, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px; padding: 12px 14px; width: 100%; min-height: 48px; box-sizing: border-box;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color var(--dur-fast, 160ms) var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow var(--dur-fast, 160ms) var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1));
 }
 body.nightfall .support-field textarea { min-height: 170px; line-height: 1.6; resize: vertical; }
 body.nightfall .support-field ::placeholder { color: #7e8796; }
@@ -37,8 +37,9 @@ body.nightfall .support-field small { color: var(--hq-muted); font-size: 0.78rem
 body.nightfall .support-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 body.nightfall .support-security { margin-top: 22px; min-height: 65px; }
 body.nightfall #security-status { font-size: 0.76rem; color: var(--hq-muted); margin: 8px 0; }
-body.nightfall #security-retry { font-size: 0.82rem; margin: 4px 0 12px; color: var(--hq-accent); border: 0; background: none; min-height: 44px; text-decoration: underline; }
+body.nightfall #security-retry { font-size: 0.82rem; margin: 4px 0 12px; color: var(--hq-accent); border: 0; background: none; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 body.nightfall .support-submit { width: 100%; margin-top: 18px; font-size: 0.96rem; background: var(--hq-accent); color: #080a0f; }
+body.nightfall .support-submit:active:not(:disabled) { transform: scale(0.985); }
 body.nightfall .support-submit:disabled { opacity: 0.55; cursor: wait; transform: none; box-shadow: none; }
 body.nightfall .support-consent { font-size: 0.76rem; line-height: 1.7; margin-top: 16px; }
 body.nightfall .support-consent a { color: var(--hq-ink); text-decoration: underline; }

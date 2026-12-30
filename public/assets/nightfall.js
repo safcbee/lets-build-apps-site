@@ -27,21 +27,29 @@
   });
   document.addEventListener('click', e => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
 
-  document.querySelectorAll('[data-reveal], .hq-appcard, .hq-about>div, .hq-cominglist article, .downloadList>a, .feature, .screenCard, .feature-card, .memoryScreenCard, .pressApp').forEach(el => {
-    if (!reduced.matches && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('hq-enter'); observer.unobserve(entry.target); } });
-      }, { threshold: 0.12 });
-      observer.observe(el);
-    }
-  });
+  // One shared observer keeps reveals lightweight and skips already-visible content on first load.
+  const revealTargets = document.querySelectorAll('[data-reveal], .hq-appcard, .hq-about>div, .hq-cominglist article, .downloadList>a, .feature, .screenCard, .feature-card, .memoryScreenCard, .pressApp');
+  if (revealTargets.length && !reduced.matches && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('hq-enter');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    const vh = window.innerHeight || 0;
+    revealTargets.forEach(el => {
+      if (el.getBoundingClientRect().top > vh * 0.92) revealObserver.observe(el);
+    });
+  }
 
-  // Ambient Optical Bokeh Canvas in the Kinetic Darkroom Hero
+  // Ambient Optical Bokeh Canvas in the Kinetic Darkroom Hero (pauses rAF loop when reduced/paused/hidden)
   const canvas = document.querySelector('.kd-canvas');
   let heroVisible = true;
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let orbs = [];
+    let rafId = 0;
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
@@ -60,33 +68,48 @@
         }));
       }
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { heroVisible = entries[0]?.isIntersecting ?? true; }).observe(canvas);
+    function shouldAnimateCanvas() {
+      return !isMotionPaused() && heroVisible && !document.hidden;
+    }
+    function stopCanvas() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     }
     function tick() {
-      if (!isMotionPaused() && heroVisible && !document.hidden) {
-        const rect = canvas.getBoundingClientRect();
-        ctx.clearRect(0, 0, rect.width, rect.height);
-        for (const o of orbs) {
-          o.x += o.vx;
-          o.y += o.vy;
-          if (o.y < -20) { o.y = rect.height + 20; o.x = Math.random() * rect.width; }
-          if (o.x < -20) o.x = rect.width + 20;
-          if (o.x > rect.width + 20) o.x = -20;
-          const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-          g.addColorStop(0, `rgba(${o.hue},${o.alpha})`);
-          g.addColorStop(1, `rgba(${o.hue},0)`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      if (!shouldAnimateCanvas()) { rafId = 0; return; }
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      for (const o of orbs) {
+        o.x += o.vx;
+        o.y += o.vy;
+        if (o.y < -20) { o.y = rect.height + 20; o.x = Math.random() * rect.width; }
+        if (o.x < -20) o.x = rect.width + 20;
+        if (o.x > rect.width + 20) o.x = -20;
+        const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        g.addColorStop(0, `rgba(${o.hue},${o.alpha})`);
+        g.addColorStop(1, `rgba(${o.hue},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    function syncCanvasLoop() {
+      if (shouldAnimateCanvas()) { if (!rafId) rafId = requestAnimationFrame(tick); }
+      else stopCanvas();
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    document.addEventListener('visibilitychange', syncCanvasLoop);
+    motion?.addEventListener('click', syncCanvasLoop);
+    reduced.addEventListener('change', syncCanvasLoop);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+        syncCanvasLoop();
+      }).observe(canvas);
+    }
+    syncCanvasLoop();
   }
 
   const catalogueNode = document.getElementById('site-catalogue');
@@ -129,8 +152,12 @@
       }
     }
 
-    function showSpotlight(nextIdx) {
-      spIdx = (nextIdx + spTabs.length) % spTabs.length;
+    function showSpotlight(nextIdx, direction) {
+      const targetIdx = (nextIdx + spTabs.length) % spTabs.length;
+      if (direction && spStage && !isMotionPaused()) spStage.dataset.dir = direction;
+      else if (spStage && targetIdx !== spIdx && !isMotionPaused()) spStage.dataset.dir = targetIdx > spIdx ? 'next' : 'prev';
+      else if (spStage) delete spStage.dataset.dir;
+      spIdx = targetIdx;
       const tab = spTabs[spIdx];
       const targetId = tab.dataset.spotlight;
       if (tab.dataset.accent) spSection.style.setProperty('--spot-accent', tab.dataset.accent);
@@ -166,12 +193,20 @@
     }
 
     spTabs.forEach((btn, i) => btn.addEventListener('click', () => showSpotlight(i)));
-    document.getElementById('sp-prev')?.addEventListener('click', () => showSpotlight(spIdx - 1));
-    document.getElementById('sp-next')?.addEventListener('click', () => showSpotlight(spIdx + 1));
+    document.getElementById('sp-prev')?.addEventListener('click', () => showSpotlight(spIdx - 1, 'prev'));
+    document.getElementById('sp-next')?.addEventListener('click', () => showSpotlight(spIdx + 1, 'next'));
     document.addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || menu?.open) return;
+      if (document.querySelector('.hq-dialog[open]')) return;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowRight') showSpotlight(spIdx + 1);
-      if (e.key === 'ArrowLeft') showSpotlight(spIdx - 1);
+      if (e.key === 'ArrowRight') {
+        showSpotlight(spIdx + 1, 'next');
+        if (e.target?.closest('.sp-picker')) spTabs[spIdx]?.focus();
+      }
+      if (e.key === 'ArrowLeft') {
+        showSpotlight(spIdx - 1, 'prev');
+        if (e.target?.closest('.sp-picker')) spTabs[spIdx]?.focus();
+      }
     });
     function syncFromHash() {
       const id = location.hash.slice(1);

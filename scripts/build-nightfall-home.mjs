@@ -17,11 +17,11 @@ const spotlightApps = [
     iconHeight: 160,
     headline: 'Make your next shot a better one.',
     summary: 'Simple espresso logging, bean shelves and one clear adjustment at a time.',
-    pills: ['iOS live · Android soon', 'Free essentials', 'Optional Better Coffee Pro', 'No account'],
+    pills: ['iOS live · Android soon', 'Free essentials', 'Optional Better Coffee Pro · £9.99 once', 'No account'],
     price: 'Essentials stay free · Optional Better Coffee Pro',
     phones: [
-      { stem: 'site-v8/coffee-onboarding', width: 780, height: 1694, alt: 'Let’s Build Better Coffee experience-level onboarding screen' },
-      { stem: 'site-v8/coffee-beans', width: 780, height: 1694, alt: 'Let’s Build Better Coffee roaster discovery screen' },
+      { stem: 'site-v8/coffee-eric-onboarding', width: 780, height: 1696, alt: 'Let’s Build Better Coffee Meet Eric Espresso guided onboarding screen' },
+      { stem: 'site-v8/coffee-live-pour', width: 780, height: 1696, alt: 'Let’s Build Better Coffee full-screen live pouring HUD' },
     ],
   },
   {
@@ -136,10 +136,10 @@ const spotlightApps = [
     icon: './assets/nightfall/site-v8-icon-differences-160.webp',
     iconWidth: 160,
     iconHeight: 160,
-    headline: 'Spot & relax across 72 puzzles.',
+    headline: 'Spot & relax across 92 puzzles.',
     summary: 'Hand-crafted storybook scenes and K-Pop Spirit Hunters stages — zero ads, zero timers.',
-    pills: ['iOS live · Android soon', '18 free levels', '£3.99 once', 'Zero ads'],
-    price: '18 free levels · £3.99 one-time Full Unlock',
+    pills: ['iOS live · Android soon', '22 free levels', '£3.99 once', 'Zero ads'],
+    price: '22 free levels · £3.99 one-time Full Unlock',
     phones: [
       { stem: 'site-v8/differences-packs', width: 780, height: 1696, isLight: true, alt: 'Let’s Build Differences Puzzle Packs screen featuring K-Pop Spirit Hunters and storybook worlds' },
       { stem: 'site-v8/differences-gameplay', width: 780, height: 1696, isLight: true, alt: 'Let’s Build Differences Cosy Cat Lounge gameplay with zoom and hint controls' },
@@ -290,7 +290,7 @@ const webAnalytics = await readFile('scripts/templates/web-analytics.html', 'utf
 const counterTotal = String(live.length).padStart(2, '0');
 
 const html = `<!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Let’s Build Apps HQ — Small Apps. Big Everyday.</title>
@@ -298,7 +298,7 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#080a0f"><link rel="canonical" href="https://letsbuildappshq.com/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent Apple apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@letsbuildappshq">
-  <link rel="stylesheet" href="./assets/nightfall.css?v=20261209-nb3c"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261209-nb3c"><script src="./assets/nightfall.js?v=20261209-nb3c" defer></script>
+  <link rel="stylesheet" href="./assets/nightfall.css?v=20261230-craft"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261230-craft"><script src="./assets/nightfall.js?v=20261230-craft" defer></script>
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, 'https://www.tiktok.com/@letsbuildappshq', catalogue.brand.social.youtubeUrl] })}</script>
   <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
   <script defer src="./assets/analytics.js"></script>
