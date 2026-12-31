@@ -298,7 +298,7 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#080a0f"><link rel="canonical" href="https://letsbuildappshq.com/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://letsbuildappshq.com/"><meta property="og:title" content="Let’s Build Apps HQ — Small Apps. Big Everyday."><meta property="og:description" content="Independent Apple apps for the places you go, the things you make and the little rituals in between."><meta property="og:image" content="https://letsbuildappshq.com/og-editorial.png">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@letsbuildappshq">
-  <link rel="stylesheet" href="./assets/nightfall.css?v=20261230-craft"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261230-craft"><script src="./assets/nightfall.js?v=20261230-craft" defer></script>
+  <link rel="stylesheet" href="./assets/nightfall.css?v=20261231-craft"><link rel="stylesheet" href="./assets/nightfall-pages.css?v=20261231-craft"><script src="./assets/nightfall.js?v=20261231-craft" defer></script>
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: catalogue.brand.name, url: catalogue.brand.siteUrl, sameAs: [catalogue.brand.social.xUrl, catalogue.brand.social.instagramUrl, 'https://www.tiktok.com/@letsbuildappshq', catalogue.brand.social.youtubeUrl] })}</script>
   <script defer src="https://metrics.letsbuildappshq.com/script.js" data-website-id="fab9ea66-0dc3-4c96-8ee6-5e44e3d76300" data-domains="letsbuildappshq.com,www.letsbuildappshq.com"></script>
   <script defer src="./assets/analytics.js"></script>
@@ -320,6 +320,7 @@ const html = `<!doctype html>
       </div>
 
       <div class="sp-picker" role="tablist" aria-label="Choose a live app">
+        <span class="sp-tab-indicator" aria-hidden="true"></span>
 ${tabsHtml}
       </div>
 
@@ -333,6 +334,9 @@ ${panelsHtml}
 
         <div class="sp-controls" aria-label="Switch spotlight app">
           <span class="sp-counter" id="sp-counter">01 / ${counterTotal}</span>
+          <div class="sp-dots" aria-label="Jump to live app">
+${live.map((a, index) => `            <button type="button" class="sp-dot" data-dot="${index}" aria-label="Show ${escape(a.short)}" aria-current="${index === 0 ? 'true' : 'false'}" style="--dot-accent:${a.accent}"></button>`).join('\n')}
+          </div>
           <div class="sp-arrows">
             <button type="button" id="sp-prev" aria-label="Previous live app">←</button>
             <button type="button" id="sp-next" aria-label="Next live app">→</button>

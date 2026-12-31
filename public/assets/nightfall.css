@@ -16,7 +16,7 @@
 }
 
 /* 02 Kinetic Darkroom Design System */
-html { scroll-behavior: smooth; background: #080a0f; color-scheme: dark; interpolate-size: allow-keywords; }
+html { scroll-behavior: smooth; background: #080a0f; color-scheme: dark; interpolate-size: allow-keywords; overflow-x: clip; }
 
 body.nightfall {
   --hq-bg: #080a0f;
@@ -35,9 +35,10 @@ body.nightfall {
   --kd-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 160ms;
+  --dur-fast: 150ms;
   --dur-med: 240ms;
-  --dur-panel: 340ms;
+  --dur-panel: 300ms;
+  --img-outline: oklch(1 0 0 / 0.1);
   margin: 0;
   background: var(--hq-bg);
   color: var(--hq-ink);
@@ -45,6 +46,8 @@ body.nightfall {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
   isolation: isolate;
   container-type: inline-size;
 }
@@ -78,13 +81,19 @@ body.nightfall .skip:focus { transform: none; }
 body.nightfall .hq-nav {
   position: sticky; top: 0; z-index: 60;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  min-height: 76px;
+  min-height: 70px;
   padding: 0 5%;
   max-width: none; width: 100%; margin: 0;
-  border-bottom: 1px solid var(--hq-line);
-  background: rgba(8, 10, 15, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 10, 15, 0.72);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  transition: background-color var(--dur-med) var(--ease-tactile), border-color var(--dur-med) var(--ease-tactile), box-shadow var(--dur-med) var(--ease-tactile);
+}
+body.nightfall .hq-nav.is-scrolled {
+  background: rgba(8, 10, 15, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
 }
 body.nightfall .hq-logo {
   display: inline-flex; gap: 11px; align-items: center; min-height: 44px;
@@ -104,16 +113,27 @@ body.nightfall .hq-mark {
 body.nightfall .hq-mark i { display: none; }
 
 body.nightfall .hq-navlinks { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; color: var(--hq-muted); }
-body.nightfall .hq-navlinks a { padding: 10px 0; transition: color var(--dur-fast) var(--ease-out-expo); }
-body.nightfall .hq-navlinks a:hover { color: var(--hq-ink); }
+body.nightfall .hq-navlinks a { padding: 10px 0; transition: color var(--dur-fast) var(--ease-tactile); }
 body.nightfall .hq-navlinks .hq-navcta {
   border: 1px solid transparent; padding: 10px 18px; border-radius: 999px;
   background: var(--hq-accent); color: var(--hq-accent-ink); font-weight: 700;
-  box-shadow: 0 8px 24px var(--kd-glow);
-  transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-med) var(--ease-out-expo);
+  box-shadow: 0 8px 24px var(--kd-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-med) var(--ease-tactile);
 }
-body.nightfall .hq-navlinks .hq-navcta:hover { color: var(--hq-accent-ink); transform: translateY(-1px); box-shadow: 0 12px 30px var(--kd-glow); }
-body.nightfall .hq-navlinks .hq-navcta:active { transform: translateY(0) scale(0.975); box-shadow: 0 4px 14px var(--kd-glow); }
+@supports (text-box: trim-both cap alphabetic) {
+  body.nightfall .hq-navlinks .hq-navcta,
+  body.nightfall .ed-btn,
+  body.nightfall .ed-status,
+  body.nightfall .sp-pills span,
+  body.nightfall .sp-mini-badge {
+    text-box: trim-both cap alphabetic;
+  }
+}
+@media (hover: hover) {
+  body.nightfall .hq-navlinks a:hover { color: var(--hq-ink); }
+  body.nightfall .hq-navlinks .hq-navcta:hover { color: var(--hq-accent-ink); transform: translateY(-1px); box-shadow: 0 12px 30px var(--kd-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34); }
+}
+body.nightfall .hq-navlinks .hq-navcta:active { transform: scale(0.96); box-shadow: 0 4px 14px var(--kd-glow); }
 
 body.nightfall .hq-eyebrow {
   font-family: var(--kd-mono); font-size: 12px; line-height: 1.4; letter-spacing: 0.12em;
@@ -317,7 +337,7 @@ body.nightfall .kd-lt-tab {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px;
   padding: 9px 14px; border-radius: 15px;
   border: 1px solid var(--hq-line); background: rgba(255, 255, 255, 0.03);
-  color: var(--hq-ink); text-align: left; transition: all 0.18s ease;
+  color: var(--hq-ink); text-align: left; transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 body.nightfall .kd-lt-tab:hover { border-color: var(--hq-line-strong); background: rgba(255, 255, 255, 0.06); }
 body.nightfall .kd-lt-tab[aria-selected="true"] {
@@ -364,7 +384,7 @@ body.nightfall .kd-lt-toggle {
 }
 body.nightfall .kd-lt-toggle button {
   padding: 7px 15px; border-radius: 8px; border: 0; background: transparent;
-  color: var(--hq-muted); font-size: 12.5px; font-weight: 700; transition: all 0.18s ease;
+  color: var(--hq-muted); font-size: 12.5px; font-weight: 700; transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 body.nightfall .kd-lt-toggle button[aria-selected="true"] { background: var(--lt-accent, var(--hq-accent)); color: #080a0f; }
 body.nightfall .kd-lt-box {
@@ -385,7 +405,7 @@ body.nightfall .hq-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 2
 body.nightfall .hq-filter {
   border: 1px solid var(--hq-line-strong); color: var(--hq-muted); background: rgba(255, 255, 255, 0.03);
   border-radius: 999px; padding: 9px 18px; font-size: 13.5px; font-weight: 600; min-height: 42px;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 body.nightfall .hq-filter:hover { color: var(--hq-ink); border-color: var(--hq-accent); }
 body.nightfall .hq-filter[aria-pressed="true"] { color: var(--hq-accent-ink); background: var(--hq-ink); border-color: var(--hq-ink); }
@@ -1141,7 +1161,7 @@ body.nightfall .sp-wrap {
 body.nightfall .sp-section {
   position: relative;
   overflow: hidden;
-  padding: 40px 0 54px;
+  padding: 28px 0 46px;
   background:
     radial-gradient(ellipse 68% 54% at 50% 4%, var(--spot-glow, rgba(220, 123, 65, 0.24)), transparent 64%),
     linear-gradient(180deg, rgba(8, 10, 15, 0.42) 0%, rgba(8, 10, 15, 0.78) 62%, #080a0f 100%),
@@ -1155,87 +1175,155 @@ body.nightfall .sp-section .kd-canvas {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.48;
 }
 body.nightfall .sp-top {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 22px;
+  margin: 0 auto 18px;
 }
 body.nightfall .sp-top h1 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 800;
-  font-size: clamp(2.25rem, 4.3vw, 3.5rem);
-  line-height: 1.03;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: var(--hq-ink);
+  overflow-wrap: break-word;
 }
 body.nightfall .sp-top h1 em {
   font-family: var(--kd-editorial);
   font-style: italic;
   font-weight: 500;
   color: var(--hq-accent);
-  margin-left: 0.24em;
+  margin-left: 0.22em;
 }
 body.nightfall .sp-top h1 br { display: none; }
 body.nightfall .sp-lead {
   margin: 0 auto;
-  max-width: 600px;
-  font-size: clamp(0.96rem, 1.3vw, 1.04rem);
+  max-width: 58ch;
+  font-size: clamp(0.95rem, 1.25vw, 1.02rem);
   color: #c6ccd6;
-  line-height: 1.5;
-  text-wrap: balance;
+  line-height: 1.52;
+  text-wrap: pretty;
 }
 
+/* Spatial Frosted-Glass App Picker Dock */
 body.nightfall .sp-picker {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  max-width: 720px;
-  margin: 0 auto 20px;
+  gap: 6px;
+  max-width: 760px;
+  margin: 0 auto 18px;
+  padding: 6px;
+  border-radius: 21px;
+  border: 1px solid transparent;
+  background: rgba(13, 17, 25, 0.72);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  isolation: isolate;
+}
+body.nightfall .sp-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 15px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid transparent;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.34),
+    0 0 20px var(--spot-glow, rgba(220, 123, 65, 0.22)),
+    inset 0 0 0 1px color-mix(in srgb, var(--spot-accent, var(--hq-accent)) 68%, rgba(255, 255, 255, 0.24)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--ind-x, 0px), var(--ind-y, 0px), 0);
+  width: var(--ind-w, 0px);
+  height: var(--ind-h, 0px);
+  will-change: transform, width, height;
+}
+body.nightfall .sp-picker[data-indicator="ready"] .sp-tab-indicator {
+  opacity: 1;
+}
+body.nightfall .sp-picker[data-indicator="animated"] .sp-tab-indicator {
+  opacity: 1;
+  transition:
+    transform 320ms var(--ease-tactile),
+    width 320ms var(--ease-tactile),
+    height 320ms var(--ease-tactile),
+    box-shadow 260ms ease-out;
 }
 body.nightfall .sp-tab {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 48px;
+  gap: 8px;
+  min-height: 46px;
   padding: 6px 13px 6px 7px;
   border-radius: 15px;
-  border: 1px solid var(--hq-line);
-  background: rgba(19, 24, 35, 0.86);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--hq-muted);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-med) var(--ease-out-expo);
+  transition: transform var(--dur-fast) ease-out, color var(--dur-fast) var(--ease-tactile), background-color var(--dur-fast) var(--ease-tactile);
 }
-body.nightfall .sp-tab .apple-icon { --icon-size: 34px; }
-body.nightfall .sp-tab:hover { color: var(--hq-ink); border-color: var(--hq-line-strong); transform: translateY(-1px); }
-body.nightfall .sp-tab:active { transform: scale(0.97); }
+body.nightfall .sp-tab .apple-icon { --icon-size: 32px; }
+@media (hover: hover) {
+  body.nightfall .sp-tab:hover { color: var(--hq-ink); background: rgba(255, 255, 255, 0.045); }
+}
+body.nightfall .sp-tab:active { transform: scale(0.96); }
 body.nightfall .sp-tab[aria-selected="true"] {
   color: var(--hq-ink);
+  background: transparent;
+}
+body.nightfall .sp-picker:not([data-indicator]) .sp-tab[aria-selected="true"] {
   border-color: var(--spot-accent, var(--hq-accent));
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px var(--spot-accent, var(--hq-accent));
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
 }
 
 body.nightfall .sp-stage {
   --stage-px: 0;
   --stage-py: 0;
+  --spot-mx: 50%;
+  --spot-my: 50%;
   position: relative;
   border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid transparent;
   background: #0b0f17;
   box-shadow:
-    0 28px 68px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 30px 72px rgba(0, 0, 0, 0.56),
+    0 2px 10px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   overflow: hidden;
   isolation: isolate;
 }
 body.nightfall .sp-stage::before {
-  content: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(460px circle at var(--spot-mx) var(--spot-my), rgba(255, 255, 255, 0.075), transparent 62%);
+  transition: opacity 280ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.nightfall .sp-stage:hover::before { opacity: 1; }
 }
 body.nightfall .sp-stage-worlds {
   position: absolute;
@@ -1252,7 +1340,7 @@ body.nightfall .sp-world-layer {
   background-repeat: no-repeat;
   opacity: 0;
   transform: scale(1.06) translate3d(calc(var(--stage-px, 0) * -10px), calc(var(--stage-py, 0) * -8px), 0);
-  transition: opacity 0.65s cubic-bezier(.22, 1, .36, 1), transform 0.75s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
   will-change: opacity, transform;
 }
 body.nightfall .sp-world-layer.is-active {
@@ -1271,43 +1359,46 @@ body.nightfall .sp-panel {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   gap: 32px;
   align-items: center;
-  min-height: 516px;
-  padding: 36px 40px 28px;
-  animation: spPanelIn var(--dur-panel) var(--ease-out-expo) both;
+  min-height: 486px;
+  padding: 32px 40px 26px;
 }
-body.nightfall .sp-stage[data-dir="next"] .sp-panel:not([hidden]) {
+body.nightfall .sp-stage[data-sp-ready="1"] .sp-panel:not([hidden]) {
+  animation: spPanelIn var(--dur-panel) var(--ease-tactile) both;
+}
+body.nightfall .sp-stage[data-sp-ready="1"][data-dir="next"] .sp-panel:not([hidden]) {
   animation-name: spPanelInNext;
 }
-body.nightfall .sp-stage[data-dir="prev"] .sp-panel:not([hidden]) {
+body.nightfall .sp-stage[data-sp-ready="1"][data-dir="prev"] .sp-panel:not([hidden]) {
   animation-name: spPanelInPrev;
 }
 @keyframes spPanelIn {
-  from { opacity: 0; transform: translate3d(0, 6px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; filter: blur(4px); transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 }
 @keyframes spPanelInNext {
-  from { opacity: 0; transform: translate3d(12px, 0, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; filter: blur(4px); transform: translate3d(12px, 0, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 }
 @keyframes spPanelInPrev {
-  from { opacity: 0; transform: translate3d(-12px, 0, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; filter: blur(4px); transform: translate3d(-12px, 0, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 }
 body.nightfall .sp-copy {
   display: flex;
   flex-direction: column;
   align-self: stretch;
   padding-block: 6px;
+  min-width: 0;
 }
 body.nightfall .sp-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 body.nightfall .sp-id {
   display: flex;
@@ -1315,13 +1406,13 @@ body.nightfall .sp-id {
   gap: 14px;
   min-width: 0;
 }
-body.nightfall .sp-id .apple-icon { --icon-size: 56px; }
+body.nightfall .sp-id .apple-icon { --icon-size: 54px; }
 body.nightfall .sp-id small {
   display: block;
   font-family: var(--kd-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--spot-accent, var(--hq-accent));
 }
@@ -1329,42 +1420,47 @@ body.nightfall .sp-id strong {
   display: block;
   margin-top: 2px;
   font-family: 'Manrope', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--hq-ink);
   line-height: 1.15;
 }
 body.nightfall .sp-copy h2 {
-  margin: 0 0 12px;
+  margin: 0 0 11px;
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
   font-weight: 780;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--hq-ink);
+  overflow-wrap: break-word;
 }
 body.nightfall .sp-copy > p {
-  margin: 0 0 18px;
-  font-size: 1rem;
-  line-height: 1.55;
+  margin: 0 0 16px;
+  font-size: 0.99rem;
+  line-height: 1.56;
   color: #c6ccd6;
-  max-width: 470px;
+  max-width: 48ch;
+  text-wrap: pretty;
 }
 body.nightfall .sp-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 body.nightfall .sp-pills span {
   font-family: var(--kd-mono);
   font-size: 11px;
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid var(--hq-line);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #d6dde8;
+  white-space: nowrap;
 }
 body.nightfall .sp-actions {
   margin-top: auto;
@@ -1382,9 +1478,11 @@ body.nightfall .sp-tf {
   font-size: 13px;
   font-weight: 650;
   color: var(--hq-muted);
-  transition: color var(--dur-fast) var(--ease-out-expo);
+  transition: color var(--dur-fast) var(--ease-tactile);
 }
-body.nightfall .sp-tf:hover { color: var(--hq-accent); }
+@media (hover: hover) {
+  body.nightfall .sp-tf:hover { color: var(--hq-accent); }
+}
 
 body.nightfall .sp-phones {
   display: flex;
@@ -1394,21 +1492,24 @@ body.nightfall .sp-phones {
   perspective: 1100px;
 }
 body.nightfall .sp-phone {
-  width: 198px;
+  position: relative;
+  width: 196px;
   padding: 6px;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(150deg, #273145 0%, #0d111a 100%);
+  border: 1px solid transparent;
+  background: linear-gradient(150deg, #2d374c 0%, #141925 48%, #0a0d14 100%);
   box-shadow:
     0 32px 68px rgba(0, 0, 0, 0.72),
+    0 8px 20px rgba(0, 0, 0, 0.48),
     0 0 42px var(--spot-glow, rgba(220, 123, 65, 0.16)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
   flex-shrink: 0;
   transform:
     rotateY(calc(var(--stage-px, 0) * 5deg - 3deg))
     rotateX(calc(var(--stage-py, 0) * -4deg))
     translateY(6px);
-  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), box-shadow 0.35s ease;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
   will-change: transform;
 }
 body.nightfall .sp-phone:nth-child(2) {
@@ -1420,13 +1521,15 @@ body.nightfall .sp-phone:nth-child(2) {
 body.nightfall .sp-phone img {
   display: block;
   width: 100%;
-  height: 390px;
+  height: 384px;
   object-fit: cover;
   object-position: top;
   border-radius: 22px;
   background: #080a0f;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
 }
-body.nightfall .sp-phone.is-light img { filter: brightness(0.94) contrast(1.03) saturate(0.98); }
+body.nightfall .sp-phone.is-light img { filter: brightness(0.95) contrast(1.03) saturate(0.98); }
 
 body.nightfall .sp-controls {
   position: relative;
@@ -1434,11 +1537,12 @@ body.nightfall .sp-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 40px 16px;
+  gap: 16px;
+  padding: 10px 40px 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 10, 15, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 10, 15, 0.62);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
 body.nightfall .sp-counter {
   font-family: var(--kd-mono);
@@ -1447,11 +1551,47 @@ body.nightfall .sp-counter {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--hq-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 56px;
+}
+body.nightfall .sp-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body.nightfall .sp-dot {
+  position: relative;
+  width: 24px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+body.nightfall .sp-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: width 260ms var(--ease-tactile), background-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+body.nightfall .sp-dot[aria-current="true"]::before {
+  width: 22px;
+  background: var(--dot-accent, var(--spot-accent, var(--hq-accent)));
+  box-shadow: 0 0 12px var(--spot-glow, rgba(220, 123, 65, 0.36));
+}
+@media (hover: hover) {
+  body.nightfall .sp-dot:not([aria-current="true"]):hover::before {
+    background: rgba(255, 255, 255, 0.52);
+  }
 }
 body.nightfall .sp-arrows { display: inline-flex; gap: 8px; }
 body.nightfall .sp-arrows button {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 1px solid var(--hq-line-strong);
   background: rgba(255, 255, 255, 0.05);
@@ -1459,9 +1599,11 @@ body.nightfall .sp-arrows button {
   font-size: 16px;
   display: grid;
   place-items: center;
-  transition: transform var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
+  transition: transform var(--dur-fast) ease-out, background-color var(--dur-fast) var(--ease-tactile), color var(--dur-fast) var(--ease-tactile), border-color var(--dur-fast) var(--ease-tactile);
 }
-body.nightfall .sp-arrows button:hover { background: var(--hq-accent); color: #080a0f; border-color: var(--hq-accent); transform: translateY(-1px); }
+@media (hover: hover) {
+  body.nightfall .sp-arrows button:hover { background: var(--hq-accent); color: #080a0f; border-color: var(--hq-accent); transform: translateY(-1px); }
+}
 body.nightfall .sp-arrows button:active { transform: scale(0.94); }
 
 /* Studio Craft Pillars — hairline-ruled editorial band printed directly on canvas */
@@ -1543,7 +1685,8 @@ body.nightfall .sp-craft-card p {
   font-size: 0.93rem;
   line-height: 1.58;
   color: var(--hq-muted);
-  max-width: 34ch;
+  max-width: 36ch;
+  text-wrap: pretty;
 }
 
 /* Compact In the Works + Social Bar */
@@ -1581,17 +1724,28 @@ body.nightfall .sp-mini-card {
   flex-direction: column;
   padding: 0;
   border-radius: 20px;
-  border: 1px solid var(--hq-line);
+  border: 1px solid transparent;
   background: #0d1119;
-  transition: transform var(--dur-med) var(--ease-out-expo), border-color var(--dur-med) var(--ease-out-expo), box-shadow var(--dur-med) var(--ease-out-expo);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform var(--dur-med) var(--ease-tactile), box-shadow var(--dur-med) var(--ease-tactile);
 }
 body.nightfall .sp-mini-card::before {
   content: none;
 }
-body.nightfall .sp-mini-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--hq-line-strong);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+@media (hover: hover) {
+  body.nightfall .sp-mini-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.48),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  body.nightfall .sp-mini-card:hover .sp-mini-art {
+    transform: scale(1.05);
+  }
 }
 body.nightfall .sp-mini-visual {
   position: relative;
@@ -1616,9 +1770,6 @@ body.nightfall .sp-mini-art {
   background-repeat: no-repeat;
   transition: transform 0.55s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
-}
-body.nightfall .sp-mini-card:hover .sp-mini-art {
-  transform: scale(1.05);
 }
 body.nightfall .sp-mini-badge {
   position: absolute;
@@ -1664,8 +1815,9 @@ body.nightfall .sp-mini-top h3 {
 }
 body.nightfall .sp-mini-card p {
   font-size: 0.875rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--hq-muted);
+  text-wrap: pretty;
 }
 body.nightfall .sp-mini-links {
   margin-top: auto;
@@ -1682,11 +1834,13 @@ body.nightfall .sp-mini-links a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  transition: color var(--dur-fast) var(--ease-out-expo);
+  transition: color var(--dur-fast) var(--ease-tactile);
 }
 body.nightfall .sp-mini-links a:first-child { color: var(--hq-ink); }
 body.nightfall .sp-mini-links a:last-child { color: var(--hq-accent); }
-body.nightfall .sp-mini-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) {
+  body.nightfall .sp-mini-links a:hover { text-decoration: underline; text-underline-position: from-font; text-decoration-thickness: from-font; text-underline-offset: 4px; }
+}
 
 body.nightfall .sp-social-bar {
   display: flex;
@@ -1715,10 +1869,12 @@ body.nightfall .sp-social-links a {
   font-size: 13px;
   font-weight: 680;
   color: var(--hq-ink);
-  transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo);
+  transition: transform var(--dur-fast) ease-out, border-color var(--dur-fast) var(--ease-tactile), color var(--dur-fast) var(--ease-tactile);
 }
-body.nightfall .sp-social-links a:hover { border-color: var(--hq-accent); color: var(--hq-accent); transform: translateY(-1px); }
-body.nightfall .sp-social-links a:active { transform: scale(0.97); }
+@media (hover: hover) {
+  body.nightfall .sp-social-links a:hover { border-color: var(--hq-accent); color: var(--hq-accent); transform: translateY(-1px); }
+}
+body.nightfall .sp-social-links a:active { transform: scale(0.96); }
 
 @media (max-width: 980px) {
   body.nightfall .sp-panel { grid-template-columns: 1fr; min-height: 780px; padding: 26px 24px 22px; gap: 24px; align-items: start; }
@@ -1754,6 +1910,7 @@ body.nightfall .sp-social-links a:active { transform: scale(0.97); }
 }
 @media (prefers-reduced-transparency: reduce) {
   body.nightfall .hq-nav,
+  body.nightfall .sp-picker,
   body.nightfall .sp-controls,
   body.nightfall .nf-caption,
   body.nightfall .hq-mobile-nav nav {
@@ -1763,21 +1920,27 @@ body.nightfall .sp-social-links a:active { transform: scale(0.97); }
   }
 }
 @media (max-width: 640px) {
-  body.nightfall .sp-section { padding: 24px 0 36px; }
+  body.nightfall .sp-section { padding: 20px 0 34px; }
   body.nightfall .sp-top h1 br { display: inline; }
   body.nightfall .sp-top h1 em { margin-left: 0; }
-  body.nightfall .sp-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body.nightfall .sp-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 19px; }
   body.nightfall .sp-tab { width: 100%; justify-content: flex-start; padding: 6px 10px 6px 7px; font-size: 12.5px; }
   body.nightfall .sp-tab .apple-icon { --icon-size: 30px; }
-  body.nightfall .sp-panel { min-height: 690px; padding: 20px 18px 18px; }
-  body.nightfall .sp-copy { min-height: 330px; }
+  body.nightfall .sp-panel { min-height: 670px; padding: 20px 18px 18px; }
+  body.nightfall .sp-copy { min-height: 320px; }
   body.nightfall .sp-actions { gap: 8px 10px; }
   body.nightfall .sp-actions .ed-btn { flex: 1 1 auto; }
   body.nightfall .sp-actions .sp-tf { flex-basis: 100%; justify-content: flex-start; min-height: 44px; }
   body.nightfall .sp-phones { gap: 10px; }
   body.nightfall .sp-phone { width: 47%; padding: 5px; border-radius: 22px; }
-  body.nightfall .sp-phone img { height: 276px; border-radius: 17px; }
-  body.nightfall .sp-controls { padding: 12px 18px 14px; }
+  body.nightfall .sp-phone img { height: 272px; border-radius: 17px; }
+  body.nightfall .sp-controls { padding: 10px 14px 12px; gap: 6px; }
+  body.nightfall .sp-counter { min-width: auto; font-size: 11px; letter-spacing: 0.05em; }
+  body.nightfall .sp-dots { gap: 1px; }
+  body.nightfall .sp-dot { width: 15px; }
+  body.nightfall .sp-dot[aria-current="true"]::before { width: 15px; }
+  body.nightfall .sp-arrows { gap: 6px; }
+  body.nightfall .sp-arrows button { width: 38px; height: 38px; }
   body.nightfall .hq-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
   body.nightfall .hq-footer div { gap: 4px 8px; }
   body.nightfall .hq-footer a { justify-content: flex-start; padding-inline: 0; padding-right: 12px; }

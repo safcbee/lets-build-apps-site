@@ -46,8 +46,8 @@ body.nightfall :is(h1, h2, h3) { font-family: var(--display); font-weight: 740; 
 body.nightfall h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); max-width: 820px; }
 body.nightfall h2 { font-size: clamp(1.95rem, 3.6vw, 3.1rem); }
 body.nightfall h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); }
-body.nightfall :is(p, li) { color: var(--hq-muted); }
-body.nightfall :is(p, li) > a { text-decoration: underline; text-underline-offset: 4px; color: var(--hq-accent); }
+body.nightfall :is(p, li) { color: var(--hq-muted); text-wrap: pretty; }
+body.nightfall :is(p, li) > a { text-decoration: underline; text-underline-position: from-font; text-decoration-thickness: from-font; text-underline-offset: 4px; color: var(--hq-accent); }
 body.nightfall section { padding-block: 70px; }
 
 body.nightfall .hq-mobile-nav { display: none; position: relative; }
@@ -67,6 +67,7 @@ body.nightfall .hq-mobile-nav nav {
   background: rgba(15, 19, 28, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--hq-line-strong); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65); border-radius: 18px;
   transform-origin: top right;
+  overscroll-behavior: contain;
 }
 body.nightfall .hq-mobile-nav[open] nav { animation: hqMenuIn 220ms var(--ease-out-expo) both; }
 @keyframes hqMenuIn {
@@ -119,16 +120,18 @@ body.nightfall .btn:not(.alt),
 body.nightfall .button:not(.secondary) {
   background: var(--hq-ink); color: var(--hq-accent-ink);
 }
-body.nightfall .btn:not(.alt):hover,
-body.nightfall .button:not(.secondary):hover {
-  transform: translateY(-2px); background: var(--hq-accent); color: var(--hq-accent-ink); box-shadow: 0 10px 28px var(--kd-glow);
+@media (hover: hover) {
+  body.nightfall .btn:not(.alt):hover,
+  body.nightfall .button:not(.secondary):hover {
+    transform: translateY(-2px); background: var(--hq-accent); color: var(--hq-accent-ink); box-shadow: 0 10px 28px var(--kd-glow);
+  }
+  body.nightfall[data-theme] .btn:not(.alt):hover { background: var(--hq-accent); color: var(--hq-accent-ink); }
+  body.nightfall :is(.btn.alt, .button.secondary):hover { background: rgba(255, 255, 255, 0.11); border-color: var(--hq-accent); color: var(--hq-ink); box-shadow: none; }
 }
 body.nightfall .btn:active,
-body.nightfall .button:active { transform: translateY(0) scale(0.98); }
+body.nightfall .button:active { transform: scale(0.96); }
 body.nightfall[data-theme] .btn:not(.alt) { background: var(--hq-ink); color: var(--hq-accent-ink); }
-body.nightfall[data-theme] .btn:not(.alt):hover { background: var(--hq-accent); color: var(--hq-accent-ink); }
 body.nightfall :is(.btn.alt, .button.secondary) { background: rgba(255, 255, 255, 0.05); border-color: var(--hq-line-strong); color: var(--hq-ink); }
-body.nightfall :is(.btn.alt, .button.secondary):hover { background: rgba(255, 255, 255, 0.11); border-color: var(--hq-accent); color: var(--hq-ink); box-shadow: none; }
 body.nightfall .textLink { min-height: 44px; display: inline-flex; align-items: center; }
 
 body.nightfall :is(.kicker, .edition, .eyebrow, .memoryKicker) {
@@ -177,11 +180,15 @@ body.nightfall :is(.shot, .phone, .bpPhone, .memoryPhone) img {
   width: 100%;
   border-radius: 23px;
   background: #07090e;
+  outline: 1px solid var(--img-outline, oklch(1 0 0 / 0.1));
+  outline-offset: -1px;
   filter: brightness(0.96) contrast(1.03);
   transition: filter 0.3s ease;
 }
-body.nightfall :is(.shot, .phone, .bpPhone, .memoryPhone):hover img {
-  filter: brightness(1.01) contrast(1.02);
+@media (hover: hover) {
+  body.nightfall :is(.shot, .phone, .bpPhone, .memoryPhone):hover img {
+    filter: brightness(1.01) contrast(1.02);
+  }
 }
 body.nightfall .shot { width: min(222px, 47%); }
 body.nightfall .shot img { aspect-ratio: 900/1955; object-fit: cover; object-position: top; }
@@ -707,4 +714,5 @@ body.nightfall .pip-pack-note strong { color: #f4c95d; }
   body.nightfall .hq-support-grid { grid-template-columns: 1fr; }
   body.nightfall .demo-top { flex-wrap: wrap; }
   body.nightfall .trust-row { display: flex; gap: 10px 18px; }
+  body.nightfall :is(input, select, textarea) { font-size: max(16px, 1rem); }
 }

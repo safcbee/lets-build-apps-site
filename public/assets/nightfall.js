@@ -19,6 +19,23 @@
   reduced.addEventListener('change', updateMotion);
   updateMotion();
 
+  // Scroll-aware frosted glass header depth
+  const nav = document.querySelector('.hq-nav');
+  if (nav) {
+    let navTicking = false;
+    const syncNavScroll = () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 12);
+      navTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!navTicking) {
+        navTicking = true;
+        requestAnimationFrame(syncNavScroll);
+      }
+    }, { passive: true });
+    syncNavScroll();
+  }
+
   // Native details keeps navigation working without JavaScript.
   const menu = document.querySelector('.hq-mobile-nav');
   menu?.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
@@ -120,7 +137,10 @@
   // Interactive 1-Screen Spotlight Switcher + Nano Banana 3 Darkroom Stage
   const spSection = document.querySelector('.sp-section');
   const spStage = document.querySelector('.sp-stage');
+  const spPicker = document.querySelector('.sp-picker');
+  const spIndicator = spPicker?.querySelector('.sp-tab-indicator');
   const spTabs = Array.from(document.querySelectorAll('.sp-tab[data-spotlight]'));
+  const spDots = Array.from(document.querySelectorAll('.sp-dot[data-dot]'));
   const spPanels = Array.from(document.querySelectorAll('.sp-panel[role="tabpanel"]'));
   if (spSection && spTabs.length && spPanels.length) {
     const spCounter = document.getElementById('sp-counter');
@@ -129,6 +149,21 @@
     let activeWorldEl = worldA;
     let currentWorldUrl = spTabs[0]?.dataset.world || '';
     let spIdx = 0;
+    let hasSwitched = false;
+
+    function positionIndicator(tab, animate) {
+      if (!spPicker || !spIndicator || !tab) return;
+      const x = tab.offsetLeft;
+      const y = tab.offsetTop;
+      const w = tab.offsetWidth;
+      const h = tab.offsetHeight;
+      if (!w || !h) return;
+      spPicker.style.setProperty('--ind-x', `${x}px`);
+      spPicker.style.setProperty('--ind-y', `${y}px`);
+      spPicker.style.setProperty('--ind-w', `${w}px`);
+      spPicker.style.setProperty('--ind-h', `${h}px`);
+      spPicker.dataset.indicator = animate && !isMotionPaused() ? 'animated' : 'ready';
+    }
 
     function swapWorldBackdrop(url) {
       if (!url || !worldA || !worldB || url === currentWorldUrl) return;
@@ -152,8 +187,12 @@
       }
     }
 
-    function showSpotlight(nextIdx, direction) {
+    function showSpotlight(nextIdx, direction, isInit = false) {
       const targetIdx = (nextIdx + spTabs.length) % spTabs.length;
+      if (!isInit) {
+        hasSwitched = true;
+        if (spStage) spStage.dataset.spReady = '1';
+      }
       if (direction && spStage && !isMotionPaused()) spStage.dataset.dir = direction;
       else if (spStage && targetIdx !== spIdx && !isMotionPaused()) spStage.dataset.dir = targetIdx > spIdx ? 'next' : 'prev';
       else if (spStage) delete spStage.dataset.dir;
@@ -164,8 +203,10 @@
       if (tab.dataset.glow) spSection.style.setProperty('--spot-glow', tab.dataset.glow);
       if (tab.dataset.world) swapWorldBackdrop(tab.dataset.world);
       spTabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === spIdx)));
+      spDots.forEach((d, i) => d.setAttribute('aria-current', String(i === spIdx)));
       spPanels.forEach(p => { p.hidden = p.id !== targetId; });
       if (spCounter) spCounter.textContent = `${String(spIdx + 1).padStart(2, '0')} / ${String(spTabs.length).padStart(2, '0')}`;
+      positionIndicator(tab, !isInit && hasSwitched);
       preloadAdjacent(spIdx);
     }
 
@@ -173,15 +214,23 @@
       let tiltRaf = 0;
       let targetPx = 0;
       let targetPy = 0;
+      let targetMx = 50;
+      let targetMy = 50;
       spStage.addEventListener('pointermove', e => {
         if (isMotionPaused()) return;
         const rect = spStage.getBoundingClientRect();
-        targetPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
-        targetPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+        const relX = (e.clientX - rect.left) / rect.width;
+        const relY = (e.clientY - rect.top) / rect.height;
+        targetPx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+        targetPy = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+        targetMx = Math.max(0, Math.min(100, relX * 100));
+        targetMy = Math.max(0, Math.min(100, relY * 100));
         if (!tiltRaf) {
           tiltRaf = requestAnimationFrame(() => {
             spStage.style.setProperty('--stage-px', targetPx.toFixed(3));
             spStage.style.setProperty('--stage-py', targetPy.toFixed(3));
+            spStage.style.setProperty('--spot-mx', `${targetMx.toFixed(1)}%`);
+            spStage.style.setProperty('--spot-my', `${targetMy.toFixed(1)}%`);
             tiltRaf = 0;
           });
         }
@@ -192,7 +241,32 @@
       });
     }
 
+    // Touch swipe navigation on the Spotlight Stage for mobile visitors
+    if (spStage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      spStage.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      spStage.addEventListener('touchend', e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          showSpotlight(spIdx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+        }
+      }, { passive: true });
+    }
+
+    if (spPicker && 'ResizeObserver' in window) {
+      new ResizeObserver(() => positionIndicator(spTabs[spIdx], false)).observe(spPicker);
+    }
+    window.addEventListener('load', () => positionIndicator(spTabs[spIdx], false), { once: true });
+
     spTabs.forEach((btn, i) => btn.addEventListener('click', () => showSpotlight(i)));
+    spDots.forEach((dot, i) => dot.addEventListener('click', () => showSpotlight(i)));
     document.getElementById('sp-prev')?.addEventListener('click', () => showSpotlight(spIdx - 1, 'prev'));
     document.getElementById('sp-next')?.addEventListener('click', () => showSpotlight(spIdx + 1, 'next'));
     document.addEventListener('keydown', e => {
@@ -214,7 +288,7 @@
       if (matchIdx >= 0) showSpotlight(matchIdx);
     }
     window.addEventListener('hashchange', syncFromHash);
-    showSpotlight(0);
+    showSpotlight(0, undefined, true);
     syncFromHash();
   }
 
